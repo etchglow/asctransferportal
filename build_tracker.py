@@ -103,7 +103,8 @@ def build() -> list[dict]:
             "position": p.get("position", ""),
             "class_year": p.get("class_year", "") or ("not on roster" if not p else ""),
             "first_seen": (ps[0].get("created_at", "")[:10] if ps else ""),
-            "x_handle": ", ".join(sorted(r["handles"])) or p.get("x_handle", ""),
+            "x_handle": ", ".join(sorted(r["handles"])) or p.get("x_handle", "") or next(
+                (h for h, k in handles.items() if k["school_id"] == sid and k["name"].lower() == lname), ""),
             "evidence": own[0]["url"] if own else o.get("url", ""),
             "evidence_text": redact(own[0]["text"])[:220] if own else "",
             "posts": len(ps),
