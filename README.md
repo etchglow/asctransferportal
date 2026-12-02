@@ -36,7 +36,7 @@ Handles are what find players who never name their school. Two ways to add one:
 4. **Actions → Daily portal scan → Run workflow** to test it now. After that it runs every day at 13:00 UTC.
 
 ## Cost
-X bills per post read (about $0.005 each, as reported). A daily run reads posts newer than the last run, so a quiet day costs pennies. Busy portal weeks cost more. Check usage in the X Developer Console. To spend less in the off-season, change the cron in `.github/workflows/daily.yml` to weekly (`0 13 * * 1`).
+X bills per post read (about $0.005 each, as reported). A daily run reads posts newer than the last run, so a quiet day costs pennies. Busy portal weeks cost more, but never past the caps: `--max-posts 200` for the X search (about $1) and `--max-per-user 30` per player account in the teammate scan. When a cap stops a search or an account early, the rest is saved as a backlog (`_backlog` in `x_state.json`, `backlog` in `teammate_state.json`) and read first on the next run, so busy days are spread over the following days instead of skipped. X search only reaches back 7 days, so a backlog older than that is dropped (the log says so; `x_search.py --archive` can recover it). Check usage in the X Developer Console. To spend less in the off-season, change the cron in `.github/workflows/daily.yml` to weekly (`0 13 * * 1`).
 
 ## Run locally
 Put `X_BEARER_TOKEN=...` in a `.env` file in this folder, then:

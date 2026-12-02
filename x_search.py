@@ -250,63 +250,109 @@ def main() -> int:
     if POSTS.exists():
         seen = {json.loads(l)["id"] for l in POSTS.read_text(encoding="utf-8").splitlines() if l.strip()}
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    if any(re.fullmatch(r"\w+:\d+", k) for k in state):
-        # Old files keyed searches by list position, which shifts when handles or
-        # aggregators are added. Carry each over to its query text where it still lines up.
+    # Old files keyed searches by list position ("etbu:3"). Current keys end in a 12-character
+    # hash, which can be all digits, so only short numbers count as the old format.
+    if any(re.fullmatch(r"\w+:\d{1,3}", k) for k in state):
+        # Positions shift when handles or aggregators are added. Carry each over to its
+        # query text where it still lines up.
         old = build_queries(schools, player_handles(roster))
         state = {qkey(sid, q): state[f"{sid}:{i}"] for i, (sid, q) in enumerate(old) if f"{sid}:{i}" in state}
+    # Searches the post cap cut short: key -> {"since": id or "", "until": oldest post read}.
+    # The next run reads that gap first, so a busy day's older posts aren't skipped.
+    backlog: dict[str, dict] = state.pop("_backlog", {})
     endpoint = "all" if a.archive else "recent"
     budget, read, new = a.max_posts, 0, []
 
-    for qi, (sid, q) in enumerate(queries):
-        key = qkey(sid, q)
-        if budget <= 0:
-            print("Post cap reached; stopping.")
-            break
+    def search(sid: str, q: str, extra: dict) -> tuple[bool, str | None, str | None]:
+        """Read every page of one query while the budget lasts. Saves new posts.
+        Returns (finished, newest post ID, oldest post ID) for the posts read."""
+        nonlocal budget, read
         params = {
             "query": q,
-            "max_results": max(10, min(100, budget)),
             "tweet.fields": "created_at,author_id,public_metrics,lang",
             "expansions": "author_id",
             "user.fields": "username,name,description",
+            **extra,
         }
-        if a.archive:
-            if a.start: params["start_time"] = f"{a.start}T00:00:00Z"
-            if a.end: params["end_time"] = f"{a.end}T00:00:00Z"
-        elif state.get(key) and post_age_days(state[key]) < 6.5:
-            # Recent search rejects a since_id older than 7 days. A query that has been quiet
-            # that long just searches the whole 7-day window again (seen posts are skipped).
-            params["since_id"] = state[key]
-        school_read, token_next = 0, None
+        newest = oldest = None
         while budget > 0:
-            if token_next:
-                params["next_token"] = token_next
+            params["max_results"] = max(10, min(100, budget))
             res = call(endpoint, params, tok)
             posts = res.get("data", [])
             users = {u["id"]: u for u in res.get("includes", {}).get("users", [])}
-            read += len(posts); school_read += len(posts); budget -= len(posts)
+            read += len(posts); budget -= len(posts)
             for p in posts:
-                if not a.archive and (not state.get(key) or int(p["id"]) > int(state[key])):
-                    state[key] = p["id"]
+                if newest is None or int(p["id"]) > int(newest):
+                    newest = p["id"]
+                if oldest is None or int(p["id"]) < int(oldest):
+                    oldest = p["id"]
                 if p["id"] in seen:
                     continue
                 seen.add(p["id"])
                 u = users.get(p["author_id"], {})
-                rec = {
+                new.append({
                     "id": p["id"], "school_id": sid, "created_at": p.get("created_at"),
                     "username": u.get("username"), "author_name": u.get("name"),
                     "text": redact(p.get("text", "")), "url": f'https://x.com/{u.get("username", "i")}/status/{p["id"]}',
                     "players": match_players(p.get("text", ""), u, sid, roster, handles),
                     "found_via": endpoint,
-                }
-                new.append(rec)
+                })
             token_next = res.get("meta", {}).get("next_token")
-            if not token_next:
-                break
-            params["max_results"] = max(10, min(100, budget))
+            if not token_next or not posts:
+                return True, newest, oldest
+            params["next_token"] = token_next
             time.sleep(1.1)  # full-archive allows about one request per second
-        print(f"[{sid} q{qi}] {school_read} posts")
+        return False, newest, oldest
+
+    for qi, (sid, q) in enumerate(queries):
+        key = qkey(sid, q)
+        if budget <= 0:
+            print("Post cap reached; stopping. Searches not reached run from where they left off next time.")
+            break
+        before = read
+        if a.archive:
+            extra = {}
+            if a.start: extra["start_time"] = f"{a.start}T00:00:00Z"
+            if a.end: extra["end_time"] = f"{a.end}T00:00:00Z"
+            search(sid, q, extra)
+            print(f"[{sid} q{qi}] {read - before} posts")
+            time.sleep(1.1)
+            continue
+
+        gap = backlog.get(key)
+        if gap and post_age_days(gap["until"]) > 6.9:
+            print(f"[{sid} q{qi}] backlog is older than recent search's 7 days; dropping it "
+                  f"(use --archive to recover it)")
+            backlog.pop(key)
+            gap = None
+        if gap:
+            extra = {"until_id": gap["until"]}
+            if gap.get("since") and post_age_days(gap["since"]) < 6.5:
+                extra["since_id"] = gap["since"]
+            done, _, oldest = search(sid, q, extra)
+            if not done:
+                if oldest:
+                    gap["until"] = oldest
+                print(f"[{sid} q{qi}] {read - before} posts (backlog continues next run)")
+                continue
+            backlog.pop(key)
+            time.sleep(1.1)
+
+        extra = {}
+        last = state.get(key)
+        if last and post_age_days(last) < 6.5:
+            # Recent search rejects a since_id older than 7 days. A query that has been quiet
+            # that long just searches the whole 7-day window again (seen posts are skipped).
+            extra["since_id"] = last
+        done, newest, oldest = search(sid, q, extra)
+        if newest and (not last or int(newest) > int(last)):
+            state[key] = newest
+        if not done and oldest:
+            backlog[key] = {"since": extra.get("since_id", ""), "until": oldest}
+        print(f"[{sid} q{qi}] {read - before} posts" + ("" if done else " (cap hit; the rest is read next run)"))
         time.sleep(1.1)
+    if backlog:
+        state["_backlog"] = backlog
 
     with POSTS.open("a", encoding="utf-8") as f:
         for r in new:

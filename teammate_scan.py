@@ -123,6 +123,21 @@ def lookup_ids(handles: list[str], cache: dict) -> dict[str, str]:
     return {h: cache[h] for h in handles if h in cache}
 
 
+TIMELINE_PARAMS = {
+    "expansions": "author_id,referenced_tweets.id.author_id,attachments.media_keys,"
+                  "referenced_tweets.id.attachments.media_keys",
+    "tweet.fields": "created_at,referenced_tweets,note_tweet,author_id,attachments",
+    "user.fields": "name,username,description",
+    "media.fields": "type,url",
+}
+
+
+def fetch_timeline(uid: str, window: dict, n: int) -> dict:
+    """One page (n posts at most, newest first) of an account's posts within window
+    (since_id / start_time, optionally until_id)."""
+    return call_api(f"users/{uid}/tweets", {**TIMELINE_PARAMS, **window, "max_results": n})
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
@@ -142,6 +157,9 @@ def main() -> int:
     since = a.since or (dt.date.today() - dt.timedelta(days=14)).isoformat()
     rosters = Rosters()
     state = json.loads(STATE.read_text()) if STATE.exists() else {"ids": {}, "since_id": {}}
+    # Accounts with more new posts than --max-per-user: handle -> {"after": the window that
+    # was read, "until": oldest post read}. Later runs read the rest before newer posts.
+    backlog: dict[str, dict] = state.setdefault("backlog", {})
     seen = set()
     if POSTS.exists():
         seen = {json.loads(l)["id"] for l in POSTS.read_text(encoding="utf-8").splitlines() if l.strip()}
@@ -157,29 +175,41 @@ def main() -> int:
     for s in schools:
         ids = lookup_ids(plan[s["id"]], state["ids"])
         for handle, uid in ids.items():
-            params = {
-                "max_results": max(5, min(100, a.max_per_user)),
-                "expansions": "author_id,referenced_tweets.id.author_id,attachments.media_keys,"
-                              "referenced_tweets.id.attachments.media_keys",
-                "tweet.fields": "created_at,referenced_tweets,note_tweet,author_id,attachments",
-                "user.fields": "name,username,description",
-                "media.fields": "type,url",
-            }
-            if state["since_id"].get(handle) and not a.rescan:
-                params["since_id"] = state["since_id"][handle]
-            else:
-                params["start_time"] = f"{since}T00:00:00Z"
-            res = call_api(f"users/{uid}/tweets", params)
-            own = res.get("data", [])
+            limit = max(5, min(100, a.max_per_user))
+            pages = []
+            gap = None if a.rescan else backlog.get(handle)
+            if gap:
+                # Older posts an earlier run had no room for: read those first.
+                res = fetch_timeline(uid, {**gap["after"], "until_id": gap["until"]}, limit)
+                pages.append(res)
+                got = res.get("data", [])
+                if got and res.get("meta", {}).get("next_token"):
+                    gap["until"] = min((t["id"] for t in got), key=int)
+                else:
+                    del backlog[handle]
+                    gap = None
+            left = limit - sum(len(p.get("data", [])) for p in pages)
+            if not gap and left >= 5:  # the API's smallest page is 5
+                last = state["since_id"].get(handle)
+                window = {"since_id": last} if last and not a.rescan else {"start_time": f"{since}T00:00:00Z"}
+                res = fetch_timeline(uid, window, left)
+                pages.append(res)
+                got = res.get("data", [])
+                if got:
+                    newest = max((t["id"] for t in got), key=int)
+                    if int(newest) > int(last or 0):
+                        state["since_id"][handle] = newest
+                    if res.get("meta", {}).get("next_token") and not a.rescan:
+                        # More posts than the per-account cap: remember the gap below the
+                        # oldest one read. (A rescan stays a one-off, so it leaves no gap.)
+                        backlog[handle] = {"after": window, "until": min((t["id"] for t in got), key=int)}
+            own = [t for p in pages for t in p.get("data", [])]
             read += len(own)
-            if own:
-                newest = max((t["id"] for t in own), key=int)
-                if int(newest) > int(state["since_id"].get(handle) or 0):
-                    state["since_id"][handle] = newest
-            users = {u["id"]: u for u in res.get("includes", {}).get("users", [])}
-            media = {m["media_key"]: m for m in res.get("includes", {}).get("media", [])}
+            inc = [p.get("includes", {}) for p in pages]
+            users = {u["id"]: u for i in inc for u in i.get("users", [])}
+            media = {m["media_key"]: m for i in inc for m in i.get("media", [])}
             # Candidates: the player's own original posts, plus every post they reposted or quoted.
-            cands = [t for t in own if not t.get("referenced_tweets")] + res.get("includes", {}).get("tweets", [])
+            cands = [t for t in own if not t.get("referenced_tweets")] + [t for i in inc for t in i.get("tweets", [])]
             for t in cands:
                 if t["id"] in seen or t["id"] in found:
                     continue
