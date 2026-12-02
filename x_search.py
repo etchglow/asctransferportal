@@ -31,7 +31,9 @@ STATE = DATA / "x_state.json"
 API = "https://api.x.com/2/tweets/search/"
 EST_COST_PER_POST = 0.005  # reported pay-per-use read rate; check the Developer Console
 
-PHONE_RE = re.compile(r"(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}")
+PHONE_RE = re.compile(
+    r"(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}"
+    r"|\b\d{3}[\s.-]\d{3}[\s.-]\d{3}\b")  # also mistyped 9-digit numbers like 817-808-347
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 

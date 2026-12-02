@@ -49,6 +49,11 @@ def build() -> list[dict]:
     aggs = {a.lower() for a in load_aggregators()}
     unmatched = []
     posts = [json.loads(l) for l in POSTS.read_text(encoding="utf-8").splitlines() if l.strip()] if POSTS.exists() else []
+    # Only this portal cycle: posts since Aug 1 of the current season. Older posts are from a
+    # player's earlier transfer (e.g. Eric Simpson leaving Campbell in 2025).
+    today = dt.date.today()
+    season_start = f"{today.year if today.month >= 8 else today.year - 1}-08-01"
+    posts = [p for p in posts if (p.get("created_at") or "9999") >= season_start]
 
     players: dict[tuple[str, str], dict] = {}
     for post in posts:
@@ -96,6 +101,8 @@ def build() -> list[dict]:
         ps = sorted(r["posts"], key=lambda p: p.get("created_at", ""))
         p = roster.get((sid, lname), {})
         own = [x for x in ps if x.get("username") in r["handles"]] or ps
+        # Quote the player's first portal-worded post if there is one, else their first post.
+        own = [x for x in own if x.get("signal", "strong") == "strong"] + [x for x in own if x.get("signal", "strong") != "strong"]
         out.append({
             "status": status,
             "school": schools.get(sid, sid),
