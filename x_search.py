@@ -204,6 +204,24 @@ def tagged_players(text: str, handles: dict[str, dict]) -> list[str]:
     return out
 
 
+NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
+
+
+def name_parts(name: str) -> list[str]:
+    """'Eric Hicks, Jr.' -> ['eric', 'hicks']. Suffixes are dropped so 'Jr' never counts as a
+    last name (it matched 'Eric Tonche Jr' to Eric Hicks, Jr.). Apostrophes are ignored."""
+    parts = re.findall(r"[a-z]+", re.sub(r"['’`]", "", name.lower()))
+    while len(parts) > 2 and parts[-1] in NAME_SUFFIXES:
+        parts.pop()
+    return parts
+
+
+def first_last_in(name: str, words: set[str]) -> bool:
+    """True if the player's first and last names both appear as words."""
+    parts = name_parts(name)
+    return len(parts) > 1 and parts[-1] not in NAME_SUFFIXES and parts[0] in words and parts[-1] in words
+
+
 def match_players(text: str, author: dict, school_id: str, roster: list[dict], handles: dict[str, dict] | None = None) -> list[str]:
     """Watchlist players whose full name appears in the post or the author's name/bio.
     If none, known players the post @-mentions (news and edits accounts tag the player)."""
@@ -212,9 +230,8 @@ def match_players(text: str, author: dict, school_id: str, roster: list[dict], h
     handle = author.get("username", "").lower()
     hits = []
     for p in roster:
-        parts = re.findall(r"[a-z]+", re.sub(r"['’`]", "", p["name"].lower()))
         # Full name in the text, or first + last name as separate words: "Adrian (AP) Porter jr".
-        named = p["name"].lower() in hay or (len(parts) > 1 and parts[0] in words and parts[-1] in words)
+        named = p["name"].lower() in hay or first_last_in(p["name"], words)
         if p["name"] and (named or (p["x_handle"] and p["x_handle"].lower() == handle)):
             hits.append(f'{p["name"]} ({p["school_id"]}, {p["position"]}){"" if p["school_id"] == school_id else " *other school*"}')
     if not hits and handles:

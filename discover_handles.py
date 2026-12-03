@@ -20,17 +20,12 @@ import datetime as dt
 import re
 import sys
 
-from x_search import DATA, call_api, load_watchlist, player_handles
+from x_search import DATA, call_api, first_last_in, load_watchlist, player_handles
 
 
 def name_match(display: str, roster: list[dict]) -> list[dict]:
     words = set(re.findall(r"[a-z]+", re.sub(r"['’`]", "", display.lower())))
-    out = []
-    for p in roster:
-        parts = re.findall(r"[a-z]+", re.sub(r"['’`]", "", p["name"].lower()))
-        if len(parts) > 1 and parts[0] in words and parts[-1] in words:
-            out.append(p)
-    return out
+    return [p for p in roster if first_last_in(p["name"], words)]
 
 
 def retweeters(post_id: str, n: int) -> list[dict]:

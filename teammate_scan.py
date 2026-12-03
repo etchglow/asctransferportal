@@ -36,7 +36,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 
-from x_search import DATA, POSTS, call_api, load_watchlist, redact
+from x_search import DATA, POSTS, call_api, first_last_in, load_watchlist, redact
 
 STATE = DATA / "teammate_state.json"
 STRONG = re.compile(
@@ -103,12 +103,7 @@ class Rosters:
         if p:
             return [p]
         words = norm_words(user.get("name", ""))
-        out = []
-        for p in self.players:
-            parts = re.findall(r"[a-z]+", re.sub(r"['’`]", "", p["name"].lower()))
-            if len(parts) > 1 and parts[0] in words and parts[-1] in words:
-                out.append(p)
-        return out
+        return [p for p in self.players if first_last_in(p["name"], words)]
 
     def handles_for(self, school_id: str) -> list[str]:
         return sorted({h for h, p in self.by_handle.items() if p["school_id"] == school_id})
