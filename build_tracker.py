@@ -50,6 +50,12 @@ def not_own_announcement(text: str, aliases: list[str]) -> str:
     return "" if current else "doesn't name the school as a current one"
 
 
+def same_post(a: dict, b: dict) -> bool:
+    """True if two posts open with the same text (a repost of a deleted announcement)."""
+    norm = lambda p: re.sub(r"https?://\S+|\W+", "", (p.get("text") or "").lower())[:80]
+    return bool(norm(a)) and norm(a) == norm(b)
+
+
 def load_overrides() -> list[dict]:
     if not OVERRIDES.exists():
         with OVERRIDES.open("w", newline="", encoding="utf-8") as f:
@@ -133,6 +139,12 @@ def build() -> list[dict]:
         own = [x for x in ps if x.get("username") in r["handles"]] or ps
         # Quote the player's first portal-worded post if there is one, else their first post.
         own = [x for x in own if x.get("signal", "strong") == "strong"] + [x for x in own if x.get("signal", "strong") != "strong"]
+        if own:
+            # Players often delete an announcement and repost it fixed, which leaves the first
+            # link dead (Javonte Motley, Dec 4). Use the latest near-identical copy instead.
+            first = own[0]
+            copies = [x for x in ps if x.get("username") == first.get("username") and same_post(x, first)]
+            own[0] = max(copies, key=lambda x: x.get("created_at", ""), default=first)
         out.append({
             "status": status,
             "school": schools.get(sid, sid),
