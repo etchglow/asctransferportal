@@ -286,7 +286,7 @@ def main() -> int:
         nonlocal budget, read
         params = {
             "query": q,
-            "tweet.fields": "created_at,author_id,public_metrics,lang",
+            "tweet.fields": "created_at,author_id,public_metrics,lang,note_tweet",  # note_tweet = full text of long posts
             "expansions": "author_id",
             "user.fields": "username,name,description",
             **extra,
@@ -310,8 +310,8 @@ def main() -> int:
                 new.append({
                     "id": p["id"], "school_id": sid, "created_at": p.get("created_at"),
                     "username": u.get("username"), "author_name": u.get("name"),
-                    "text": redact(p.get("text", "")), "url": f'https://x.com/{u.get("username", "i")}/status/{p["id"]}',
-                    "players": match_players(p.get("text", ""), u, sid, roster, handles),
+                    "text": redact(full), "url": f'https://x.com/{u.get("username", "i")}/status/{p["id"]}',
+                    "players": match_players(full, u, sid, roster, handles),
                     "found_via": endpoint,
                 })
             token_next = res.get("meta", {}).get("next_token")

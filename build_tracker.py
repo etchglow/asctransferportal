@@ -32,6 +32,24 @@ def parse_player(s: str) -> tuple[str, str]:
     return (m.group(1), m.group(2)) if m else (s, "")
 
 
+FIRST_PERSON = re.compile(r"\b(i|i'm|i’m|im|i've|i’ve|my|me)\b", re.I)
+PAST = r"(?:previously|formerly|former|transferred from|used to|originally|began (?:his|my) career)"
+
+
+def not_own_announcement(text: str, aliases: list[str]) -> str:
+    """Why a post from a non-roster account isn't a current player's own portal post, or ''.
+    It must be first person and name the school other than as a past school."""
+    if not FIRST_PERSON.search(text):
+        return "third-person news about someone not on the roster"
+    current = False
+    for a in aliases:
+        for m in re.finditer(re.escape(a), text, re.I):
+            before = text[max(0, m.start() - 60):m.start()]
+            if not re.search(PAST + r"\W+(?:\w+\W+){0,5}$", before, re.I):
+                current = True
+    return "" if current else "doesn't name the school as a current one"
+
+
 def load_overrides() -> list[dict]:
     if not OVERRIDES.exists():
         with OVERRIDES.open("w", newline="", encoding="utf-8") as f:
@@ -42,7 +60,10 @@ def load_overrides() -> list[dict]:
 
 
 def build() -> list[dict]:
-    schools = {s["id"]: s["name"] for s in json.loads((ROOT / "schools.json").read_text(encoding="utf-8"))["schools"]}
+    school_list = json.loads((ROOT / "schools.json").read_text(encoding="utf-8"))["schools"]
+    schools = {s["id"]: s["name"] for s in school_list}
+    aliases = {s["id"]: s["aliases"] + [s["name"]] for s in school_list}
+    skipped = []
     watch = load_watchlist()
     roster = {(p["school_id"], p["name"].lower()): p for p in watch}
     handles = known_handles(watch)
@@ -70,7 +91,16 @@ def build() -> list[dict]:
                 continue
             tag_handle = tags[0]
             names = [(f"@{tag_handle}", post["school_id"])]
-        if not names:  # portal post from someone not on a roster: keep under their X name
+        if not names:
+            # Portal post from someone not on a roster (e.g. a player missing from the scraped
+            # roster). Keep it under their X name only if it reads like the player's own
+            # announcement and names the school as their current one. A journalist's post about
+            # AJ Williams III leaving New Mexico State, "having previously played for
+            # Mary Hardin-Baylor", is neither.
+            why = not_own_announcement(post.get("text", ""), aliases.get(post["school_id"], []))
+            if why:
+                skipped.append((post, why))
+                continue
             names = [(post.get("author_name") or post.get("username") or "?", post["school_id"])]
         signal = post.get("signal", "strong")  # x_search only saves posts with portal wording
         for name, sid in names:
@@ -118,6 +148,8 @@ def build() -> list[dict]:
             "note": o.get("note", ""),
         })
     out.sort(key=lambda r: r["first_seen"] or "0000", reverse=True)  # newest first
+    for p, why in skipped:
+        print(f"Skipped non-roster post ({why}): {p['url']}")
     for p in unmatched:
         print(f"Aggregator post with no known player or tag (add the player to handles_manual.csv): {p['url']}")
     return out
