@@ -37,6 +37,19 @@ PHONE_RE = re.compile(
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
+def post_line(r: dict) -> str:
+    """One saved post as a JSON line. Unicode line/paragraph separators (U+2028/U+2029, common
+    in long X posts) are escaped, so nothing reading the file can mistake them for line breaks."""
+    return json.dumps(r, ensure_ascii=False).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029") + "\n"
+
+
+def read_posts() -> list[dict]:
+    """All saved posts. Splits on real newlines only, never on other Unicode line breaks."""
+    if not POSTS.exists():
+        return []
+    return [json.loads(l) for l in POSTS.read_text(encoding="utf-8").split("\n") if l.strip()]
+
+
 def redact(text: str) -> str:
     """Strip phone numbers and emails players put in recruiting posts. The repo may be public."""
     return PHONE_RE.sub("[phone]", EMAIL_RE.sub("[email]", text or ""))
@@ -265,7 +278,7 @@ def main() -> int:
     DATA.mkdir(exist_ok=True)
     seen = set()
     if POSTS.exists():
-        seen = {json.loads(l)["id"] for l in POSTS.read_text(encoding="utf-8").splitlines() if l.strip()}
+        seen = {r["id"] for r in read_posts()}
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     # Old files keyed searches by list position ("etbu:3"). Current keys end in a 12-character
     # hash, which can be all digits, so only short numbers count as the old format.
@@ -374,7 +387,7 @@ def main() -> int:
 
     with POSTS.open("a", encoding="utf-8") as f:
         for r in new:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            f.write(post_line(r))
     if not a.archive:
         STATE.write_text(json.dumps(state, indent=2))
 

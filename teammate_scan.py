@@ -36,7 +36,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 
-from x_search import DATA, POSTS, call_api, first_last_in, load_watchlist, redact
+from x_search import DATA, POSTS, call_api, first_last_in, load_watchlist, post_line, read_posts, redact
 
 STATE = DATA / "teammate_state.json"
 STRONG = re.compile(
@@ -212,7 +212,7 @@ def main() -> int:
     backlog: dict[str, dict] = state.setdefault("backlog", {})
     seen = set()
     if POSTS.exists():
-        seen = {json.loads(l)["id"] for l in POSTS.read_text(encoding="utf-8").splitlines() if l.strip()}
+        seen = {r["id"] for r in read_posts()}
 
     plan = {s["id"]: rosters.handles_for(s["id"]) for s in schools}
     for sid, hs in plan.items():
@@ -327,7 +327,7 @@ def main() -> int:
             known.add(u)
     with POSTS.open("a", encoding="utf-8") as f:
         for r in found.values():
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            f.write(post_line(r))
     if new_handles:
         with (DATA / "handles_manual.csv").open("a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerows(new_handles)

@@ -18,7 +18,7 @@ import json
 import re
 from pathlib import Path
 
-from x_search import DATA, POSTS, known_handles, load_aggregators, load_watchlist, redact, tagged_players
+from x_search import DATA, known_handles, load_aggregators, load_watchlist, read_posts, redact, tagged_players
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
@@ -75,7 +75,7 @@ def build() -> list[dict]:
     handles = known_handles(watch)
     aggs = {a.lower() for a in load_aggregators()}
     unmatched = []
-    posts = [json.loads(l) for l in POSTS.read_text(encoding="utf-8").splitlines() if l.strip()] if POSTS.exists() else []
+    posts = read_posts()
     # Only this portal cycle: posts since Aug 1 of the current season. Older posts are from a
     # player's earlier transfer (e.g. Eric Simpson leaving Campbell in 2025).
     today = dt.date.today()
