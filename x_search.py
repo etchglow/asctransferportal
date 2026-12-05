@@ -307,6 +307,7 @@ def main() -> int:
                     continue
                 seen.add(p["id"])
                 u = users.get(p["author_id"], {})
+                full = p.get("note_tweet", {}).get("text") or p.get("text", "")  # untruncated text
                 new.append({
                     "id": p["id"], "school_id": sid, "created_at": p.get("created_at"),
                     "username": u.get("username"), "author_name": u.get("name"),
