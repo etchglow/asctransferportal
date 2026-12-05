@@ -199,8 +199,9 @@ def known_handles(roster: list[dict]) -> dict[str, dict]:
             for r in csv.DictReader(f):
                 h = r.get("x_handle", "").lstrip("@").lower()
                 if h:
-                    out[h] = by_name.get((r["school_id"], r["name"].lower())) or {
-                        "school_id": r["school_id"], "name": r["name"], "position": "?", "x_handle": h}
+                    hit = by_name.get((r["school_id"], r["name"].lower()))
+                    out[h] = dict(hit, x_handle=hit.get("x_handle") or r["x_handle"].lstrip("@")) if hit else {
+                        "school_id": r["school_id"], "name": r["name"], "position": "?", "x_handle": r["x_handle"].lstrip("@")}
     return out
 
 

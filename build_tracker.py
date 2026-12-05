@@ -50,6 +50,15 @@ def not_own_announcement(text: str, aliases: list[str]) -> str:
     return "" if current else "doesn't name the school as a current one"
 
 
+def post_date(url: str) -> str:
+    """YYYY-MM-DD an X post was made, from the ID in its link (IDs encode their time)."""
+    m = re.search(r"/status/(\d+)", url or "")
+    if not m:
+        return ""
+    ms = (int(m.group(1)) >> 22) + 1288834974657
+    return dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
+
+
 def same_post(a: dict, b: dict) -> bool:
     """True if two posts open with the same text (a repost of a deleted announcement)."""
     norm = lambda p: re.sub(r"https?://\S+|\W+", "", (p.get("text") or "").lower())[:80]
@@ -151,9 +160,9 @@ def build() -> list[dict]:
             "name": r["name"],
             "position": p.get("position", ""),
             "class_year": p.get("class_year", "") or ("not on roster" if not p else ""),
-            "first_seen": (ps[0].get("created_at", "")[:10] if ps else ""),
+            "first_seen": (ps[0].get("created_at", "")[:10] if ps else post_date(o.get("url", ""))),
             "x_handle": ", ".join(sorted(r["handles"])) or p.get("x_handle", "") or next(
-                (h for h, k in handles.items() if k["school_id"] == sid and k["name"].lower() == lname), ""),
+                (k["x_handle"] for k in handles.values() if k["school_id"] == sid and k["name"].lower() == lname), ""),
             "evidence": own[0]["url"] if own else o.get("url", ""),
             "evidence_text": redact(own[0]["text"])[:220] if own else "",
             "posts": len(ps),
