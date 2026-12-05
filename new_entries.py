@@ -35,7 +35,15 @@ def main() -> int:
     added = [r for k, r in new.items() if k not in old]
     upgraded = [r for k, r in new.items()
                 if k in old and old[k]["status"] == "Likely" and r["status"] == "In portal"]
-    if not added and not upgraded:
+    # Commitments and offers (columns added later; older tracker files have none).
+    committed = [r for k, r in new.items() if r.get("committed_to") and not old.get(k, {}).get("committed_to")]
+    offers = []
+    for k, r in new.items():
+        before = {x.strip() for x in (old.get(k, {}).get("offers") or "").split(";") if x.strip()}
+        fresh = [x.strip() for x in (r.get("offers") or "").split(";") if x.strip() and x.strip() not in before]
+        if fresh:
+            offers.append((r, fresh))
+    if not added and not upgraded and not committed and not offers:
         print("Nothing new.")
         return 0
     parts = []
@@ -43,8 +51,14 @@ def main() -> int:
         parts.append(f"### New on the tracker ({len(added)})\n" + "\n".join(line(r) for r in added))
     if upgraded:
         parts.append(f"### Now confirmed In portal ({len(upgraded)})\n" + "\n".join(line(r) for r in upgraded))
+    if committed:
+        parts.append(f"### Committed ({len(committed)})\n" + "\n".join(
+            f"- **{r['name']}**, {r['school']} → **{r['committed_to']}**" for r in committed))
+    if offers:
+        parts.append(f"### New offers ({sum(len(f) for _, f in offers)})\n" + "\n".join(
+            f"- **{r['name']}**, {r['school']}: {', '.join(f)}" for r, f in offers))
     Path(out_path).write_text("\n\n".join(parts) + "\n", encoding="utf-8")
-    print(f"{len(added)} new, {len(upgraded)} upgraded")
+    print(f"{len(added)} new, {len(upgraded)} upgraded, {len(committed)} committed, {len(offers)} with new offers")
     return 0
 
 

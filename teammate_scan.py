@@ -36,6 +36,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 
+from player_updates import classify, read_updates, save as save_updates
 from x_search import DATA, POSTS, call_api, first_last_in, load_watchlist, post_line, read_posts, redact
 
 STATE = DATA / "teammate_state.json"
@@ -222,6 +223,8 @@ def main() -> int:
 
     found: dict[str, dict] = {}
     read = ocr_count = 0
+    updates: list[dict] = []  # offers and commitments
+    update_ids = {u["id"] for u in read_updates()}
     for s in schools:
         ids = lookup_ids(plan[s["id"]], state["ids"])
         for handle, uid in ids.items():
@@ -258,6 +261,21 @@ def main() -> int:
             inc = [p.get("includes", {}) for p in pages]
             users = {u["id"]: u for i in inc for u in i.get("users", [])}
             media = {m["media_key"]: m for i in inc for m in i.get("media", [])}
+            # Offers and commitments the player announces in his own posts (and quote posts).
+            me = rosters.by_handle.get(handle.lower(), {})
+            for t in own:
+                if t["id"] in update_ids or any(r.get("type") == "retweeted" for r in t.get("referenced_tweets", [])):
+                    continue
+                text = t.get("note_tweet", {}).get("text") or t.get("text", "")
+                hit = classify(text)
+                if hit and me:
+                    kind, school = hit
+                    update_ids.add(t["id"])
+                    updates.append({
+                        "id": t["id"], "school_id": me["school_id"], "name": me["name"], "username": handle,
+                        "created_at": t.get("created_at", ""), "type": kind, "school": school,
+                        "text": redact(text)[:500], "url": f"https://x.com/{handle}/status/{t['id']}",
+                    })
             # Candidates: the player's own original posts, plus every post they reposted or quoted.
             cands = [t for t in own if not t.get("referenced_tweets")] + [t for i in inc for t in i.get("tweets", [])]
             for t in cands:
@@ -331,7 +349,11 @@ def main() -> int:
     if new_handles:
         with (DATA / "handles_manual.csv").open("a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerows(new_handles)
+    save_updates(updates)
     STATE.write_text(json.dumps(state, indent=1))
+    for u in sorted(updates, key=lambda u: u["created_at"]):
+        print(f'[{u["school_id"]}] {u["created_at"][:10]} {u["type"]:<13} {u["name"]} -> {u["school"] or "?"}  {u["url"]}')
+    print(f"{len(updates)} offers/commitments found")
 
     print(f"\n{read} posts read, {ocr_count} images OCR'd, {len(found)} new portal-like posts, {len(new_handles)} new handles saved")
     for r in sorted(found.values(), key=lambda r: (r["school_id"], r["created_at"])):

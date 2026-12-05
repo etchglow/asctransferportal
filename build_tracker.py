@@ -18,12 +18,14 @@ import json
 import re
 from pathlib import Path
 
+from player_updates import read_updates
 from x_search import DATA, known_handles, load_aggregators, load_watchlist, read_posts, redact, tagged_players
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 OVERRIDES = DATA / "overrides.csv"
-FIELDS = ["status", "school", "name", "position", "class_year", "first_seen", "x_handle", "evidence", "posts", "note"]
+FIELDS = ["status", "school", "name", "position", "class_year", "first_seen", "x_handle", "evidence", "posts", "note",
+          "committed_to", "offers"]
 
 
 def parse_player(s: str) -> tuple[str, str]:
@@ -135,12 +137,26 @@ def build() -> list[dict]:
         row = players.setdefault(key, {"school_id": o["school_id"], "name": o["name"], "strong": False, "posts": [], "handles": set()})
         row["override"] = o
 
+    # Offers and commitments players announced this season (found by teammate_scan.py).
+    news: dict[tuple[str, str], list[dict]] = {}
+    for u in sorted(read_updates(), key=lambda u: u.get("created_at", "")):
+        if (u.get("created_at") or "") >= season_start:
+            news.setdefault((u["school_id"], u["name"].lower()), []).append(u)
+
     out = []
     for (sid, lname), r in players.items():
         o = r.get("override", {})
+        mine = news.get((sid, lname), [])
+        commit = next((u for u in reversed(mine) if u["type"] == "commit"), None)  # latest
+        offers, seen_schools = [], set()
+        for u in mine:
+            key = (u["school"] or u["url"]).lower()
+            if u["type"] != "commit" and key not in seen_schools:
+                seen_schools.add(key)
+                offers.append(u)
         status = {"confirmed": "In portal", "not_portal": "", "committed": "Committed"}.get(o.get("status", ""), None)
-        if status is None:
-            status = "In portal" if r["strong"] else "Likely"
+        if status is None or (commit and o.get("status") == "confirmed"):
+            status = "Committed" if commit else "In portal" if r["strong"] else "Likely"
         if not status:
             continue  # you marked it as not a portal entry
         ps = sorted(r["posts"], key=lambda p: p.get("created_at", ""))
@@ -166,7 +182,12 @@ def build() -> list[dict]:
             "evidence": own[0]["url"] if own else o.get("url", ""),
             "evidence_text": redact(own[0]["text"])[:220] if own else "",
             "posts": len(ps),
-            "note": o.get("note", ""),
+            "note": o.get("note", "") if o.get("status") != "confirmed" or not commit else "",
+            "committed_to": (commit["school"] or "see post") if commit else "",
+            "commit_url": commit["url"] if commit else "",
+            "commit_date": commit["created_at"][:10] if commit else "",
+            "offer_list": offers,
+            "offers": "; ".join(f'{u["school"] or "?"}{" (walk-on)" if u["type"] == "walk-on offer" else ""}' for u in offers),
         })
     out.sort(key=lambda r: r["first_seen"] or "0000", reverse=True)  # newest first
     for p, why in skipped:
@@ -195,14 +216,21 @@ def write_html(rows: list[dict]) -> None:
         handle = " ".join(f'<a href="https://x.com/{e(h.strip())}">@{e(h.strip())}</a>' for h in r["x_handle"].split(",") if h.strip())
         quote = f'<div class="q">{e(r["evidence_text"])}</div>' if r["evidence_text"] else ""
         link = f'<a href="{e(r["evidence"])}">post</a>' if r["evidence"] else ""
+        offer_links = ", ".join(
+            f'<a href="{e(u["url"])}">{e(u["school"] or "offer")}</a>{" (walk-on)" if u["type"] == "walk-on offer" else ""}'
+            for u in r["offer_list"])
+        offers = f'<div class="sub">Offers: {offer_links}</div>' if offer_links else ""
+        commit = (f' · <a href="{e(r["commit_url"])}">committed to {e(r["committed_to"])}</a> ({e(r["commit_date"])})'
+                  if r["committed_to"] else "")
         body.append(
             f'<tr data-s="{e(r["school"])}"><td><span class="st {cls}">{e(r["status"])}</span></td>'
-            f'<td><b>{e(r["name"])}</b><div class="sub">{e(r["position"])} · {e(r["class_year"])} {handle}</div>{quote}</td>'
+            f'<td><b>{e(r["name"])}</b><div class="sub">{e(r["position"])} · {e(r["class_year"])} {handle}</div>{offers}{quote}</td>'
             f'<td>{e(r["school"])}</td><td class="num">{e(r["first_seen"])}</td>'
-            f'<td>{link}{(" · " + e(r["note"])) if r["note"] else ""}</td></tr>')
+            f'<td>{link}{commit}{(" · " + e(r["note"])) if r["note"] else ""}</td></tr>')
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     n_in = sum(r["status"] == "In portal" for r in rows)
     n_likely = sum(r["status"] == "Likely" for r in rows)
+    n_done = sum(r["status"] == "Committed" for r in rows)
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASC Football Transfer Portal Tracker</title>
@@ -225,11 +253,11 @@ footer{{color:var(--mut);font-size:13px;margin-top:20px}}
 </style></head><body><main>
 <h1>ASC Football Transfer Portal Tracker</h1>
 <p class="lede">American Southwest Conference football players who have announced a transfer-portal entry on X.</p>
-<div class="stats"><div><b>{n_in}</b><span>In portal</span></div><div><b>{n_likely}</b><span>Likely (recruiting post)</span></div><div><b>{len(rows)}</b><span>Total</span></div></div>
+<div class="stats"><div><b>{n_in}</b><span>In portal</span></div><div><b>{n_likely}</b><span>Likely (recruiting post)</span></div><div><b>{n_done}</b><span>Committed</span></div><div><b>{len(rows)}</b><span>Total</span></div></div>
 <div class="chips"><button class="on" data-s="">All <span>{len(rows)}</span></button>{chips}</div>
 <table><thead><tr><th>Status</th><th>Player</th><th>School</th><th>Seen</th><th>Source</th></tr></thead>
 <tbody>{"".join(body)}</tbody></table>
-<footer>Updated {updated}. "Likely" means the player's post used recruiting language (e.g. "recruitment open") but didn't say "portal". Phone numbers and emails are removed from quoted posts.</footer>
+<footer>Updated {updated}. "Likely" means the player's post used recruiting language (e.g. "recruitment open") but didn't say "portal". Offers and commitments come from the players' own posts. Phone numbers and emails are removed from quoted posts.</footer>
 </main>
 <script>
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{{
