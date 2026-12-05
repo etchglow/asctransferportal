@@ -73,6 +73,37 @@ def ocr_image(url: str, exe: str) -> str:
         os.remove(path)
 
 
+POSITIONS = {
+    "QB": r"qb|quarterback",
+    "RB": r"rb|hb|fb|running ?back|halfback|fullback",
+    "WR": r"wr|wide ?receiver|receiver|slot",
+    "TE": r"te|tight ?end",
+    "OL": r"ol|ot|og|offensive ?line(?:man)?|guard|center",
+    "DL": r"dl|dt|de|nt|edge|defensive ?(?:line(?:man)?|tackle|end)|nose ?tackle",
+    "LB": r"lb|olb|ilb|mlb|linebacker",
+    "DB": r"db|cb|fs|ss|safety|corner(?:back)?|nickel|defensive ?back",
+    "ST": r"ls|kicker|punter|long ?snapper",
+}
+_POS_RE = {g: re.compile(rf"(?<![a-z])(?:{p})(?![a-z])", re.I) for g, p in POSITIONS.items()}
+
+
+def pos_groups(text: str) -> set[str]:
+    """Position groups named in text: 'DT/NT/DE' -> {'DL'}; 'Defensive Back' -> {'DB'}."""
+    return {g for g, r in _POS_RE.items() if r.search(text or "")}
+
+
+# A screenshot of the player's NCAA Transfer Portal record: "Transfer Portal" plus the
+# record's field labels. OCR often mangles a few letters, so any two labels will do.
+SCREENSHOT_FIELDS = re.compile(
+    r"date entered|entered on|portal entry|status|active|institution|ncaa id|sport|"
+    r"division|eligibility|withdrawn|notification of transfer|student[- ]athlete", re.I)
+
+
+def is_portal_screenshot(img_text: str) -> bool:
+    return bool(re.search(r"p[o0]rta[l1i|]", img_text, re.I)) and len(
+        {m.group(0).lower() for m in SCREENSHOT_FIELDS.finditer(img_text)}) >= 2
+
+
 def norm_words(s: str) -> set[str]:
     return set(re.findall(r"[a-z]+", re.sub(r"['’`]", "", s.lower())))
 
@@ -82,6 +113,8 @@ class Rosters:
 
     def __init__(self) -> None:
         self.players = load_watchlist()
+        schools = json.loads((DATA.parent / "schools.json").read_text(encoding="utf-8"))["schools"]
+        self.aliases = {s["id"]: s["aliases"] + [s["name"]] + s.get("team_x", []) for s in schools}
         self.by_handle: dict[str, dict] = {}
         for p in self.players:
             if p["x_handle"]:
@@ -98,12 +131,34 @@ class Rosters:
                     self.by_handle[r["x_handle"].lower().lstrip("@")] = hit or {
                         "school_id": r["school_id"], "name": r["name"], "position": "?", "x_handle": r["x_handle"]}
 
-    def match(self, user: dict) -> list[dict]:
+    def name_candidates(self, user: dict) -> list[dict]:
+        """Roster players whose first and last names appear in the account's display name."""
+        words = norm_words(user.get("name", ""))
+        return [p for p in self.players if first_last_in(p["name"], words)]
+
+    def match(self, user: dict, text: str = "") -> list[dict]:
         p = self.by_handle.get(user.get("username", "").lower())
         if p:
             return [p]
         words = norm_words(user.get("name", ""))
-        return [p for p in self.players if first_last_in(p["name"], words)]
+        # A name alone isn't enough: common names collide across schools (ETBU WR Jordan Jones
+        # vs. a Campbell DT named Jordan Jones). The player's school must appear in the
+        # author's bio or the post.
+        # author's bio or the post, or the position in the post/bio must match the roster's.
+        where = f'{user.get("description", "")} {text}'.lower()
+        said = pos_groups(f'{user.get("description", "")} {user.get("name", "")} {text}')
+        hits = []
+        for p in self.players:
+            if first_last_in(p["name"], words):
+                school = any(a.lower() in where for a in self.aliases.get(p["school_id"], []))
+                position = bool(said & pos_groups(p.get("position", "")))
+                if school or position:
+                    hits.append(p)
+                else:
+                    print(f'  name-only match ignored: @{user.get("username")} "{user.get("name")}" '
+                          f'({"/".join(sorted(said)) or "no position"}) vs {p["name"]}, '
+                          f'{p["school_id"]} {p.get("position", "")}')
+        return hits
 
     def handles_for(self, school_id: str) -> list[str]:
         return sorted({h for h, p in self.by_handle.items() if p["school_id"] == school_id})
@@ -210,7 +265,7 @@ def main() -> int:
                     continue
                 text = t.get("note_tweet", {}).get("text") or t.get("text", "")
                 author = users.get(t.get("author_id"), {})
-                players = rosters.match(author)
+                players = rosters.match(author, text)
                 tagged = False
                 if not players:  # a news/edits account: credit the known players it @-mentions
                     players = [rosters.by_handle[h.lower()] for h in dict.fromkeys(re.findall(r"@(\w{1,15})", text))
@@ -221,17 +276,27 @@ def main() -> int:
                 bio = (author.get("description", "") + " " + text).lower()
                 tied = bool(players) or any(x.lower() in bio for x in s["aliases"])
                 strong, weak = bool(STRONG.search(text)), bool(WEAK.search(text))
-                via_ocr = False
-                if not (strong or weak) and tess and tied:
-                    # No wording in the post: read any photos, which is where the graphic says "portal".
+                via_ocr = screenshot = False
+                # Read the post's photos when (a) the post has no wording but its author is tied to
+                # the school (the graphic may say "portal"), or (b) the author shares a roster
+                # player's name but nothing confirmed it: a portal-entry screenshot or graphic
+                # can name his school or position.
+                unconfirmed = not players and bool(rosters.name_candidates(author))
+                if tess and ((not (strong or weak) and tied) or unconfirmed):
                     photos = [media[k]["url"] for k in t.get("attachments", {}).get("media_keys", [])
                               if k in media and media[k].get("type") == "photo" and media[k].get("url")]
                     img_text = " ".join(ocr_image(u, tess) for u in photos[:4])
                     ocr_count += len(photos[:4])
-                    if img_text and (STRONG.search(img_text) or WEAK.search(img_text)):
-                        strong, weak = bool(STRONG.search(img_text)), bool(WEAK.search(img_text))
-                        text = f"{text}\n[image text] {img_text[:400]}"
-                        via_ocr = True
+                    if img_text:
+                        screenshot = is_portal_screenshot(img_text)
+                        if unconfirmed:
+                            players = rosters.match(author, f"{text} {img_text}")
+                            tied = tied or bool(players)
+                        if screenshot or STRONG.search(img_text) or WEAK.search(img_text):
+                            strong = strong or screenshot or bool(STRONG.search(img_text))
+                            weak = weak or bool(WEAK.search(img_text))
+                            text = f"{text}\n[image text] {img_text[:400]}"
+                            via_ocr = True
                 if not (strong or weak):
                     continue
                 if not players and not strong:
@@ -245,7 +310,8 @@ def main() -> int:
                     "username": author.get("username"), "author_name": author.get("name"),
                     "text": redact(text), "url": f'https://x.com/{author.get("username", "i")}/status/{t["id"]}',
                     "players": [f'{p["name"]} ({p["school_id"]}, {p["position"]})' for p in players],
-                    "found_via": (f"teammate:@{handle}" if t.get("author_id") != uid else "timeline") + (" +ocr" if via_ocr else ""),
+                    "found_via": (f"teammate:@{handle}" if t.get("author_id") != uid else "timeline")
+                                 + (" +screenshot" if screenshot else " +ocr" if via_ocr else ""),
                     "signal": "strong" if strong else "weak",
                     **({"tagged": True} if tagged else {}),  # author isn't the player; don't save their handle
                 }
