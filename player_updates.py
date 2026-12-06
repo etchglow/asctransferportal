@@ -36,15 +36,20 @@ SCHOOL_AFTER = re.compile(
     r"(?i:offer (?:from|by)|committed to|commitment to|commit(?:ting)? to|offered by)\s+(?i:the\s+)?"
     r"(?P<school>[A-Z0-9][\w&'’.\- ]{1,48}?)" + _END)
 MENTION = re.compile(r"@(\w{1,15})")
-COACHY = re.compile(r"^coach|coach$|^c_|^cb_", re.I)
+# "offer from @GracelandFB": the account right after the phrase is the school's.
+MENTION_AFTER = re.compile(r"(?i:offer (?:from|by)|committed to|commit(?:ting)? to|offered by)\s+@(\w{1,15})")
+COACHY = re.compile(r"coach|^c_|^cb_", re.I)
 
 
 def school_named(text: str) -> str:
     """Best guess at the school a post names: text after 'offer from'/'committed to', else the
-    first tagged account that doesn't look like a coach's."""
+    account tagged there, else the first tagged account that doesn't look like a coach's."""
     m = SCHOOL_AFTER.search(text)
     if m:
         return tidy_school(m.group("school"))
+    m = MENTION_AFTER.search(text)
+    if m:
+        return "@" + m.group(1)
     for h in MENTION.findall(text):
         if not COACHY.search(h):
             return "@" + h
@@ -134,6 +139,11 @@ def read_updates() -> list[dict]:
     if not UPDATES.exists():
         return []
     return [json.loads(l) for l in UPDATES.read_text(encoding="utf-8").split("\n") if l.strip()]
+
+
+def rewrite(updates: list[dict]) -> None:
+    """Replace the whole file (used when older updates get their school filled in)."""
+    UPDATES.write_text("".join(post_line(u) for u in updates), encoding="utf-8")
 
 
 def save(updates: list[dict]) -> None:

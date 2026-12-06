@@ -18,7 +18,7 @@ import json
 import re
 from pathlib import Path
 
-from player_updates import read_updates, tidy_school
+from player_updates import read_updates, school_named, tidy_school
 from x_search import DATA, known_handles, load_aggregators, load_watchlist, read_posts, redact, tagged_players
 
 ROOT = Path(__file__).resolve().parent
@@ -141,7 +141,11 @@ def build() -> list[dict]:
     news: dict[tuple[str, str], list[dict]] = {}
     for u in sorted(read_updates(), key=lambda u: u.get("created_at", "")):
         if (u.get("created_at") or "") >= season_start:
-            u["school"] = tidy_school(u.get("school", ""))
+            # Read the school from the post again, so offers saved by an older version of the
+            # rules pick up later fixes. A school read from the graphic is kept as it is.
+            if u.get("school_from") != "image":
+                u["school"] = school_named(u.get("text", "")) or u.get("school", "")
+            u["school"] = tidy_school(u["school"])
             news.setdefault((u["school_id"], u["name"].lower()), []).append(u)
 
     out = []

@@ -36,7 +36,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 
-from player_updates import classify, read_updates, save as save_updates, school_in_image
+from player_updates import classify, read_updates, rewrite as rewrite_updates, save as save_updates, school_in_image, school_named
 from x_search import DATA, POSTS, call_api, first_last_in, load_watchlist, post_line, read_posts, redact
 
 STATE = DATA / "teammate_state.json"
@@ -192,6 +192,48 @@ def fetch_timeline(uid: str, window: dict, n: int) -> dict:
     return call_api(f"users/{uid}/tweets", {**TIMELINE_PARAMS, **window, "max_results": n})
 
 
+def backfill_schools(tess: str, rosters: "Rosters") -> int:
+    """Saved offers/commitments whose post names no school (blank or only a tagged @account),
+    and whose images were never read: fetch those posts once (about $0.005 each) and look for
+    the school in their graphics. Each is marked image_checked so it's tried only once.
+    Returns the number of images read."""
+    saved = read_updates()
+    todo = [u for u in saved if (not u.get("school") or u["school"].startswith("@"))
+            and u.get("school_from") != "image" and not u.get("image_checked")]
+    todo = [u for u in todo if not school_named_text(u)]  # the post itself names it after all
+    if not todo:
+        return 0
+    n = 0
+    for i in range(0, len(todo), 100):
+        batch = todo[i:i + 100]
+        try:
+            res = call_api("tweets", {"ids": ",".join(u["id"] for u in batch),
+                                      "expansions": "attachments.media_keys", "media.fields": "type,url"})
+        except Exception as e:  # a failed lookup shouldn't stop the scan; try again next run
+            print(f"Offer image backfill failed: {e}")
+            return n
+        media = {m["media_key"]: m for m in res.get("includes", {}).get("media", [])}
+        posts = {t["id"]: t for t in res.get("data", [])}
+        for u in batch:
+            t = posts.get(u["id"], {})
+            photos = [media[k]["url"] for k in t.get("attachments", {}).get("media_keys", [])
+                      if k in media and media[k].get("type") == "photo" and media[k].get("url")][:4]
+            n += len(photos)
+            school = school_in_image("\n".join(ocr_image(p, tess, lines=True) for p in photos),
+                                     rosters.aliases.get(u["school_id"], []), u.get("name", "")) if photos else ""
+            u["image_checked"] = True
+            if school:
+                u["school"], u["school_from"] = school, "image"
+                print(f"Offer school read from image: {u['name']} -> {school}  {u['url']}")
+    rewrite_updates(saved)
+    return n
+
+
+def school_named_text(u: dict) -> str:
+    s = school_named(u.get("text", ""))
+    return s if s and not s.startswith("@") else ""
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
@@ -228,6 +270,8 @@ def main() -> int:
     read = ocr_count = 0
     updates: list[dict] = []  # offers and commitments
     update_ids = {u["id"] for u in read_updates()}
+    if tess:
+        ocr_count += backfill_schools(tess, rosters)
     for s in schools:
         ids = lookup_ids(plan[s["id"]], state["ids"])
         for handle, uid in ids.items():
@@ -289,7 +333,7 @@ def main() -> int:
                     update_ids.add(t["id"])
                     updates.append({
                         "id": t["id"], "school_id": me["school_id"], "name": me["name"], "username": handle,
-                        "created_at": t.get("created_at", ""), "type": kind, "school": school, "school_from": school_from,
+                        "created_at": t.get("created_at", ""), "type": kind, "school": school, "school_from": school_from, "image_checked": bool(tess),
                         "text": redact(text)[:500], "url": f"https://x.com/{handle}/status/{t['id']}",
                     })
             # Candidates: the player's own original posts, plus every post they reposted or quoted.
