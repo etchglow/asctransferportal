@@ -36,7 +36,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 
-from player_updates import classify, read_updates, save as save_updates
+from player_updates import classify, read_updates, save as save_updates, school_in_image
 from x_search import DATA, POSTS, call_api, first_last_in, load_watchlist, post_line, read_posts, redact
 
 STATE = DATA / "teammate_state.json"
@@ -54,8 +54,9 @@ def find_tesseract() -> str | None:
         (p for p in (r"C:\Program Files\Tesseract-OCR\tesseract.exe",) if os.path.exists(p)), None)
 
 
-def ocr_image(url: str, exe: str) -> str:
-    """Download an X photo and return its text. Only pbs.twimg.com images are fetched."""
+def ocr_image(url: str, exe: str, lines: bool = False) -> str:
+    """Download an X photo and return its text (one line per text line with lines=True).
+    Only pbs.twimg.com images are fetched."""
     u = urllib.parse.urlparse(url)
     if u.scheme != "https" or u.hostname != "pbs.twimg.com":
         return ""
@@ -66,6 +67,8 @@ def ocr_image(url: str, exe: str) -> str:
         with urllib.request.urlopen(req, timeout=30) as r, open(path, "wb") as f:
             f.write(r.read(10_000_000))
         out = subprocess.run([exe, path, "stdout"], capture_output=True, text=True, timeout=60)
+        if lines:
+            return "\n".join(" ".join(l.split()) for l in out.stdout.splitlines() if l.strip())
         return " ".join(out.stdout.split())
     except Exception as e:  # a failed image shouldn't stop the scan
         print(f"  OCR failed for {url}: {e}")
@@ -270,10 +273,23 @@ def main() -> int:
                 hit = classify(text)
                 if hit and me:
                     kind, school = hit
+                    school_from = "post" if school and not school.startswith("@") else ""
+                    if not school_from and tess:
+                        # No school written in the post (or only a tagged account): read the graphic.
+                        photos = [media[k]["url"] for k in t.get("attachments", {}).get("media_keys", [])
+                                  if k in media and media[k].get("type") == "photo" and media[k].get("url")]
+                        found_school = school_in_image(
+                            "\n".join(ocr_image(u, tess, lines=True) for u in photos[:4]),
+                            rosters.aliases.get(me["school_id"], []), me["name"])
+                        ocr_count += len(photos[:4])
+                        if found_school:
+                            school, school_from = found_school, "image"
+                    if school.startswith("@"):
+                        school_from = "tag"
                     update_ids.add(t["id"])
                     updates.append({
                         "id": t["id"], "school_id": me["school_id"], "name": me["name"], "username": handle,
-                        "created_at": t.get("created_at", ""), "type": kind, "school": school,
+                        "created_at": t.get("created_at", ""), "type": kind, "school": school, "school_from": school_from,
                         "text": redact(text)[:500], "url": f"https://x.com/{handle}/status/{t['id']}",
                     })
             # Candidates: the player's own original posts, plus every post they reposted or quoted.

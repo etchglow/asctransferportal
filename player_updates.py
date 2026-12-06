@@ -63,6 +63,7 @@ def tidy_school(name: str) -> str:
     name = FILLER.sub("", (name or "").strip(" -")).strip()
     if not name or name.startswith("@"):
         return name
+    shouting = name.isupper()  # an all-caps graphic: every word gets tidied
     words = []
     for i, w in enumerate(name.split()):
         if i and w.lower() in SMALL_WORDS:
@@ -72,12 +73,51 @@ def tidy_school(name: str) -> str:
         for part in w.split("-"):
             if part.lower() in UPPER_WORDS:
                 parts.append(part.upper())
-            elif part.islower() or (part.isupper() and len(part) > 4):
+            elif part.islower() or (part.isupper() and (len(part) > 4 or shouting)):
                 parts.append(part[:1].upper() + part[1:].lower())
             else:
                 parts.append(part)
         words.append("-".join(parts))
     return " ".join(words)
+
+
+# A school's name on an offer graphic: "Sul Ross State University", "University of Texas at
+# Tyler", "Texas A&M-Commerce". Words must start with a capital (graphics are usually all caps),
+# which keeps OCR noise and ordinary sentences out.
+_W = r"[A-Z][A-Za-z&'’.\-]*"
+_KEY = r"(?i:State University|University|College|State|Tech|A&M(?:-[a-z]+)?|Institute|Academy)"
+IMAGE_SCHOOL = re.compile(
+    rf"\b(?i:University|College) (?i:of)(?: (?i:the|at))?(?: {_W}){{1,4}}"
+    rf"|\b(?:{_W} ){{0,4}}{_W}[ -]{_KEY}\b(?: (?i:University))?")
+# Words on a graphic that come before the school's name, never part of it.
+LEAD_NOISE = {"congratulations", "congrats", "blessed", "to", "receive", "received", "an", "a", "offer",
+              "from", "by", "the", "after", "great", "conversation", "with", "coach", "i", "am", "have",
+              "my", "first", "official", "agtg", "proud", "excited", "announce", "committed", "commit",
+              "transfer", "portal", "and", "on", "of", "receiving", "earned", "for", "pwo", "walk-on"}
+NOT_SCHOOL = re.compile(r"\b(?:high school|hs|isd)\b", re.I)
+
+
+def school_in_image(img_text: str, own_school: list[str], player: str = "") -> str:
+    """The school an offer graphic names, read from OCR text (one line per text line).
+    'offer from X' wins; else the first line naming a college that isn't the player's own."""
+    flat = " ".join(img_text.split())
+    m = SCHOOL_AFTER.search(flat)
+    if m and not any(a.lower() in m.group("school").lower() for a in own_school if len(a) > 3):
+        return tidy_school(m.group("school"))
+    own = [a.lower() for a in own_school if len(a) > 3 and not a.startswith("@")]
+    skip = LEAD_NOISE | {w.lower() for w in player.split()}
+    for line in img_text.splitlines():
+        for m in IMAGE_SCHOOL.finditer(line):
+            words = m.group(0).strip(" -").split()
+            while len(words) > 1 and words[0].lower().strip(".,!") in skip:
+                words.pop(0)
+            name = " ".join(words)
+            low = name.lower()
+            if len(words) < 2 and "-" not in name or NOT_SCHOOL.search(name) \
+                    or any(a in low or low in a for a in own):
+                continue
+            return tidy_school(name)
+    return ""
 
 
 def classify(text: str) -> tuple[str, str] | None:
