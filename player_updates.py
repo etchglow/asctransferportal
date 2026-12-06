@@ -33,7 +33,7 @@ WALK_ON = re.compile(r"walk[- ]?on|\bPWO\b", re.I)
 # break, a hashtag, a mention, an emoji or a link.
 _END = r"(?=[!.,;:?\n#@|(]|\s+(?:and|to play|for|after|i |🙏)|\s*https?://|\s*[\U0001F300-\U0001FAFF☀-➿]|$)"
 SCHOOL_AFTER = re.compile(
-    r"(?:offer (?:from|by)|committed to|commitment to|commit(?:ting)? to|offered by)\s+(?:the\s+)?"
+    r"(?i:offer (?:from|by)|committed to|commitment to|commit(?:ting)? to|offered by)\s+(?i:the\s+)?"
     r"(?P<school>[A-Z0-9][\w&'’.\- ]{1,48}?)" + _END)
 MENTION = re.compile(r"@(\w{1,15})")
 COACHY = re.compile(r"^coach|coach$|^c_|^cb_", re.I)
@@ -44,11 +44,40 @@ def school_named(text: str) -> str:
     first tagged account that doesn't look like a coach's."""
     m = SCHOOL_AFTER.search(text)
     if m:
-        return m.group("school").strip(" -")
+        return tidy_school(m.group("school"))
     for h in MENTION.findall(text):
         if not COACHY.search(h):
             return "@" + h
     return ""
+
+
+SMALL_WORDS = {"of", "at", "the", "and", "in"}
+UPPER_WORDS = {"a&m", "ut", "utsa", "utep", "smu", "tcu", "byu", "ucla", "usc", "lsu", "unlv",
+               "nmsu", "umhb", "etbu", "hpu", "ul", "ccu"}
+FILLER = re.compile(r"^(?:the|an?)\s+|\s+(?:football|fb)$|\s+(?:program|team)$", re.I)
+
+
+def tidy_school(name: str) -> str:
+    """'Sul Ross state university' -> 'Sul Ross State University'. Leaves @handles alone; only
+    fixes the case of words typed in lowercase or ALL CAPS, so 'McMurry' stays as written."""
+    name = FILLER.sub("", (name or "").strip(" -")).strip()
+    if not name or name.startswith("@"):
+        return name
+    words = []
+    for i, w in enumerate(name.split()):
+        if i and w.lower() in SMALL_WORDS:
+            words.append(w.lower())
+            continue
+        parts = []
+        for part in w.split("-"):
+            if part.lower() in UPPER_WORDS:
+                parts.append(part.upper())
+            elif part.islower() or (part.isupper() and len(part) > 4):
+                parts.append(part[:1].upper() + part[1:].lower())
+            else:
+                parts.append(part)
+        words.append("-".join(parts))
+    return " ".join(words)
 
 
 def classify(text: str) -> tuple[str, str] | None:

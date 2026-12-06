@@ -18,7 +18,7 @@ import json
 import re
 from pathlib import Path
 
-from player_updates import read_updates
+from player_updates import read_updates, tidy_school
 from x_search import DATA, known_handles, load_aggregators, load_watchlist, read_posts, redact, tagged_players
 
 ROOT = Path(__file__).resolve().parent
@@ -141,6 +141,7 @@ def build() -> list[dict]:
     news: dict[tuple[str, str], list[dict]] = {}
     for u in sorted(read_updates(), key=lambda u: u.get("created_at", "")):
         if (u.get("created_at") or "") >= season_start:
+            u["school"] = tidy_school(u.get("school", ""))
             news.setdefault((u["school_id"], u["name"].lower()), []).append(u)
 
     out = []
@@ -217,15 +218,16 @@ def write_html(rows: list[dict]) -> None:
         quote = f'<div class="q">{e(r["evidence_text"])}</div>' if r["evidence_text"] else ""
         link = f'<a href="{e(r["evidence"])}">post</a>' if r["evidence"] else ""
         offer_links = ", ".join(
-            f'<a href="{e(u["url"])}">{e(u["school"] or "offer")}</a>{" (walk-on)" if u["type"] == "walk-on offer" else ""}'
+            f'<div><a href="{e(u["url"])}">{e(u["school"] or "offer (see post)")}</a>'
+            f'{' <span class="sub">walk-on</span>' if u["type"] == "walk-on offer" else ""}</div>'
             for u in r["offer_list"])
-        offers = f'<div class="sub">Offers: {offer_links}</div>' if offer_links else ""
         commit = (f' · <a href="{e(r["commit_url"])}">committed to {e(r["committed_to"])}</a> ({e(r["commit_date"])})'
                   if r["committed_to"] else "")
         body.append(
             f'<tr data-s="{e(r["school"])}"><td><span class="st {cls}">{e(r["status"])}</span></td>'
-            f'<td><b>{e(r["name"])}</b><div class="sub">{e(r["position"])} · {e(r["class_year"])} {handle}</div>{offers}{quote}</td>'
+            f'<td><b>{e(r["name"])}</b><div class="sub">{e(r["position"])} · {e(r["class_year"])} {handle}</div>{quote}</td>'
             f'<td>{e(r["school"])}</td><td class="num">{e(r["first_seen"])}</td>'
+            f'<td class="offers">{offer_links or '<span class="sub">–</span>'}</td>'
             f'<td>{link}{commit}{(" · " + e(r["note"])) if r["note"] else ""}</td></tr>')
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     n_in = sum(r["status"] == "In portal" for r in rows)
@@ -246,7 +248,7 @@ button span{{color:var(--mut)}}button.on{{border-color:var(--fg)}}
 table{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}}
 th,td{{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}}th{{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}}
 tr:last-child td{{border-bottom:0}}.sub{{color:var(--mut);font-size:13px}}.q{{color:var(--mut);font-size:13px;margin-top:6px;max-width:520px}}
-.num{{font-variant-numeric:tabular-nums;white-space:nowrap}}a{{color:inherit}}
+.offers{{font-size:13px;min-width:140px}}.offers div+div{{margin-top:4px}}.num{{font-variant-numeric:tabular-nums;white-space:nowrap}}a{{color:inherit}}
 .st{{font-size:12px;font-weight:600;white-space:nowrap}}.st.in{{color:var(--in)}}.st.likely{{color:var(--likely)}}.st.done{{color:var(--done)}}
 footer{{color:var(--mut);font-size:13px;margin-top:20px}}
 @media (max-width:640px){{th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){{display:none}}}}
@@ -255,7 +257,7 @@ footer{{color:var(--mut);font-size:13px;margin-top:20px}}
 <p class="lede">American Southwest Conference football players who have announced a transfer-portal entry on X.</p>
 <div class="stats"><div><b>{n_in}</b><span>In portal</span></div><div><b>{n_likely}</b><span>Likely (recruiting post)</span></div><div><b>{n_done}</b><span>Committed</span></div><div><b>{len(rows)}</b><span>Total</span></div></div>
 <div class="chips"><button class="on" data-s="">All <span>{len(rows)}</span></button>{chips}</div>
-<table><thead><tr><th>Status</th><th>Player</th><th>School</th><th>Seen</th><th>Source</th></tr></thead>
+<table><thead><tr><th>Status</th><th>Player</th><th>School</th><th>Seen</th><th>Offers</th><th>Source</th></tr></thead>
 <tbody>{"".join(body)}</tbody></table>
 <footer>Updated {updated}. "Likely" means the player's post used recruiting language (e.g. "recruitment open") but didn't say "portal". Offers and commitments come from the players' own posts. Phone numbers and emails are removed from quoted posts.</footer>
 </main>

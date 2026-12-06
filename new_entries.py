@@ -39,8 +39,9 @@ def main() -> int:
     committed = [r for k, r in new.items() if r.get("committed_to") and not old.get(k, {}).get("committed_to")]
     offers = []
     for k, r in new.items():
-        before = {x.strip() for x in (old.get(k, {}).get("offers") or "").split(";") if x.strip()}
-        fresh = [x.strip() for x in (r.get("offers") or "").split(";") if x.strip() and x.strip() not in before]
+        # Case-insensitive, so a school name whose capitals were tidied doesn't count as new.
+        before = {x.strip().lower() for x in (old.get(k, {}).get("offers") or "").split(";") if x.strip()}
+        fresh = [x.strip() for x in (r.get("offers") or "").split(";") if x.strip() and x.strip().lower() not in before]
         if fresh:
             offers.append((r, fresh))
     if not added and not upgraded and not committed and not offers:
