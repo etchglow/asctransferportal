@@ -18,7 +18,7 @@ import json
 import re
 from pathlib import Path
 
-from player_updates import read_updates, school_named, tidy_school
+from player_updates import read_updates, school_in_image, school_named, tidy_school
 from x_search import DATA, known_handles, load_aggregators, load_watchlist, read_posts, redact, tagged_players
 
 ROOT = Path(__file__).resolve().parent
@@ -143,8 +143,17 @@ def build() -> list[dict]:
         if (u.get("created_at") or "") >= season_start:
             # Read the school from the post again, so offers saved by an older version of the
             # rules pick up later fixes. A school read from the graphic is kept as it is.
-            if u.get("school_from") != "image":
-                u["school"] = school_named(u.get("text", "")) or u.get("school", "")
+            # The graphic's saved text is re-read the same way when the post doesn't name it.
+            in_post = school_named(u.get("text", ""))
+            in_image = ""
+            if u.get("image_text") and (not in_post or in_post.startswith("@")):
+                in_image = school_in_image(u["image_text"], aliases.get(u["school_id"], []), u.get("name", ""))
+            if in_post and not in_post.startswith("@"):
+                u["school"] = in_post
+            elif in_image:
+                u["school"] = in_image
+            elif u.get("school_from") != "image":
+                u["school"] = in_post or u.get("school", "")
             u["school"] = tidy_school(u["school"])
             news.setdefault((u["school_id"], u["name"].lower()), []).append(u)
 

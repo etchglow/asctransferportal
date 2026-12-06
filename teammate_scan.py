@@ -219,9 +219,14 @@ def backfill_schools(tess: str, rosters: "Rosters") -> int:
             photos = [media[k]["url"] for k in t.get("attachments", {}).get("media_keys", [])
                       if k in media and media[k].get("type") == "photo" and media[k].get("url")][:4]
             n += len(photos)
-            school = school_in_image("\n".join(ocr_image(p, tess, lines=True) for p in photos),
-                                     rosters.aliases.get(u["school_id"], []), u.get("name", "")) if photos else ""
+            img_text = "\n".join(ocr_image(p, tess, lines=True) for p in photos)
+            school = school_in_image(img_text, rosters.aliases.get(u["school_id"], []), u.get("name", ""))
             u["image_checked"] = True
+            if img_text.strip():
+                # Kept (phones/emails removed) so build_tracker can re-read it when the rules improve.
+                u["image_text"] = redact(img_text)[:600]
+            else:
+                print(f"  No text read from the images of {u['url']}")
             if school:
                 u["school"], u["school_from"] = school, "image"
                 print(f"Offer school read from image: {u['name']} -> {school}  {u['url']}")
@@ -318,13 +323,13 @@ def main() -> int:
                 if hit and me:
                     kind, school = hit
                     school_from = "post" if school and not school.startswith("@") else ""
+                    img_text = ""
                     if not school_from and tess:
                         # No school written in the post (or only a tagged account): read the graphic.
                         photos = [media[k]["url"] for k in t.get("attachments", {}).get("media_keys", [])
                                   if k in media and media[k].get("type") == "photo" and media[k].get("url")]
-                        found_school = school_in_image(
-                            "\n".join(ocr_image(u, tess, lines=True) for u in photos[:4]),
-                            rosters.aliases.get(me["school_id"], []), me["name"])
+                        img_text = "\n".join(ocr_image(u, tess, lines=True) for u in photos[:4])
+                        found_school = school_in_image(img_text, rosters.aliases.get(me["school_id"], []), me["name"])
                         ocr_count += len(photos[:4])
                         if found_school:
                             school, school_from = found_school, "image"
@@ -336,6 +341,8 @@ def main() -> int:
                         "created_at": t.get("created_at", ""), "type": kind, "school": school, "school_from": school_from, "image_checked": bool(tess),
                         "text": redact(text)[:500], "url": f"https://x.com/{handle}/status/{t['id']}",
                     })
+                    if img_text.strip():
+                        updates[-1]["image_text"] = redact(img_text)[:600]
             # Candidates: the player's own original posts, plus every post they reposted or quoted.
             cands = [t for t in own if not t.get("referenced_tweets")] + [t for i in inc for t in i.get("tweets", [])]
             for t in cands:

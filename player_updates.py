@@ -59,7 +59,7 @@ def school_named(text: str) -> str:
 SMALL_WORDS = {"of", "at", "the", "and", "in"}
 UPPER_WORDS = {"a&m", "ut", "utsa", "utep", "smu", "tcu", "byu", "ucla", "usc", "lsu", "unlv",
                "nmsu", "umhb", "etbu", "hpu", "ul", "ccu"}
-FILLER = re.compile(r"^(?:the|an?)\s+|\s+(?:football|fb)$|\s+(?:program|team)$", re.I)
+FILLER = re.compile(r"^(?:the|an?)\s+|\s+(?:football|fb|athletics)$|\s+(?:program|team)$", re.I)
 
 
 def tidy_school(name: str) -> str:
@@ -90,7 +90,7 @@ def tidy_school(name: str) -> str:
 # Tyler", "Texas A&M-Commerce". Words must start with a capital (graphics are usually all caps),
 # which keeps OCR noise and ordinary sentences out.
 _W = r"[A-Z][A-Za-z&'’.\-]*"
-_KEY = r"(?i:State University|University|College|State|Tech|A&M(?:-[a-z]+)?|Institute|Academy)"
+_KEY = r"(?i:State University|University|College|State|Tech|A&M(?:-[a-z]+)?|Institute|Academy|Football|Athletics)"
 IMAGE_SCHOOL = re.compile(
     rf"\b(?i:University|College) (?i:of)(?: (?i:the|at))?(?: {_W}){{1,4}}"
     rf"|\b(?:{_W} ){{0,4}}{_W}[ -]{_KEY}\b(?: (?i:University))?")
