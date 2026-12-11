@@ -52,6 +52,13 @@ def not_own_announcement(text: str, aliases: list[str]) -> str:
     return "" if current else "doesn't name the school as a current one"
 
 
+def named_only_as_past(text: str, aliases: list[str]) -> bool:
+    """True when the post names the school, but every time as a past one ("Previously UMHB")."""
+    hits = [m for a in aliases for m in re.finditer(re.escape(a), text, re.I)]
+    return bool(hits) and all(
+        re.search(PAST + r"\W+(?:\w+\W+){0,5}$", text[max(0, m.start() - 60):m.start()], re.I) for m in hits)
+
+
 def post_date(url: str) -> str:
     """YYYY-MM-DD an X post was made, from the ID in its link (IDs encode their time)."""
     m = re.search(r"/status/(\d+)", url or "")
@@ -93,6 +100,12 @@ def build() -> list[dict]:
     season_start = f"{today.year if today.month >= 8 else today.year - 1}-08-01"
     posts = [p for p in posts if (p.get("created_at") or "9999") >= season_start]
 
+    # Non-roster accounts that, in any post, name the school only as a past one. Their other
+    # posts don't make them a current player either: Jordan Daniel (Alcorn State, "Previously
+    # UMHB") later posted "film from my time at UMHB… #TransferPortal".
+    past_school = {((p.get("username") or "").lower(), p["school_id"]) for p in posts
+                   if named_only_as_past(p.get("text", ""), aliases.get(p["school_id"], []))}
+
     players: dict[tuple[str, str], dict] = {}
     for post in posts:
         names = [parse_player(p) for p in post.get("players", [])]
@@ -115,6 +128,8 @@ def build() -> list[dict]:
             # AJ Williams III leaving New Mexico State, "having previously played for
             # Mary Hardin-Baylor", is neither.
             why = not_own_announcement(post.get("text", ""), aliases.get(post["school_id"], []))
+            if not why and ((post.get("username") or "").lower(), post["school_id"]) in past_school:
+                why = "another of this account's posts names the school as a past one"
             if why:
                 skipped.append((post, why))
                 continue
