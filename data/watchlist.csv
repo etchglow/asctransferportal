@@ -1,7 +1,7 @@
 school_id,school,name,jersey,position,class_year,hometown,high_school,x_handle,instagram,handle_source,bio_url
 hsu,Hardin-Simmons,Pedro Altamirano,1,K,Sr.,"Abilene, Texas",Clyde (Trinity Valley),,,,https://hsuathletics.com/sports/football/roster/pedro-altamirano/9099
 hsu,Hardin-Simmons,Jairdyn Anderson,2,WR,So.,"Whitney, Texas",Whitney (Central Missouri),,,,https://hsuathletics.com/sports/football/roster/jairdyn-anderson/9266
-hsu,Hardin-Simmons,Dylan Hardin,3,WR,Jr.,"Frisco, Texas",Frisco (Midwestern State),,,,https://hsuathletics.com/sports/football/roster/dylan-hardin/9253
+hsu,Hardin-Simmons,Dylan Hardin,3,WR,Jr.,"Frisco, Texas",Frisco (Midwestern State),dylannhardinn,,manual,https://hsuathletics.com/sports/football/roster/dylan-hardin/9253
 hsu,Hardin-Simmons,Lucas Ragsdale,4,DE,Sr.,"Lorena, Texas",Lorena,,,,https://hsuathletics.com/sports/football/roster/lucas-ragsdale/9184
 hsu,Hardin-Simmons,Rowdy Rowan,5,CB,Gr.,"Quinlan, Texas",Ford,,,,https://hsuathletics.com/sports/football/roster/rowdy-rowan/9194
 hsu,Hardin-Simmons,Harrison Foster,6,S,Gr.,"Sweetwater, Texas",Sweetwater (ACU),,,,https://hsuathletics.com/sports/football/roster/harrison-foster/9137
@@ -214,9 +214,9 @@ umhb,Mary Hardin-Baylor,BJ Stewart,0,WR,Sr.,"Shreveport, LA",Woodlawn,,,,https:/
 umhb,Mary Hardin-Baylor,Isaiah Nesmith,1,WR,Sr.,"West Palm Beach, FL",American Heritage,,,,https://cruathletics.com/sports/football/roster/isaiah-nesmith/13251
 umhb,Mary Hardin-Baylor,Scooby Carter,2,CB,Jr.,"Fort Worth, TX",Mansfield Legacy,,,,https://cruathletics.com/sports/football/roster/scooby-carter/13211
 umhb,Mary Hardin-Baylor,Jet Hayes,3,RB/WR,So.,"Ruston, LA",Ruston,,,,https://cruathletics.com/sports/football/roster/jet-hayes/13411
-umhb,Mary Hardin-Baylor,Nikk Williams,4,CB,Sr.,"Beaumont, TX",United,,,,https://cruathletics.com/sports/football/roster/nikk-williams/13433
+umhb,Mary Hardin-Baylor,Nikk Williams,4,CB,Sr.,"Beaumont, TX",United,und3rated_nikk,,manual,https://cruathletics.com/sports/football/roster/nikk-williams/13433
 umhb,Mary Hardin-Baylor,Gavin Brzezinski,5,S,Sr.,"Cedar Park, TX",Leander,,,,https://cruathletics.com/sports/football/roster/gavin-brzezinski/13210
-umhb,Mary Hardin-Baylor,Keilan Carver,6,DB,So.,"Montgomery, TX",Montgomery,,,,https://cruathletics.com/sports/football/roster/keilan-carver/13212
+umhb,Mary Hardin-Baylor,Keilan Carver,6,DB,So.,"Montgomery, TX",Montgomery,CarverKeilan,,manual,https://cruathletics.com/sports/football/roster/keilan-carver/13212
 umhb,Mary Hardin-Baylor,Ty'Zavion Hafford,7,RB,Fr.,"Silsbee, TX",Silsbee,,,,https://cruathletics.com/sports/football/roster/ty-zavion-hafford/13316
 umhb,Mary Hardin-Baylor,Joey Johnson,9,S,Sr.,"Dallas, TX",Cedar Hill,,,,https://cruathletics.com/sports/football/roster/joey-johnson/13241
 umhb,Mary Hardin-Baylor,Ryland Walker,10,QB,Jr.,"Bulverde, TX",Smithson Valley,,,,https://cruathletics.com/sports/football/roster/ryland-walker/13270
@@ -285,7 +285,7 @@ umhb,Mary Hardin-Baylor,Travion Watson,81,WR,Sr.,"Orlando, FL",Saint Mary's,,,,h
 umhb,Mary Hardin-Baylor,Trace Meullion,82,WR,Fr.,"Houston, TX",Bridgeland,,,,https://cruathletics.com/sports/football/roster/trace-meullion/13342
 umhb,Mary Hardin-Baylor,Kade Kubecka,83,TE,Jr.,"Inez, TX",Industrial,,,,https://cruathletics.com/sports/football/roster/kade-kubecka/13243
 umhb,Mary Hardin-Baylor,Jaiden Booe,84,WR,Fr.,"Austin, TX",McCallum,,,,https://cruathletics.com/sports/football/roster/jaiden-booe/13442
-umhb,Mary Hardin-Baylor,Mitchell George,85,WR,So.,"Wylie, TX",Wylie,,,,https://cruathletics.com/sports/football/roster/mitchell-george/13231
+umhb,Mary Hardin-Baylor,Mitchell George,85,WR,So.,"Wylie, TX",Wylie,Mitch62025,,manual,https://cruathletics.com/sports/football/roster/mitchell-george/13231
 umhb,Mary Hardin-Baylor,Mason Peacock,87,TE,Sr.,"Gunter, TX",Gunter,,,,https://cruathletics.com/sports/football/roster/mason-peacock/13253
 umhb,Mary Hardin-Baylor,Ryder Willie,88,TE,So.,"Austin, TX",Bowie,,,,https://cruathletics.com/sports/football/roster/ryder-willie/13273
 umhb,Mary Hardin-Baylor,Will McClintock,89,TE,Gr.,"Riesel, TX",Riesel,,,,https://cruathletics.com/sports/football/roster/will-mcclintock/13249
@@ -310,7 +310,7 @@ umhb,Mary Hardin-Baylor,Brooks Bouffard,,DE,Fr.,"Cedar Park, TX",Cedar Park,,,,h
 umhb,Mary Hardin-Baylor,Jackson Braudaway,,OL,Fr.,"Lewisville, TX",Lewisville,,,,https://cruathletics.com/sports/football/roster/jackson-braudaway/13289
 umhb,Mary Hardin-Baylor,Cade Bryant,,OL,Fr.,"Lumberton, TX",Legacy Christian,,,,https://cruathletics.com/sports/football/roster/cade-bryant/13290
 umhb,Mary Hardin-Baylor,Casen Burgins,,S,Fr.,"Arp, TX",Arp,,,,https://cruathletics.com/sports/football/roster/casen-burgins/13291
-umhb,Mary Hardin-Baylor,Hunter Cacciatore,,DE,Fr.,"San Antonio, TX",Ronald Reagan,,,,https://cruathletics.com/sports/football/roster/hunter-cacciatore/13292
+umhb,Mary Hardin-Baylor,Hunter Cacciatore,,DE,Fr.,"San Antonio, TX",Ronald Reagan,_hunt_42,,manual,https://cruathletics.com/sports/football/roster/hunter-cacciatore/13292
 umhb,Mary Hardin-Baylor,Jacob Cain,,CB,Fr.,"Corpus Christi, TX",Flour Bluff,,,,https://cruathletics.com/sports/football/roster/jacob-cain/13293
 umhb,Mary Hardin-Baylor,Kale Carr,,WR,Fr.,"Kountze, TX",Lumberton,,,,https://cruathletics.com/sports/football/roster/kale-carr/13294
 umhb,Mary Hardin-Baylor,Reid Castellanos,,K,So.,"San Antonio, TX",Marshall,,,,https://cruathletics.com/sports/football/roster/reid-castellanos/13213
@@ -379,7 +379,7 @@ umhb,Mary Hardin-Baylor,Izaiah Rios,,K,Fr.,"San Angelo, TX",Lake View,,,,https:/
 umhb,Mary Hardin-Baylor,Jordan Rios,,OL,Fr.,"San Antonio, TX",Sotomayor,,,,https://cruathletics.com/sports/football/roster/jordan-rios/13360
 umhb,Mary Hardin-Baylor,Jefferson Rivas-Hernandez,,RB,Fr.,"Houston, TX",Westbury,,,,https://cruathletics.com/sports/football/roster/jefferson-rivas-hernandez/13361
 umhb,Mary Hardin-Baylor,JC Rivers,,QB,Fr.,"Dallas, TX",Duncanville,,,,https://cruathletics.com/sports/football/roster/jc-rivers/13362
-umhb,Mary Hardin-Baylor,Karsten Robinson,,DB,So.,"Haslet, TX",Eaton,,,,https://cruathletics.com/sports/football/roster/karsten-robinson/13257
+umhb,Mary Hardin-Baylor,Karsten Robinson,,DB,So.,"Haslet, TX",Eaton,KarstenRobinson,,manual,https://cruathletics.com/sports/football/roster/karsten-robinson/13257
 umhb,Mary Hardin-Baylor,Brayden Rupert,,DE,Fr.,"League City, TX",Clear Falls,,,,https://cruathletics.com/sports/football/roster/brayden-rupert/13363
 umhb,Mary Hardin-Baylor,Juan Sanchez,,LB,Fr.,"Los Fresnos, TX",Los Fresnos,,,,https://cruathletics.com/sports/football/roster/juan-sanchez/13364
 umhb,Mary Hardin-Baylor,Colby Sanders,,TE,Fr.,"Seminole, TX",Seminole,,,,https://cruathletics.com/sports/football/roster/colby-sanders/13365
@@ -415,11 +415,11 @@ hpu,Howard Payne,Elijah Dillard,1,Linebacker,Jr.,"Carrollton, Texas",Newman Smit
 hpu,Howard Payne,Blessing Ngene,1,Running back,Sr.,"Katy, Texas",Madisonville HS,,,,https://hpusports.com/sports/football/roster/blessing-ngene/7067
 hpu,Howard Payne,Deuce Martin,2,Wide Receiver,So.,"Tyler, Texas",Tyler HS,,,,https://hpusports.com/sports/football/roster/deuce-martin/7119
 hpu,Howard Payne,Elijah Flowers-Goodloe,3,Defensive Line,So.,"San Marcos, Texas",Smithville HS,,,,https://hpusports.com/sports/football/roster/elijah-flowers-goodloe/7159
-hpu,Howard Payne,Ellis Myers,4,Wide Receiver,Jr.,"College Station, Texas",A&M Consolidated HS,,,,https://hpusports.com/sports/football/roster/ellis-myers/7066
+hpu,Howard Payne,Ellis Myers,4,Wide Receiver,Jr.,"College Station, Texas",A&M Consolidated HS,EllisMyers8,,manual,https://hpusports.com/sports/football/roster/ellis-myers/7066
 hpu,Howard Payne,Chance Hehman,5,Tight End,Jr.,"Pleasanton, Texas",Pleasanton HS,,,,https://hpusports.com/sports/football/roster/chance-hehman/7057
 hpu,Howard Payne,Donte Zeno,5,Defensive Back,So.,"Beaumont, Texas",Hamshire Fannett HS,,,,https://hpusports.com/sports/football/roster/donte-zeno/7172
 hpu,Howard Payne,Kevin Jacobs,6,Defensive Back,So.,"Dallas, Texas",Justin F. Kimball HS,,,,https://hpusports.com/sports/football/roster/kevin-jacobs/7059
-hpu,Howard Payne,J.D. Mays,6,Running Back,Jr.,"Houston, Texas",Cypress Falls HS,,,,https://hpusports.com/sports/football/roster/j-d-mays/7064
+hpu,Howard Payne,J.D. Mays,6,Running Back,Jr.,"Houston, Texas",Cypress Falls HS,mays_iv,,manual,https://hpusports.com/sports/football/roster/j-d-mays/7064
 hpu,Howard Payne,Jamel Toney-Black,7,Wide Receiver,So.,"Dallas, Texas",Woodrow Wilson HS,,,,https://hpusports.com/sports/football/roster/jamel-toney-black/7078
 hpu,Howard Payne,Bryce Fucik,8,Quarterback,Jr.,"Richmond, Texas",Strake Jesuit College Prep,,,,https://hpusports.com/sports/football/roster/bryce-fucik/7263
 hpu,Howard Payne,Justin Griffith,8,Defensive Line,Jr.,"Blessing, Texas",Tidehaven HS,,,,https://hpusports.com/sports/football/roster/justin-griffith/7054
@@ -430,9 +430,9 @@ hpu,Howard Payne,Michael Phillips,10,Quarterback,Jr.,"Dallas, Texas",North Forne
 hpu,Howard Payne,Braeden Dozier,11,Defensive Back,So.,"Denton, Texas",Ryan HS,,,,https://hpusports.com/sports/football/roster/braeden-dozier/7047
 hpu,Howard Payne,Bryce Still,12,Quarterback,So.,"Overton, Texas",Overton HS,,,,https://hpusports.com/sports/football/roster/bryce-still/7076
 hpu,Howard Payne,Josh Novak,13,Linebacker,Fr.,"Ennis, Texas",Avalon HS,,,,https://hpusports.com/sports/football/roster/josh-novak/7168
-hpu,Howard Payne,Eric Simpson,13,Tight End,Jr.,"Waxahachie, Texas",Waxahachie HS,,,,https://hpusports.com/sports/football/roster/eric-simpson/7224
+hpu,Howard Payne,Eric Simpson,13,Tight End,Jr.,"Waxahachie, Texas",Waxahachie HS,jpegeric3,,manual,https://hpusports.com/sports/football/roster/eric-simpson/7224
 hpu,Howard Payne,Jayden Evans-Beckwith,14,Wide Receiver,So.,"Hurst, Texas",L.D. Bell HS,,,,https://hpusports.com/sports/football/roster/jayden-evans-beckwith/7050
-hpu,Howard Payne,Liam Blackmon,15,Running Back,Fr.,"Santa Fe, Texas",Santa Fe HS,,,,https://hpusports.com/sports/football/roster/liam-blackmon/7150
+hpu,Howard Payne,Liam Blackmon,15,Running Back,Fr.,"Santa Fe, Texas",Santa Fe HS,liamitousreal,,manual,https://hpusports.com/sports/football/roster/liam-blackmon/7150
 hpu,Howard Payne,Gage Powell,15,Defensive Back,Sr.,"Corinth, Texas",Denton-Guyer HS,,,,https://hpusports.com/sports/football/roster/gage-powell/7071
 hpu,Howard Payne,Derin Jackson,16,Wide Receiver,Sr.,"Dallas, Texas",Horn HS,,,,https://hpusports.com/sports/football/roster/derin-jackson/7058
 hpu,Howard Payne,Hezekiah Parker,17,Linebacker,Jr.,"Hawley, Texas",Hawley HS,,,,https://hpusports.com/sports/football/roster/hezekiah-parker/7069
@@ -503,12 +503,12 @@ hpu,Howard Payne,Miguel Martinez,96,Defensive Line,So.,"Winnie, Texas",Hamshire 
 hpu,Howard Payne,Jayden Sellers,97,Defensive Line,So.,"Wall, Texas",Wall HS,,,,https://hpusports.com/sports/football/roster/jayden-sellers/7072
 hpu,Howard Payne,Dylan Sellers,98,Defensive Line,Fr.,"San Angelo, Texas",Wall HS,,,,https://hpusports.com/sports/football/roster/dylan-sellers/7106
 hpu,Howard Payne,Leland Aguilar,,Offensive Line,So.,"Bay City, Texas",Tidehaven HS,,,,https://hpusports.com/sports/football/roster/leland-aguilar/7212
-hpu,Howard Payne,Kameron Ashley,,Linebacker,Fr.,"Houston, Texas",Iowa Colony HS,,,,https://hpusports.com/sports/football/roster/kameron-ashley/7142
+hpu,Howard Payne,Kameron Ashley,,Linebacker,Fr.,"Houston, Texas",Iowa Colony HS,50planz,,manual,https://hpusports.com/sports/football/roster/kameron-ashley/7142
 hpu,Howard Payne,Inno Beauchamp,,Tight End,Fr.,"Houston, Texas",Shadow Creek HS,,,,https://hpusports.com/sports/football/roster/inno-beauchamp/7205
 hpu,Howard Payne,Colton Bonnett,,Linebacker,Fr.,"Mason, Texas",Mason HS,,,,https://hpusports.com/sports/football/roster/colton-bonnett/7179
 hpu,Howard Payne,Jacob Brewster,,Linebacker,Fr.,"Gilmer, Texas",Union Hill HS,,,,https://hpusports.com/sports/football/roster/jacob-brewster/7235
-hpu,Howard Payne,Freddie Budwine,,Wide Receiver,Fr.,"Vinton, Louisiana",Vinton HS,,,,https://hpusports.com/sports/football/roster/freddie-budwine/7133
-hpu,Howard Payne,Ryan Campbell,,Defensive Back,So.,"Bryan, Texas",Earl Rudder HS,,,,https://hpusports.com/sports/football/roster/ryan-campbell/7040
+hpu,Howard Payne,Freddie Budwine,,Wide Receiver,Fr.,"Vinton, Louisiana",Vinton HS,routerunner_3,,manual,https://hpusports.com/sports/football/roster/freddie-budwine/7133
+hpu,Howard Payne,Ryan Campbell,,Defensive Back,So.,"Bryan, Texas",Earl Rudder HS,luhryan5,,manual,https://hpusports.com/sports/football/roster/ryan-campbell/7040
 hpu,Howard Payne,"Trevin ""Tank"" Candeh",,Defensive Line,Fr.,"Manor, Texas",LBJ Early College HS,,,,https://hpusports.com/sports/football/roster/trevin-tank-candeh/7240
 hpu,Howard Payne,Jerry Castro,,Defensive Back,Fr.,"Rockwall, Texas",Rockwall HS,,,,https://hpusports.com/sports/football/roster/jerry-castro/7192
 hpu,Howard Payne,Cam Chambers,,Wide Receiver,Fr.,"Beaumont, Texas",West Brook HS,,,,https://hpusports.com/sports/football/roster/cam-chambers/7134
@@ -521,7 +521,7 @@ hpu,Howard Payne,Lucian Cruz,,Quarterback,Fr.,"Corpus Christi, Texas",Flour Bluf
 hpu,Howard Payne,Jaheim Cummings,,Wide Receiver,Fr.,"Fort Worth, Texas",Wilmer Hutchins HS,,,,https://hpusports.com/sports/football/roster/jaheim-cummings/7085
 hpu,Howard Payne,Damonte Davis,,Defensive Line,Fr.,"Austin, Texas",Vista Ridge HS,,,,https://hpusports.com/sports/football/roster/damonte-davis/7140
 hpu,Howard Payne,James Evans,,Defensive Back,Fr.,"Killeen, Texas",Shoemaker HS,,,,https://hpusports.com/sports/football/roster/james-evans/7201
-hpu,Howard Payne,Keilon Evans Jr.,,Defensive Back,Fr.,"Dallas, Texas",Justin F. Kimball HS,,,,https://hpusports.com/sports/football/roster/keilon-evans-jr-/7181
+hpu,Howard Payne,Keilon Evans Jr.,,Defensive Back,Fr.,"Dallas, Texas",Justin F. Kimball HS,KeilonEvans,,manual,https://hpusports.com/sports/football/roster/keilon-evans-jr-/7181
 hpu,Howard Payne,J'Narri Franklin,,Running Back,So.,"Killeen, Texas",Killeen HS,,,,https://hpusports.com/sports/football/roster/j-narri-franklin/7228
 hpu,Howard Payne,Kelveion Gates,,,Fr.,,,,,,https://hpusports.com/sports/football/roster/kelveion-gates/7265
 hpu,Howard Payne,Cameron George,,Wide Receiver,Sr.,"Missouri City, Texas",Elkins HS,,,,https://hpusports.com/sports/football/roster/cameron-george/7277
@@ -540,7 +540,7 @@ hpu,Howard Payne,Logan Jiménez,,Kicker,Fr.,"El Paso, Texas",Monclova Christian 
 hpu,Howard Payne,Jamarion Johnson,,Defensive Line,Fr.,"Longview, Texas",New Diana HS,,,,https://hpusports.com/sports/football/roster/jamarion-johnson/7101
 hpu,Howard Payne,Miles Johnson,,Defensive Back,Fr.,"Grand Prairie, Texas",Grand Prairie HS,,,,https://hpusports.com/sports/football/roster/miles-johnson/7202
 hpu,Howard Payne,Terrence Jones,,Offensive Line,Fr.,"Dallas, Texas",Skyline HS,,,,https://hpusports.com/sports/football/roster/terrence-jones/7109
-hpu,Howard Payne,SirChristian Kirkwood,,Linebacker,Fr.,"Lancaster, Texas",Lancaster HS,,,,https://hpusports.com/sports/football/roster/sirchristian-kirkwood/7198
+hpu,Howard Payne,SirChristian Kirkwood,,Linebacker,Fr.,"Lancaster, Texas",Lancaster HS,KirkwoodSir,,manual,https://hpusports.com/sports/football/roster/sirchristian-kirkwood/7198
 hpu,Howard Payne,Kelton Lee,,Defensive Line,Fr.,"Kilgore, Texas",Sabine HS,,,,https://hpusports.com/sports/football/roster/kelton-lee/7242
 hpu,Howard Payne,Nickie Lewis,,Defensive Line,Fr.,"New Orleans, Louisiana",Dallas Skyline HS,,,,https://hpusports.com/sports/football/roster/nickie-lewis/7239
 hpu,Howard Payne,Taj Lewis,,Defensive Back,Fr.,"New Orleans, Louisiana",Nederland HS (TX),,,,https://hpusports.com/sports/football/roster/taj-lewis/7206
@@ -580,136 +580,114 @@ hpu,Howard Payne,Caden Unruh,,Running Back,So.,"Cypress, Texas",Bridgeland HS,,,
 hpu,Howard Payne,Eli Valenciano,,Kicker/Punter,Fr.,"Brownwood, Texas",Brownwood HS,,,,https://hpusports.com/sports/football/roster/eli-valenciano/7152
 hpu,Howard Payne,Mason Walton,,Wide Receiver,Fr.,"Houston, Texas",Spring Westfield HS,,,,https://hpusports.com/sports/football/roster/mason-walton/7216
 hpu,Howard Payne,Kishan Ware,,Linebacker,Fr.,"Pflugerville, Texas",Pflugerville HS,,,,https://hpusports.com/sports/football/roster/kishan-ware/7149
-hpu,Howard Payne,Kameron White,,Running Back,Fr.,"Dallas, Texas",Adamson HS,,,,https://hpusports.com/sports/football/roster/kameron-white/7157
+hpu,Howard Payne,Kameron White,,Running Back,Fr.,"Dallas, Texas",Adamson HS,kameronwhite__,,manual,https://hpusports.com/sports/football/roster/kameron-white/7157
 hpu,Howard Payne,Kris Whittington Jr.,,Wide Receiver,Fr.,"Slidell, Louisiana",Slidell HS,,,,https://hpusports.com/sports/football/roster/kris-whittington-jr-/7211
 hpu,Howard Payne,Ja'carious Wiley,,Wide Receiver,Fr.,"Wharton, Texas",Wharton HS,,,,https://hpusports.com/sports/football/roster/ja-carious-wiley/7114
 hpu,Howard Payne,Iantavion Williams,,Defensive Back,So.,"Grand Prairie, Texas",South Grand Prairie HS,,,,https://hpusports.com/sports/football/roster/iantavion-williams/7127
 hpu,Howard Payne,Jakwan Williams,,Defensive Back,Fr.,"Houston, Texas",Chavez HS,,,,https://hpusports.com/sports/football/roster/jakwan-williams/7156
 hpu,Howard Payne,Darius Williams-Jones,,Defensive Back,So.,"Missouri City, Texas",Elkins HS,,,,https://hpusports.com/sports/football/roster/darius-williams-jones/7128
-etbu,East Texas Baptist,Kylevon Morrow,0,LB,Jr.,"Kaufman, TX",Kaufman,KylevonM,,manual,https://goetbutigers.com/sports/football/roster/kylevon-morrow/11740
-etbu,East Texas Baptist,EJ Stovall,1,WR,Sr.,"Houston, MS",Houston,ej_stovall,,manual,https://goetbutigers.com/sports/football/roster/ej-stovall/11762
-etbu,East Texas Baptist,Adrian Porter,2,LB,So.,"Manvel, TX",Iowa Colony,Porterjr2Jr,Thareal_.ap,manual,https://goetbutigers.com/sports/football/roster/adrian-porter/11746
-etbu,East Texas Baptist,Mason Stancliff,3,FS,Jr.,"Burleson, TX",Centennial,,,,https://goetbutigers.com/sports/football/roster/mason-stancliff/11760
-etbu,East Texas Baptist,Cole Confessore,4,CB,Jr.,"Burleson, TX",Centennial,Coleconfessore,c.confessore4,manual,https://goetbutigers.com/sports/football/roster/cole-confessore/11702
-etbu,East Texas Baptist,Paul Woodard,5,RB,Sr.,"Freeport, TX",Brazosport,,,,https://goetbutigers.com/sports/football/roster/paul-woodard/11783
-etbu,East Texas Baptist,Brandon Kennedy,6,WR,Fr.,"Waskom,TX",Elysian Fields,,,,https://goetbutigers.com/sports/football/roster/brandon-kennedy/12167
-etbu,East Texas Baptist,Torryan Hinton,7,CB,Jr.,"Port Arthur, TX",Port Neches-Groves,torryan_hinton,torryan.hinton,roster,https://goetbutigers.com/sports/football/roster/torryan-hinton/11718
-etbu,East Texas Baptist,Kyler Paul,8,WR,Sr.,"Patterson, LA",Patterson,,,,https://goetbutigers.com/sports/football/roster/kyler-paul/11744
-etbu,East Texas Baptist,Jack Crawford,9,QB,Sr.,"Hattiesburg, MS",Oak Grove,,,,https://goetbutigers.com/sports/football/roster/jack-crawford/12087
-etbu,East Texas Baptist,Colton Wilson,11,DE,Jr.,"Ennis, TX",Ennis,,,,https://goetbutigers.com/sports/football/roster/colton-wilson/11780
-etbu,East Texas Baptist,Shai Markajani,12,QB,So.,"San Antonio, TX",Roosevelt,,,,https://goetbutigers.com/sports/football/roster/shai-markajani/11731
-etbu,East Texas Baptist,Carson French,13,WR,So.,"Canton, TX",Canton,Carso_French1,carfrench12,roster,https://goetbutigers.com/sports/football/roster/carson-french/11711
-etbu,East Texas Baptist,Kemaur Johnson,14,FS,So.,"Dallas, TX",North Mesquite,Bihh_Kj,,manual,https://goetbutigers.com/sports/football/roster/kemaur-johnson/11726
-etbu,East Texas Baptist,Jaylen Spriggs,15,QB,Sr.,"Fort Worth, TX",All Saints Episcopal,,,,https://goetbutigers.com/sports/football/roster/jaylen-spriggs/11759
-etbu,East Texas Baptist,Warren Bowman,16,WR,Fr.,Coushatta. LA,Red River,,,,https://goetbutigers.com/sports/football/roster/warren-bowman/12053
-etbu,East Texas Baptist,Jalen Wilridge,17,FS,Fr.,"Houston,TX",Humble,,,,https://goetbutigers.com/sports/football/roster/jalen-wilridge/12109
-etbu,East Texas Baptist,Rayvon Sauls,18,LB,Fr.,"Humble, TX",Atascocita,Raythegoat6,,manual,https://goetbutigers.com/sports/football/roster/rayvon-sauls/12066
-etbu,East Texas Baptist,Dakarion Judge,19,WR,Sr.,"Orange,TX",West Orange Stark,dakarion10judge,,manual,https://goetbutigers.com/sports/football/roster/dakarion-judge/12164
-etbu,East Texas Baptist,JaMichael Cooper,20,RB,Jr.,"Tyler, TX",Tyler,4Jmikeee,,manual,https://goetbutigers.com/sports/football/roster/jamichael-cooper/12086
-etbu,East Texas Baptist,Montrevian Cushionberry,21,CB,So.,"Fort Worth, TX",Burleson,MontrevianC,Forevertretre,roster,https://goetbutigers.com/sports/football/roster/montrevian-cushionberry/11703
-etbu,East Texas Baptist,Joe Stroman,22,FS,So.,"Atlanta, TX",Atlanta,,,,https://goetbutigers.com/sports/football/roster/joe-stroman/11763
-etbu,East Texas Baptist,Dayshun Reese,23,RB,So.,"Dallas, TX",Cedar Hill,,,,https://goetbutigers.com/sports/football/roster/dayshun-reese/11748
-etbu,East Texas Baptist,Bryson Linnear,24,RB,So.,"Waxahachie, TX",Waxahachie,BrysonLinnear,,manual,https://goetbutigers.com/sports/football/roster/bryson-linnear/11728
-etbu,East Texas Baptist,Jakylon Thomas,25,CB,Fr.,"Breaux Bridge, LA",Breaux Bridge,,,,https://goetbutigers.com/sports/football/roster/jakylon-thomas/12094
-etbu,East Texas Baptist,Jayden Barnes,26,CB,Fr.,"Conroe, TX",Oak Ridge,,,,https://goetbutigers.com/sports/football/roster/jayden-barnes/12051
-etbu,East Texas Baptist,Kyreon Prier,27,CB,So.,"Marksville, LA",Marksville,,,,https://goetbutigers.com/sports/football/roster/kyreon-prier/11747
-etbu,East Texas Baptist,Lemahjae Collins,28,FS,Fr.,"Crandall, Tx",Crandall,,,,https://goetbutigers.com/sports/football/roster/lemahjae-collins/12083
-etbu,East Texas Baptist,Jeffery Tilloston,29,CB,Fr.,"Houston, TX",Humble,,,,https://goetbutigers.com/sports/football/roster/jeffery-tilloston/12095
-etbu,East Texas Baptist,Rhys Groom,30,FS,Fr.,"Athens,TX",Athens,,,,https://goetbutigers.com/sports/football/roster/rhys-groom/12111
-etbu,East Texas Baptist,Christian Erb,31,LB,Fr.,"Huffman,TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/christian-erb/12098
-etbu,East Texas Baptist,Toby White,32,LB,Fr.,"Huffman, TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/toby-white/12106
-etbu,East Texas Baptist,Tyresse Barnes,33,RB,So.,"La Porte, TX",La Porte,BarnesTyresse,tyressebarness,roster,https://goetbutigers.com/sports/football/roster/tyresse-barnes/11692
-etbu,East Texas Baptist,Brandon Thomas,35,LB,Sr.,"Midlothian, TX",Midlothian Heritage,,,,https://goetbutigers.com/sports/football/roster/brandon-thomas/11766
-etbu,East Texas Baptist,Javonte Motley,36,FS,Fr.,"Glenn Heights, TX",Red Oak,Motley__6,,manual,https://goetbutigers.com/sports/football/roster/javonte-motley/12040
-etbu,East Texas Baptist,Kylan Smart,37,FS,Fr.,"Carrollton, TX",Hebron,,,,https://goetbutigers.com/sports/football/roster/kylan-smart/12069
-etbu,East Texas Baptist,Seyram Tamakloe,38,LB,So.,"Dallas, TX",Richardson,,,,https://goetbutigers.com/sports/football/roster/seyram-tamakloe/11765
-etbu,East Texas Baptist,LaDavian Red,39,LB,Fr.,"Houston, TX",Elkins,,,,https://goetbutigers.com/sports/football/roster/ladavian-red/12059
-etbu,East Texas Baptist,Jonah Greely,40,TE,Fr.,"Monroe,LA",Wossman,Greely1Jonah,,manual,https://goetbutigers.com/sports/football/roster/jonah-greely/12107
-etbu,East Texas Baptist,David Red,42,TE,Fr.,"Houston,TX",Elkins,,,,https://goetbutigers.com/sports/football/roster/david-red/12058
-etbu,East Texas Baptist,Konnor Hanks,43,LB,So.,"Richmond, TX",Foster,,,,https://goetbutigers.com/sports/football/roster/konnor-hanks/11714
-etbu,East Texas Baptist,Cassidi Smith,44,LB,Sr.,"Jennings, LA",Lafayette Christian Academy,CassidiSmithLA,,manual,https://goetbutigers.com/sports/football/roster/cassidi-smith/11755
-etbu,East Texas Baptist,Aidan Hernandez,45,P,Sr.,"Linden, TX",Linden-Kildare,,,,https://goetbutigers.com/sports/football/roster/aidan-hernandez/11717
-etbu,East Texas Baptist,Pedro Cavazos,46,K,Sr.,"Needville, TX",Needville,,,,https://goetbutigers.com/sports/football/roster/pedro-cavazos/11701
-etbu,East Texas Baptist,Mitchell White,47,K,So.,"Corinth, TX",Lake Dallas,,,,https://goetbutigers.com/sports/football/roster/mitchell-white/11778
-etbu,East Texas Baptist,Brysin Green,48,LB,Fr.,"Dallas, TX",Juan Seguin,,,,https://goetbutigers.com/sports/football/roster/brysin-green/12110
-etbu,East Texas Baptist,Caison Holley,51,DS,So.,"Laporte, TX",Laporte,Caisonh2025,Caison_holley,roster,https://goetbutigers.com/sports/football/roster/caison-holley/11719
-etbu,East Texas Baptist,Travis Palmer,53,DL,Fr.,"Marksville, LA",Marksville,,,,https://goetbutigers.com/sports/football/roster/travis-palmer/12613
-etbu,East Texas Baptist,Barron Tatum,54,DL,Fr.,"Dallas, TX",Mildred,,,,https://goetbutigers.com/sports/football/roster/barron-tatum/12084
-etbu,East Texas Baptist,Elijah Mankins,55,OL,Sr.,"Midlothian, TX",Midlothian Heritage,,,,https://goetbutigers.com/sports/football/roster/elijah-mankins/11730
-etbu,East Texas Baptist,Travis Mason,56,OL,Sr.,"Colleyville, TX",Grapevine,,,,https://goetbutigers.com/sports/football/roster/travis-mason/11733
-etbu,East Texas Baptist,Brayden Huber,57,DS,Jr.,"Frisco, TX",Legacy Christian Academcy,,,,https://goetbutigers.com/sports/football/roster/brayden-huber/11720
-etbu,East Texas Baptist,Ty Shannon,60,OL,So.,"Paris, TX",Prairiland,,,,https://goetbutigers.com/sports/football/roster/ty-shannon/11752
-etbu,East Texas Baptist,Chase Shaw-Mathis,62,OL,Fr.,"Fort Worth, TX",Martin,,,,https://goetbutigers.com/sports/football/roster/chase-shaw-mathis/12068
-etbu,East Texas Baptist,Joseph London,63,DL,So.,"Baton Rogue, LA",Woodlawn,,,,https://goetbutigers.com/sports/football/roster/joseph-london/12612
-etbu,East Texas Baptist,Kylin Manning,64,OL,Fr.,"La Porte, TX",La Porte,K_Manning4464,,manual,https://goetbutigers.com/sports/football/roster/kylin-manning/12032
-etbu,East Texas Baptist,Cade Forrest,65,OL,Fr.,"Huntington,TX",Huntington,,,,https://goetbutigers.com/sports/football/roster/cade-forrest/12101
-etbu,East Texas Baptist,Bryce Anderson,66,OL,So.,"Pearland, TX",Pearland,BryceAndersonOL,,manual,https://goetbutigers.com/sports/football/roster/bryce-anderson/11690
-etbu,East Texas Baptist,Nicholas Gardiner,67,DL,Jr.,"Port Arthur, TX",Port Neches-Groves,,,,https://goetbutigers.com/sports/football/roster/nicholas-gardiner/12103
-etbu,East Texas Baptist,Josiah Johnson,68,OL,So.,"Houston, TX",Manvel,,,,https://goetbutigers.com/sports/football/roster/josiah-johnson/11725
-etbu,East Texas Baptist,Keith Newton,69,DL,Fr.,"Texarkana, TX",Liberty-Eylau,,,,https://goetbutigers.com/sports/football/roster/keith-newton/12042
-etbu,East Texas Baptist,Kehdrien Davis,70,OL,Fr.,"Lancaster, TX",Lancaster,,,,https://goetbutigers.com/sports/football/roster/kehdrien-davis/12088
-etbu,East Texas Baptist,Devon Jolly,71,OL,Sr.,"Grand Prairie, TX",Mansfield Timberview,,,,https://goetbutigers.com/sports/football/roster/devon-jolly/11727
-etbu,East Texas Baptist,Justin Kruger,72,OL,Fr.,"Huffman,TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/justin-kruger/12169
-etbu,East Texas Baptist,Destin Smith,73,OL,Sr.,"Patterson, LA",Patterson,,,,https://goetbutigers.com/sports/football/roster/destin-smith/11756
-etbu,East Texas Baptist,David Sargent,74,OL,Fr.,"New Braunfels,TX",New Braunfels,,,,https://goetbutigers.com/sports/football/roster/david-sargent/12064
-etbu,East Texas Baptist,Rashad Lynch,75,OL,Fr.,"Alto, TX",Alto,,,,https://goetbutigers.com/sports/football/roster/rashad-lynch/12029
-etbu,East Texas Baptist,Brody Swaim,76,OL,Fr.,"Des Arc, AR",Des Arc,,,,https://goetbutigers.com/sports/football/roster/brody-swaim/12078
-etbu,East Texas Baptist,Trusten Mallard-Foreman,78,OL,Fr.,"Tyler,TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/trusten-mallard-foreman/12031
-etbu,East Texas Baptist,Reginald Alexander,79,OL,Jr.,"Moreauville, LA",Avoyelles,,,,https://goetbutigers.com/sports/football/roster/reginald-alexander/12024
-etbu,East Texas Baptist,Austin Berry,80,WR,Jr.,"Henderson, TX",Beckville,,,,https://goetbutigers.com/sports/football/roster/austin-berry/11693
-etbu,East Texas Baptist,Cameron Carr,81,WR,So.,"Fort Worth, TX",Brewer,,,,https://goetbutigers.com/sports/football/roster/cameron-carr/11699
-etbu,East Texas Baptist,Jordan Jones,82,WR,Fr.,"Manvel, TX",Second Baptist,,,,https://goetbutigers.com/sports/football/roster/jordan-jones/12161
-etbu,East Texas Baptist,Jayden Edwards,83,WR,So.,"Kilgore, TX",Overton,,,,https://goetbutigers.com/sports/football/roster/jayden-edwards/11707
-etbu,East Texas Baptist,Christopher Moore,84,TE,Fr.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/christopher-moore/12039
-etbu,East Texas Baptist,Robert Owens,87,TE,Fr.,"Bastrop, LA",Beekman Charter,,,,https://goetbutigers.com/sports/football/roster/robert-owens/12044
-etbu,East Texas Baptist,Vontez Martin,88,WR,Sr.,"Killeen, TX",Shoemaker,,,,https://goetbutigers.com/sports/football/roster/vontez-martin/11732
-etbu,East Texas Baptist,Beres Owens,90,DL,So.,"Round Rock, TX",Round Rock,,,,https://goetbutigers.com/sports/football/roster/beres-owens/11743
-etbu,East Texas Baptist,Robert Bankston III,91,DL,Fr.,"East Bernard, TX",East Bernard,,,,https://goetbutigers.com/sports/football/roster/robert-bankston-iii/12046
-etbu,East Texas Baptist,Dillon Miller,93,DL,Jr.,"Midlothian, TX",Midlothian Heritage,,,,https://goetbutigers.com/sports/football/roster/dillon-miller/11736
-etbu,East Texas Baptist,Chance Bloodsaw,95,DL,So.,"Houston, TX",Lamar,Cbloodsaw1,,manual,https://goetbutigers.com/sports/football/roster/chance-bloodsaw/11694
-etbu,East Texas Baptist,"Jamaal Jackson, Jr.",96,DL,So.,"Duncanville, TX",Cedar Hill,,,,https://goetbutigers.com/sports/football/roster/jamaal-jackson-jr-/11721
-etbu,East Texas Baptist,Marcus Palmer,98,DL,So.,"Shreveport, LA",Woodlawn,,,,https://goetbutigers.com/sports/football/roster/marcus-palmer/12047
-etbu,East Texas Baptist,Josiah Dawsey,99,DL,Sr.,"Webster, TX",Clear Creek,,,,https://goetbutigers.com/sports/football/roster/josiah-dawsey/11704
-etbu,East Texas Baptist,Angel Abimael,,FS,Fr.,"Lake Jackson,TX",Brazoswood,,,,https://goetbutigers.com/sports/football/roster/angel-abimael/12041
-etbu,East Texas Baptist,Derrian Anderson,,WR,Fr.,"Beaumont,TX",Beaumont United,,,,https://goetbutigers.com/sports/football/roster/derrian-anderson/12025
-etbu,East Texas Baptist,Ashton Arriaga,,RB,Fr.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/ashton-arriaga/12045
-etbu,East Texas Baptist,Kai Bonner,,FS,So.,"Humble, TX",Summer Creek,KaiBon_06,,manual,https://goetbutigers.com/sports/football/roster/kai-bonner/11695
-etbu,East Texas Baptist,Lorenzo Bridges,,TE,Fr.,"Katy, TX",Morton Ranch,,,,https://goetbutigers.com/sports/football/roster/lorenzo-bridges/12054
-etbu,East Texas Baptist,Tristan Brooks,,WR,Fr.,"Maypearl,TX",Maypearl,,,,https://goetbutigers.com/sports/football/roster/tristan-brooks/12057
-etbu,East Texas Baptist,Anthony Brown,,WR,Fr.,"Hillsboro,TX",Hillsboro,,,,https://goetbutigers.com/sports/football/roster/anthony-brown/12070
-etbu,East Texas Baptist,Nickolas Buchanan,,WR,Fr.,"Desoto, TX",Lancaster,,,,https://goetbutigers.com/sports/football/roster/nickolas-buchanan/12073
-etbu,East Texas Baptist,Robert Burns,,WR,Fr.,"Dallas, TX",L.V Berkner,,,,https://goetbutigers.com/sports/football/roster/robert-burns/12075
-etbu,East Texas Baptist,Isaiah Bush,,RB,So.,"Marshall, TX",Marshall,,,,https://goetbutigers.com/sports/football/roster/isaiah-bush/11698
-etbu,East Texas Baptist,Tryston Canady,,FS,Fr.,"Crandall, TX",Crandall,,,,https://goetbutigers.com/sports/football/roster/tryston-canady/12614
-etbu,East Texas Baptist,Syncere Cleaver,,DL,Fr.,"Henderson, TX",West Rusk,,,,https://goetbutigers.com/sports/football/roster/syncere-cleaver/12081
-etbu,East Texas Baptist,Timothy Duncan,,WR,Jr.,"Georgetown, TX",East View,,,,https://goetbutigers.com/sports/football/roster/timothy-duncan/12093
-etbu,East Texas Baptist,Nate Espy,,LB,Rs.,"Waskom,TX",Waskom,,,,https://goetbutigers.com/sports/football/roster/nate-espy/12615
-etbu,East Texas Baptist,Christian Felder,,WR,Sr.,"Spring, TX",Legacy SSS,,Christian.kire,roster,https://goetbutigers.com/sports/football/roster/christian-felder/11709
-etbu,East Texas Baptist,Lane Fincher,,TE,Fr.,"Waxahachie,TX",Waxahachie,,,,https://goetbutigers.com/sports/football/roster/lane-fincher/12100
-etbu,East Texas Baptist,JaTari Harris,,FS,So.,"Deridder, TX",Deridder,Jatari_9,_.Jatari9,roster,https://goetbutigers.com/sports/football/roster/jatari-harris/11716
-etbu,East Texas Baptist,Ashton Henry,,WR,Fr.,"Beaumont,TX",Beaumont United,,,,https://goetbutigers.com/sports/football/roster/ashton-henry/12155
-etbu,East Texas Baptist,Rylee Holman,,WR,So.,"McKinney, TX",Lucas Christian Academy,,,,https://goetbutigers.com/sports/football/roster/rylee-holman/12158
-etbu,East Texas Baptist,Reginald Jones,,RB,Fr.,"Sanger, TX",Sanger,,,,https://goetbutigers.com/sports/football/roster/reginald-jones/12163
-etbu,East Texas Baptist,Ty Lindsey,,DL,So.,Jacksonville,Jacksonville,,,,https://goetbutigers.com/sports/football/roster/ty-lindsey/12027
-etbu,East Texas Baptist,Ashton Lynch,,TE,So.,"Lewisville, TX",Lewisville,,,,https://goetbutigers.com/sports/football/roster/ashton-lynch/11729
-etbu,East Texas Baptist,JaCory Maisonet,,WR,Fr.,"Sweeny, TX",Sweeny,,,,https://goetbutigers.com/sports/football/roster/jacory-maisonet/12030
-etbu,East Texas Baptist,Brandon Mays,,CB,Fr.,"Shreveport, LA",Captain Shreve,,,,https://goetbutigers.com/sports/football/roster/brandon-mays/12034
-etbu,East Texas Baptist,Ayson Mccray Jones,,RB,Fr.,"Paris, TX",Hebron,,,,https://goetbutigers.com/sports/football/roster/ayson-mccray-jones/12036
-etbu,East Texas Baptist,Andrew McKinney,,LB,Fr.,"Mansfield, TX",Mansfield,,,,https://goetbutigers.com/sports/football/roster/andrew-mckinney/12037
-etbu,East Texas Baptist,Justus McQuay,,WR,Fr.,"Tyler, TX",Grace Community,,,,https://goetbutigers.com/sports/football/roster/justus-mcquay/12038
-etbu,East Texas Baptist,Layton Morgan,,LB,So.,"Wills Point, TX",Boles,,,,https://goetbutigers.com/sports/football/roster/layton-morgan/11739
-etbu,East Texas Baptist,Braylen Patterson,,WR,Fr.,"Newton, TX",Newton,,,,https://goetbutigers.com/sports/football/roster/braylen-patterson/12049
-etbu,East Texas Baptist,Dajon Patterson,,WR,Fr.,"Houston, TX",Alief Elsik,,,,https://goetbutigers.com/sports/football/roster/dajon-patterson/12050
-etbu,East Texas Baptist,Anthony Poe,,WR,Fr.,"Richmond, TX",George Bush,,,,https://goetbutigers.com/sports/football/roster/anthony-poe/12056
-etbu,East Texas Baptist,Jonah Riordan,,WR,So.,"Tyler, TX",Chapel Hill,jonah_riordan,,manual,https://goetbutigers.com/sports/football/roster/jonah-riordan/11749
-etbu,East Texas Baptist,Kale Russell,,QB,Fr.,"Blessing,TX",Tidehaven,,,,https://goetbutigers.com/sports/football/roster/kale-russell/12063
-etbu,East Texas Baptist,Jesstin Starling,,RB,Fr.,"Henderson, TX",Henderson,,,,https://goetbutigers.com/sports/football/roster/jesstin-starling/12076
-etbu,East Texas Baptist,Marc Stephens,,LB,So.,"Killeen, TX",Robert M Shoemaker,ItsMarcJr,,manual,https://goetbutigers.com/sports/football/roster/marc-stephens/11761
-etbu,East Texas Baptist,Allen Thomas,,WR,Fr.,"Houston, TX",Second Baptist,,,,https://goetbutigers.com/sports/football/roster/allen-thomas/12085
-etbu,East Texas Baptist,Josiah Turner,,CB,Fr.,"Little Elm, TX",Frisco Panther Creek,,,,https://goetbutigers.com/sports/football/roster/josiah-turner/12097
-etbu,East Texas Baptist,Nicholas Vidrine,,QB,Fr.,"Monroe, LA",Ouachita Christian,,,,https://goetbutigers.com/sports/football/roster/nicholas-vidrine/12099
-etbu,East Texas Baptist,Millard Walters,,WR,Jr.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/millard-walters/12619
-etbu,East Texas Baptist,Samuuel Walters,,LB,Fr.,"Tyler, TX",All Saints Episcopal,,,,https://goetbutigers.com/sports/football/roster/samuuel-walters/12616
+etbu,East Texas Baptist,Kylevon Morrow,0,LB,Sr.,"Kaufman, TX",Kaufman,KylevonM,,manual,https://goetbutigers.com/sports/football/roster/kylevon-morrow/12802
+etbu,East Texas Baptist,Adrian Porter,2,LB,Jr.,"Manvel, TX",Iowa Colony,Porterjr2Jr,Thareal_.ap,manual,https://goetbutigers.com/sports/football/roster/adrian-porter/12812
+etbu,East Texas Baptist,Cole Confessore,4,CB,Sr.,"Burleson, TX",Centennial,Coleconfessore,c.confessore4,manual,https://goetbutigers.com/sports/football/roster/cole-confessore/12758
+etbu,East Texas Baptist,Brandon Kennedy,6,WR,So.,"Waskom,TX",Elysian Fields,,,,https://goetbutigers.com/sports/football/roster/brandon-kennedy/12785
+etbu,East Texas Baptist,Torryan Hinton,7,CB,Sr.,"Port Arthur, TX",Port Neches-Groves,torryan_hinton,torryan.hinton,roster,https://goetbutigers.com/sports/football/roster/torryan-hinton/12775
+etbu,East Texas Baptist,Colton Wilson,11,DE,Sr.,"Ennis, TX",Ennis,,,,https://goetbutigers.com/sports/football/roster/colton-wilson/12840
+etbu,East Texas Baptist,Carson French,13,WR,Jr.,"Canton, TX",Canton,Carso_French1,carfrench12,roster,https://goetbutigers.com/sports/football/roster/carson-french/12767
+etbu,East Texas Baptist,Kemaur Johnson,14,FS,Jr.,"Dallas, TX",North Mesquite,Bihh_Kj,,manual,https://goetbutigers.com/sports/football/roster/kemaur-johnson/12781
+etbu,East Texas Baptist,Warren Bowman,16,WR,So.,Coushatta. LA,Red River,,,,https://goetbutigers.com/sports/football/roster/warren-bowman/12748
+etbu,East Texas Baptist,Jalen Wilridge,17,FS,So.,"Houston,TX",Humble,,,,https://goetbutigers.com/sports/football/roster/jalen-wilridge/12839
+etbu,East Texas Baptist,Rayvon Sauls,18,LB,So.,"Humble, TX",Atascocita,Raythegoat6,,manual,https://goetbutigers.com/sports/football/roster/rayvon-sauls/12820
+etbu,East Texas Baptist,Dakarion Judge,19,WR,Gr.,"Orange,TX",West Orange Stark,dakarion10judge,,manual,https://goetbutigers.com/sports/football/roster/dakarion-judge/12784
+etbu,East Texas Baptist,JaMichael Cooper,20,RB,Sr.,"Tyler, TX",Tyler,4Jmikeee,,manual,https://goetbutigers.com/sports/football/roster/jamichael-cooper/12759
+etbu,East Texas Baptist,Montrevian Cushionberry,21,CB,Jr.,"Fort Worth, TX",Burleson,MontrevianC,Forevertretre,roster,https://goetbutigers.com/sports/football/roster/montrevian-cushionberry/12760
+etbu,East Texas Baptist,Joe Stroman,22,FS,Jr.,"Atlanta, TX",Atlanta,,,,https://goetbutigers.com/sports/football/roster/joe-stroman/12826
+etbu,East Texas Baptist,Dayshun Reese,23,RB,Jr.,"Dallas, TX",Cedar Hill,,,,https://goetbutigers.com/sports/football/roster/dayshun-reese/12816
+etbu,East Texas Baptist,Bryson Linnear,24,RB,Jr.,"Waxahachie, TX",Waxahachie,BrysonLinnear,,manual,https://goetbutigers.com/sports/football/roster/bryson-linnear/12788
+etbu,East Texas Baptist,Jakylon Thomas,25,CB,So.,"Breaux Bridge, LA",Breaux Bridge,,,,https://goetbutigers.com/sports/football/roster/jakylon-thomas/12831
+etbu,East Texas Baptist,Jayden Barnes,26,CB,So.,"Conroe, TX",Oak Ridge,,,,https://goetbutigers.com/sports/football/roster/jayden-barnes/12744
+etbu,East Texas Baptist,Kyreon Prier,27,CB,Jr.,"Marksville, LA",Marksville,,,,https://goetbutigers.com/sports/football/roster/kyreon-prier/12813
+etbu,East Texas Baptist,Lemahjae Collins,28,FS,So.,"Crandall, Tx",Crandall,,,,https://goetbutigers.com/sports/football/roster/lemahjae-collins/12757
+etbu,East Texas Baptist,Jeffery Tilloston,29,CB,So.,"Houston, TX",Humble,,,,https://goetbutigers.com/sports/football/roster/jeffery-tilloston/12832
+etbu,East Texas Baptist,Rhys Groom,30,FS,So.,"Athens,TX",Athens,,,,https://goetbutigers.com/sports/football/roster/rhys-groom/12771
+etbu,East Texas Baptist,Christian Erb,31,LB,So.,"Huffman,TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/christian-erb/12764
+etbu,East Texas Baptist,Toby White,32,LB,So.,"Huffman, TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/toby-white/12838
+etbu,East Texas Baptist,Tyresse Barnes,33,RB,Jr.,"La Porte, TX",La Porte,BarnesTyresse,tyressebarness,roster,https://goetbutigers.com/sports/football/roster/tyresse-barnes/12745
+etbu,East Texas Baptist,Javonte Motley,36,FS,So.,"Glenn Heights, TX",Red Oak,Motley__6,,manual,https://goetbutigers.com/sports/football/roster/javonte-motley/12803
+etbu,East Texas Baptist,Kylan Smart,37,FS,So.,"Carrollton, TX",Hebron,,,,https://goetbutigers.com/sports/football/roster/kylan-smart/12823
+etbu,East Texas Baptist,Seyram Tamakloe,38,LB,Jr.,"Dallas, TX",Richardson,,,,https://goetbutigers.com/sports/football/roster/seyram-tamakloe/12828
+etbu,East Texas Baptist,LaDavian Red,39,LB,So.,"Houston, TX",Elkins,,,,https://goetbutigers.com/sports/football/roster/ladavian-red/12815
+etbu,East Texas Baptist,Jonah Greely,40,TE,So.,"Monroe,LA",Wossman,Greely1Jonah,,manual,https://goetbutigers.com/sports/football/roster/jonah-greely/12769
+etbu,East Texas Baptist,David Red,42,TE,So.,"Houston,TX",Elkins,,,,https://goetbutigers.com/sports/football/roster/david-red/12814
+etbu,East Texas Baptist,Konnor Hanks,43,LB,Jr.,"Richmond, TX",Foster,,,,https://goetbutigers.com/sports/football/roster/konnor-hanks/12772
+etbu,East Texas Baptist,Mitchell White,47,K,Jr.,"Corinth, TX",Lake Dallas,,,,https://goetbutigers.com/sports/football/roster/mitchell-white/12837
+etbu,East Texas Baptist,Brysin Green,48,LB,So.,"Dallas, TX",Juan Seguin,,,,https://goetbutigers.com/sports/football/roster/brysin-green/12770
+etbu,East Texas Baptist,Caison Holley,51,DS,Jr.,"Laporte, TX",Laporte,Caisonh2025,Caison_holley,roster,https://goetbutigers.com/sports/football/roster/caison-holley/12776
+etbu,East Texas Baptist,Travis Palmer,53,DL,So.,"Marksville, LA",Marksville,,,,https://goetbutigers.com/sports/football/roster/travis-palmer/12808
+etbu,East Texas Baptist,Barron Tatum,54,DL,So.,"Dallas, TX",Mildred,,,,https://goetbutigers.com/sports/football/roster/barron-tatum/12829
+etbu,East Texas Baptist,Brayden Huber,57,DS,Sr.,"Frisco, TX",Legacy Christian Academcy,,,,https://goetbutigers.com/sports/football/roster/brayden-huber/12778
+etbu,East Texas Baptist,Ty Shannon,60,OL,Jr.,"Paris, TX",Prairiland,,,,https://goetbutigers.com/sports/football/roster/ty-shannon/12821
+etbu,East Texas Baptist,Chase Shaw-Mathis,62,OL,So.,"Fort Worth, TX",Martin,,,,https://goetbutigers.com/sports/football/roster/chase-shaw-mathis/12822
+etbu,East Texas Baptist,Joseph London,63,DL,Jr.,"Baton Rogue, LA",Woodlawn,,,,https://goetbutigers.com/sports/football/roster/joseph-london/12789
+etbu,East Texas Baptist,Kylin Manning,64,OL,So.,"La Porte, TX",La Porte,K_Manning4464,,manual,https://goetbutigers.com/sports/football/roster/kylin-manning/12794
+etbu,East Texas Baptist,Cade Forrest,65,OL,So.,"Huntington,TX",Huntington,,,,https://goetbutigers.com/sports/football/roster/cade-forrest/12766
+etbu,East Texas Baptist,Bryce Anderson,66,OL,Jr.,"Pearland, TX",Pearland,BryceAndersonOL,,manual,https://goetbutigers.com/sports/football/roster/bryce-anderson/12740
+etbu,East Texas Baptist,Nicholas Gardiner,67,DL,Sr.,"Port Arthur, TX",Port Neches-Groves,,,,https://goetbutigers.com/sports/football/roster/nicholas-gardiner/12768
+etbu,East Texas Baptist,Keith Newton,69,DL,So.,"Texarkana, TX",Liberty-Eylau,,,,https://goetbutigers.com/sports/football/roster/keith-newton/12804
+etbu,East Texas Baptist,Kehdrien Davis,70,OL,So.,"Lancaster, TX",Lancaster,,,,https://goetbutigers.com/sports/football/roster/kehdrien-davis/12761
+etbu,East Texas Baptist,Justin Kruger,72,OL,So.,"Huffman,TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/justin-kruger/12786
+etbu,East Texas Baptist,David Sargent,74,OL,So.,"New Braunfels,TX",New Braunfels,,,,https://goetbutigers.com/sports/football/roster/david-sargent/12819
+etbu,East Texas Baptist,Rashad Lynch,75,OL,So.,"Alto, TX",Alto,,,,https://goetbutigers.com/sports/football/roster/rashad-lynch/12791
+etbu,East Texas Baptist,Brody Swaim,76,OL,So.,"Des Arc, AR",Des Arc,,,,https://goetbutigers.com/sports/football/roster/brody-swaim/12827
+etbu,East Texas Baptist,Trusten Mallard-Foreman,78,OL,So.,"Tyler,TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/trusten-mallard-foreman/12793
+etbu,East Texas Baptist,Reginald Alexander,79,OL,Sr.,"Moreauville, LA",Avoyelles,,,,https://goetbutigers.com/sports/football/roster/reginald-alexander/12739
+etbu,East Texas Baptist,Cameron Carr,81,WR,Jr.,"Fort Worth, TX",Brewer,,,,https://goetbutigers.com/sports/football/roster/cameron-carr/12755
+etbu,East Texas Baptist,Jordan Jones,82,WR,So.,"Manvel, TX",Second Baptist,,,,https://goetbutigers.com/sports/football/roster/jordan-jones/12782
+etbu,East Texas Baptist,Jayden Edwards,83,WR,Jr.,"Kilgore, TX",Overton,,,,https://goetbutigers.com/sports/football/roster/jayden-edwards/12763
+etbu,East Texas Baptist,Christopher Moore,84,TE,So.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/christopher-moore/12800
+etbu,East Texas Baptist,Robert Owens,87,TE,So.,"Bastrop, LA",Beekman Charter,,,,https://goetbutigers.com/sports/football/roster/robert-owens/12806
+etbu,East Texas Baptist,Beres Owens,90,DL,Jr.,"Round Rock, TX",Round Rock,,,,https://goetbutigers.com/sports/football/roster/beres-owens/12805
+etbu,East Texas Baptist,Robert Bankston III,91,DL,So.,"East Bernard, TX",East Bernard,,,,https://goetbutigers.com/sports/football/roster/robert-bankston-iii/12743
+etbu,East Texas Baptist,Dillon Miller,93,DL,Sr.,"Midlothian, TX",Midlothian Heritage,,,,https://goetbutigers.com/sports/football/roster/dillon-miller/12799
+etbu,East Texas Baptist,Chance Bloodsaw,95,DL,Jr.,"Houston, TX",Lamar,Cbloodsaw1,,manual,https://goetbutigers.com/sports/football/roster/chance-bloodsaw/12746
+etbu,East Texas Baptist,"Jamaal Jackson, Jr.",96,DL,Jr.,"Duncanville, TX",Cedar Hill,,,,https://goetbutigers.com/sports/football/roster/jamaal-jackson-jr-/12779
+etbu,East Texas Baptist,Marcus Palmer,98,DL,Jr.,"Shreveport, LA",Woodlawn,,,,https://goetbutigers.com/sports/football/roster/marcus-palmer/12807
+etbu,East Texas Baptist,Angel Abimael,,FS,So.,"Lake Jackson,TX",Brazoswood,,,,https://goetbutigers.com/sports/football/roster/angel-abimael/12738
+etbu,East Texas Baptist,Derrian Anderson,,WR,So.,"Beaumont,TX",Beaumont United,,,,https://goetbutigers.com/sports/football/roster/derrian-anderson/12741
+etbu,East Texas Baptist,Ashton Arriaga,,RB,So.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/ashton-arriaga/12742
+etbu,East Texas Baptist,Kai Bonner,,FS,Jr.,"Humble, TX",Summer Creek,KaiBon_06,,manual,https://goetbutigers.com/sports/football/roster/kai-bonner/12747
+etbu,East Texas Baptist,Tristan Brooks,,WR,So.,"Maypearl,TX",Maypearl,,,,https://goetbutigers.com/sports/football/roster/tristan-brooks/12749
+etbu,East Texas Baptist,Anthony Brown,,WR,So.,"Hillsboro,TX",Hillsboro,,,,https://goetbutigers.com/sports/football/roster/anthony-brown/12750
+etbu,East Texas Baptist,Nickolas Buchanan,,WR,So.,"Desoto, TX",Lancaster,,,,https://goetbutigers.com/sports/football/roster/nickolas-buchanan/12751
+etbu,East Texas Baptist,Robert Burns,,WR,So.,"Dallas, TX",L.V Berkner,,,,https://goetbutigers.com/sports/football/roster/robert-burns/12752
+etbu,East Texas Baptist,Isaiah Bush,,RB,Jr.,"Marshall, TX",Marshall,,,,https://goetbutigers.com/sports/football/roster/isaiah-bush/12753
+etbu,East Texas Baptist,Tryston Canady,,FS,So.,"Crandall, TX",Crandall,,,,https://goetbutigers.com/sports/football/roster/tryston-canady/12754
+etbu,East Texas Baptist,Syncere Cleaver,,DL,So.,"Henderson, TX",West Rusk,,,,https://goetbutigers.com/sports/football/roster/syncere-cleaver/12756
+etbu,East Texas Baptist,Timothy Duncan,,WR,Sr.,"Georgetown, TX",East View,,,,https://goetbutigers.com/sports/football/roster/timothy-duncan/12762
+etbu,East Texas Baptist,Lane Fincher,,TE,So.,"Waxahachie,TX",Waxahachie,,,,https://goetbutigers.com/sports/football/roster/lane-fincher/12765
+etbu,East Texas Baptist,JaTari Harris,,FS,Jr.,"Deridder, TX",Deridder,Jatari_9,_.Jatari9,roster,https://goetbutigers.com/sports/football/roster/jatari-harris/12773
+etbu,East Texas Baptist,Ashton Henry,,WR,So.,"Beaumont,TX",Beaumont United,,,,https://goetbutigers.com/sports/football/roster/ashton-henry/12774
+etbu,East Texas Baptist,Rylee Holman,,WR,Jr.,"McKinney, TX",Lucas Christian Academy,,,,https://goetbutigers.com/sports/football/roster/rylee-holman/12777
+etbu,East Texas Baptist,Reginald Jones,,RB,So.,"Sanger, TX",Sanger,,,,https://goetbutigers.com/sports/football/roster/reginald-jones/12783
+etbu,East Texas Baptist,Ty Lindsey,,DL,Jr.,Jacksonville,Jacksonville,,,,https://goetbutigers.com/sports/football/roster/ty-lindsey/12787
+etbu,East Texas Baptist,Ashton Lynch,,TE,Jr.,"Lewisville, TX",Lewisville,,,,https://goetbutigers.com/sports/football/roster/ashton-lynch/12790
+etbu,East Texas Baptist,JaCory Maisonet,,WR,So.,"Sweeny, TX",Sweeny,,,,https://goetbutigers.com/sports/football/roster/jacory-maisonet/12792
+etbu,East Texas Baptist,Brandon Mays,,CB,So.,"Shreveport, LA",Captain Shreve,,,,https://goetbutigers.com/sports/football/roster/brandon-mays/12795
+etbu,East Texas Baptist,Ayson Mccray Jones,,RB,So.,"Paris, TX",Hebron,,,,https://goetbutigers.com/sports/football/roster/ayson-mccray-jones/12796
+etbu,East Texas Baptist,Andrew McKinney,,LB,So.,"Mansfield, TX",Mansfield,,,,https://goetbutigers.com/sports/football/roster/andrew-mckinney/12797
+etbu,East Texas Baptist,Justus McQuay,,WR,So.,"Tyler, TX",Grace Community,,,,https://goetbutigers.com/sports/football/roster/justus-mcquay/12798
+etbu,East Texas Baptist,Layton Morgan,,LB,Jr.,"Wills Point, TX",Boles,,,,https://goetbutigers.com/sports/football/roster/layton-morgan/12801
+etbu,East Texas Baptist,Braylen Patterson,,WR,So.,"Newton, TX",Newton,,,,https://goetbutigers.com/sports/football/roster/braylen-patterson/12809
+etbu,East Texas Baptist,Dajon Patterson,,WR,So.,"Houston, TX",Alief Elsik,,,,https://goetbutigers.com/sports/football/roster/dajon-patterson/12810
+etbu,East Texas Baptist,Anthony Poe,,WR,So.,"Richmond, TX",George Bush,,,,https://goetbutigers.com/sports/football/roster/anthony-poe/12811
+etbu,East Texas Baptist,Jonah Riordan,,WR,Jr.,"Tyler, TX",Chapel Hill,jonah_riordan,,manual,https://goetbutigers.com/sports/football/roster/jonah-riordan/12817
+etbu,East Texas Baptist,Kale Russell,,QB,So.,"Blessing,TX",Tidehaven,,,,https://goetbutigers.com/sports/football/roster/kale-russell/12818
+etbu,East Texas Baptist,Jesstin Starling,,RB,So.,"Henderson, TX",Henderson,,,,https://goetbutigers.com/sports/football/roster/jesstin-starling/12824
+etbu,East Texas Baptist,Marc Stephens,,LB,Jr.,"Killeen, TX",Robert M Shoemaker,ItsMarcJr,,manual,https://goetbutigers.com/sports/football/roster/marc-stephens/12825
+etbu,East Texas Baptist,Allen Thomas,,WR,So.,"Houston, TX",Second Baptist,,,,https://goetbutigers.com/sports/football/roster/allen-thomas/12830
+etbu,East Texas Baptist,Josiah Turner,,CB,So.,"Little Elm, TX",Frisco Panther Creek,,,,https://goetbutigers.com/sports/football/roster/josiah-turner/12833
+etbu,East Texas Baptist,Nicholas Vidrine,,QB,So.,"Monroe, LA",Ouachita Christian,,,,https://goetbutigers.com/sports/football/roster/nicholas-vidrine/12834
+etbu,East Texas Baptist,Millard Walters,,WR,Sr.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/millard-walters/12835
+etbu,East Texas Baptist,Samuuel Walters,,LB,So.,"Tyler, TX",All Saints Episcopal,,,,https://goetbutigers.com/sports/football/roster/samuuel-walters/12836
 mcm,McMurry,Noah Hatcher,0,DB,R-Jr.,"Abilene, TX",Abilene HS,,,,https://mcmurrysports.com/sports/football/roster/noah-hatcher/10845
 mcm,McMurry,Tedrick Williams,0,RB,R-Jr.,"Dallas, TX",South Oak Cliff HS,,,,https://mcmurrysports.com/sports/football/roster/tedrick-williams/10907
 mcm,McMurry,Thomas Chandler,1,WR,Sr.,"Waco, TX",Waco HS,,,,https://mcmurrysports.com/sports/football/roster/thomas-chandler/10835
