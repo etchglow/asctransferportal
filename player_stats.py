@@ -118,11 +118,15 @@ SIDEARM = {
     "Individual Receiving Statistics": ("rec", {"gp": "GP", "no": "NO", "yds": "YDS", "td": "TD", "long": "Long"}),
     "Individual Defensive Statistics": ("def", {"gp": "GP", "tot": "TOT", "tfl": "TFL-YDS", "sacks": "Sacks-YDS",
                                                  "int": "INT", "pbu": "BU", "ff": "FF"}),
-    "Individual Field Goals Statistics": ("fg", {"made_att": "FGM-FGA", "long": "Long"}),
-    "Individual Punting Statistics": ("punt", {"no": "NO", "avg": "AVG"}),
+    "Individual Field Goals Statistics": ("fg", {"made_att": "FGM-FGA", "long": "Long", "blk": "BLK", "u20": "I20",
+                                                  "d20": "20-29", "d30": "30-39", "d40": "40-49", "d50": "50+"}),
+    "Individual Punting Statistics": ("punt", {"no": "NO", "yds": "YDS", "avg": "AVG", "long": "Long", "tb": "TB",
+                                               "fc": "FC", "i20": "I20", "p50": "50+", "blk": "BLK"}),
+    "Individual Kickoffs Statistics": ("ko", {"no": "NO", "yds": "YDS", "avg": "AVG", "tb": "TB", "ob": "OB"}),
     "Individual Kickoff Return Statistics": ("kr", {"no": "NO", "yds": "YDS", "td": "TD"}),
     "Individual Punt Return Statistics": ("pr", {"no": "NO", "yds": "YDS", "td": "TD"}),
 }
+ATT_PAIRS = {"made_att", "u20", "d20", "d30", "d40", "d50"}  # "8-9" made-attempted, kept as text
 NOT_A_PLAYER = re.compile(r"^(total|totals|team|opponents?|tm)$", re.I)
 
 
@@ -148,6 +152,14 @@ def parse_sidearm(page: str) -> dict[str, dict]:
                     p = players.setdefault(name_key(r[1]), {"name": r[1], "number": r[0]})
                     p["gp"] = max(p.get("gp", 0), num(r[2]) or 0)
             continue
+        if cap == "Individual Scoring Statistics":
+            for r in rows:
+                # Data rows: #, Player, TD, FG, SAF, then PAT made-attempted by kick, rush, ... ; PTS last.
+                if len(r) >= 6 and r[1] and not NOT_A_PLAYER.match(r[1]) and re.fullmatch(r"\d+-\d+", r[5]) \
+                        and r[5] != "0-0":
+                    name = sidearm_name(r[1], r[0])
+                    players.setdefault(name_key(name), {"name": name, "number": r[0]})["xp"] = {"made_att": r[5]}
+            continue
         if cap not in SIDEARM:
             continue
         cat, cols = SIDEARM[cap]
@@ -159,11 +171,13 @@ def parse_sidearm(page: str) -> dict[str, dict]:
             if len(r) <= ni or not r[ni] or NOT_A_PLAYER.match(r[ni]) or r[0].lower().startswith("total"):
                 continue
             name = sidearm_name(r[ni], r[0])
+            if NOT_A_PLAYER.match(name):  # "Team Team"
+                continue
             p = players.setdefault(name_key(name), {"name": name, "number": r[0]})
             vals = {}
             for k, i in idx.items():
                 if i < len(r):
-                    vals[k] = r[i] if k == "made_att" else first_part(r[i]) if k in ("tfl", "sacks") else num(r[i])
+                    vals[k] = r[i] if k in ATT_PAIRS else first_part(r[i]) if k in ("tfl", "sacks") else num(r[i])
             gp = vals.pop("gp", 0)
             if gp:
                 p["gp"] = max(p.get("gp", 0), gp)
@@ -195,9 +209,11 @@ def presto_kind(head: list[str]) -> tuple[str, dict[str, int]] | None:
     if "rec/g" in rest:
         return "rec", {"gp": at("gp"), "no": at("rec"), "yds": at("yds"), "td": at("td"), "long": at("lg")}
     if "fgm" in rest and "fga" in rest:
-        return "fg", {"gp": at("gp"), "fgm": at("fgm"), "fga": at("fga"), "long": at("lg")}
+        return "fg", {"gp": at("gp"), "fgm": at("fgm"), "fga": at("fga"), "long": at("lg"),
+                      "xpm": at("xpm"), "xpa": at("xpa")}
     if "punt" in rest and "in20" in rest:
-        return "punt", {"gp": at("gp"), "no": at("punt"), "avg": at("avg")}
+        return "punt", {"gp": at("gp"), "no": at("punt"), "yds": at("yds"), "avg": at("avg"), "long": at("lg"),
+                        "i20": at("in20"), "fc": at("fc"), "tb": at("tb"), "blk": at("blk")}
     if rest[:1] == ["kr"] and "pr" in rest:
         return "ret", {"kr_no": at("kr"), "kr_yds": at("yds"), "kr_td": at("td"),
                        "pr_no": at("pr"), "pr_yds": at("yds", 1), "pr_td": at("td", 1)}
@@ -231,6 +247,8 @@ def parse_presto(page: str) -> dict[str, dict]:
                 p["gp"] = max(p.get("gp", 0), gp)
             if cat == "fg":
                 p["fg"] = {"made_att": f'{vals.get("fgm", 0)}-{vals.get("fga", 0)}', "long": vals.get("long", 0)}
+                if vals.get("xpa"):
+                    p["xp"] = {"made_att": f'{vals.get("xpm", 0)}-{vals["xpa"]}'}
             elif cat == "ret":
                 if vals.get("kr_no"):
                     p["kr"] = {"no": vals["kr_no"], "yds": vals.get("kr_yds", 0), "td": vals.get("kr_td", 0)}
@@ -242,6 +260,11 @@ def parse_presto(page: str) -> dict[str, dict]:
 
 
 # ---- Summary for the tracker ------------------------------------------------------------
+
+def one(x) -> str:
+    """43.11 -> '43.1'; 38 -> '38'."""
+    return f"{x:.1f}".removesuffix(".0") if isinstance(x, (int, float)) else str(x or 0)
+
 
 def summary(p: dict, position: str = "") -> str:
     """One short line of a player's season, most relevant stats first for his position."""
@@ -261,8 +284,12 @@ def summary(p: dict, position: str = "") -> str:
         bits["def"] = ", ".join(d)
     if (s := p.get("fg")) and s.get("made_att") not in (None, "0-0"):
         bits["fg"] = f'FG {s["made_att"]}' + (f', long {s["long"]}' if s.get("long") else "")
+    if (s := p.get("xp")) and s.get("made_att"):
+        bits["fg"] = (bits["fg"] + ", " if "fg" in bits else "") + f'XP {s["made_att"]}'
+    if (s := p.get("ko")) and s.get("no"):
+        bits["ko"] = f'{s["no"]} KO, {one(s.get("avg"))} avg' + (f', {s["tb"]} TB' if s.get("tb") else "")
     if (s := p.get("punt")) and s.get("no"):
-        bits["punt"] = f'{s["no"]} punts, {s.get("avg", 0)} avg'
+        bits["punt"] = f'{s["no"]} punt{"" if s["no"] == 1 else "s"}, {one(s.get("avg"))} avg' + (f', {s["i20"]} I20' if s.get("i20") else "")
     ret = []
     for k, lbl in (("kr", "KR"), ("pr", "PR")):
         if (s := p.get(k)) and s.get("no"):
@@ -275,13 +302,15 @@ def summary(p: dict, position: str = "") -> str:
         weight = {"pass": (p.get("pass") or {}).get("yds", 0), "rush": (p.get("rush") or {}).get("yds", 0),
                   "rec": (p.get("rec") or {}).get("yds", 0), "def": 10 * ((p.get("def") or {}).get("tot", 0) or 0),
                   "fg": 300 if "fg" in bits else 0, "punt": 200 if "punt" in bits else 0,
+                  "ko": 150 if "ko" in bits else 0,
                   "ret": sum((p.get(k) or {}).get("yds", 0) or 0 for k in ("kr", "pr")) / 2}
         keys = sorted(bits, key=lambda k: -(weight.get(k) or 0))
         return " · ".join(bits[k] for k in keys[:2])
     order = (["pass", "rush", "rec"] if re.search(r"QB|QUARTER", pos) else
              ["rush", "rec", "ret"] if re.search(r"RB|RUNNING|HB|FB", pos) else
              ["rec", "rush", "ret"] if re.search(r"WR|TE|RECEIVER|TIGHT", pos) else
-             ["fg", "punt"] if re.search(r"\bK\b|KICK|\bP\b|PUNT", pos) else
+             ["punt", "ko", "fg"] if re.search(r"\bP\b|PUNT", pos) and not re.search(r"\bK\b|KICK", pos) else
+             ["fg", "ko", "punt"] if re.search(r"\bK\b|KICK", pos) else
              ["def", "ret"])
     keys = [k for k in order if k in bits] + [k for k in bits if k not in order]
     return " · ".join(bits[k] for k in keys[:2])

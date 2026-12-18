@@ -72,7 +72,7 @@ tr.detail td{padding:0 12px 16px;background:var(--hover)}
 .quote{font-size:13.5px;border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 8px;color:var(--fg)}
 .links{font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
 .mini{border-collapse:collapse;width:100%}
-.mini td,.mini th{padding:3px 0;border:0;vertical-align:top;line-height:1.45;font-size:13px;text-transform:none;letter-spacing:0;white-space:normal}
+.mini td,.mini th{padding:3px 0;border:0;vertical-align:top;line-height:1.45;font-size:13px;text-transform:none;letter-spacing:0;white-space:pre-line}
 .mini th{width:104px;padding-right:12px;color:var(--mut);font-weight:500;white-space:nowrap}
 .hon{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.45}
 .hon li{display:grid;grid-template-columns:38px 76px 1fr;gap:0 8px;padding:3px 0}
@@ -253,16 +253,26 @@ const STAT_ROWS = [
   ['rush','Rushing', s => `${s.att} car, ${s.yds} yds, ${s.td} TD` + (s.long ? `, long ${s.long}` : '')],
   ['rec','Receiving', s => `${s.no} rec, ${s.yds} yds, ${s.td} TD` + (s.long ? `, long ${s.long}` : '')],
   ['def','Defense', s => [`${s.tot} ${s.tot == 1 ? 'tackle' : 'tackles'}`, s.tfl && `${s.tfl} TFL`, s.sacks && `${s.sacks} sacks`, s.int && `${s.int} INT`, s.pbu && `${s.pbu} PBU`, s.ff && `${s.ff} FF`].filter(Boolean).join(', ')],
-  ['fg','Field goals', s => `${s.made_att}` + (s.long ? `, long ${s.long}` : '')],
-  ['punt','Punting', s => `${s.no} punts, ${s.avg} avg`],
+  ['fg','Field goals', s => `${s.made_att}` + (pct(s.made_att) ? ` (${pct(s.made_att)})` : '') + (s.long ? `, long ${s.long}` : '') + (s.blk ? `, ${s.blk} blocked` : '')],
+  ['fgd','FG by distance', s => [['u20','1–19'],['d20','20–29'],['d30','30–39'],['d40','40–49'],['d50','50+']].filter(([k]) => s[k] && s[k] !== '0-0').map(([k,l]) => `${l} yds: ${s[k]}`).join('\n')],
+  ['xp','Extra points', s => `${s.made_att}` + (pct(s.made_att) ? ` (${pct(s.made_att)})` : '')],
+  ['ko','Kickoffs', s => `${s.no} for ${num(s.yds)} yds, ${one(s.avg)} avg` + (s.tb != null ? `, ${s.tb} touchback${s.tb == 1 ? '' : 's'}` : '') + (s.ob ? `, ${s.ob} out of bounds` : '')],
+  ['punt','Punting', s => `${s.no} for ${num(s.yds)} yds, ${one(s.avg)} avg` + (s.long ? `, long ${s.long}` : '')],
+  ['punt2','Punt placement', s => [s.i20 != null && `${s.i20} inside 20`, s.p50 && `${s.p50} of 50+ yds`, s.fc && `${s.fc} fair caught`, s.tb && `${s.tb} touchback${s.tb == 1 ? '' : 's'}`, s.blk && `${s.blk} blocked`].filter(Boolean).join(', ')],
   ['kr','Kick returns', s => `${s.no} for ${s.yds} yds` + (s.td ? `, ${s.td} TD` : '')],
   ['pr','Punt returns', s => `${s.no} for ${s.yds} yds` + (s.td ? `, ${s.td} TD` : '')],
 ];
-const FIRST = {QB:['pass','rush'], RB:['rush','rec','kr'], WR:['rec','rush','kr','pr'], TE:['rec'], 'K/P':['fg','punt']};
+const FIRST = {QB:['pass','rush'], RB:['rush','rec','kr'], WR:['rec','rush','kr','pr'], TE:['rec'], 'K/P':['fg','fgd','xp','ko','punt','punt2']};
+const PUNTER_FIRST = ['punt','punt2','ko','fg','fgd','xp'];
+const pct = ma => { const [m, a] = String(ma || '').split('-').map(Number); return a ? Math.round(100 * m / a) + '%' : ''; };
+const one = x => typeof x === 'number' ? String(Math.round(x * 10) / 10) : String(x ?? 0);
+const num = x => typeof x === 'number' ? x.toLocaleString('en-US') : String(x ?? 0);
+// Some rows come from the same stat group (fgd and fg; punt2 and punt).
+const SRC_KEY = {fgd:'fg', punt2:'punt'};
 const detail = p => {
-  const order = FIRST[p.g] || ['def'];
+  const order = p.g === 'K/P' && /\bP\b|PUNT/i.test(p.pos) && !/\bK\b|KICK|PK/i.test(p.pos) ? PUNTER_FIRST : FIRST[p.g] || ['def'];
   const rank = k => { const i = order.indexOf(k); return i < 0 ? 99 : i; };
-  const st = STAT_ROWS.slice().sort((a,b) => rank(a[0]) - rank(b[0])).filter(([k]) => p.sd[k]).map(([k,l,f]) => `<tr><th>${l}</th><td>${esc(f(p.sd[k]))}</td></tr>`).join('');
+  const st = STAT_ROWS.slice().sort((a,b) => rank(a[0]) - rank(b[0])).map(([k,l,f]) => [l, p.sd[SRC_KEY[k] || k] ? f(p.sd[SRC_KEY[k] || k]) : '']).filter(([,v]) => v).map(([l,v]) => `<tr><th>${l}</th><td>${esc(v)}</td></tr>`).join('');
   return `<tr class="detail"><td colspan="9"><div class="det">
     <div><h4>Portal post</h4>${p.q ? `<p class="quote">${esc(p.q)}</p>` : ''}
       <div class="links">${p.post ? `<a href="${safeUrl(p.post)}">View post on X</a>` : ''}${p.h.length ? `<span>${handles(p)}</span>` : ''}</div>
@@ -271,7 +281,7 @@ const detail = p => {
     <div><h4>${esc(SEASON)} season · ${p.gp ? p.gp + ' games' : 'no games played'}</h4>
       ${st ? `<table class="mini">${st}</table>` : `<p class="sub" style="margin:0">${p.gp ? 'Appeared in games; no individual stats recorded (typical for linemen).' : 'Not in the school’s ' + esc(SEASON) + ' stats (didn’t appear in a game, or not on the roster).'}</p>`}
       ${p.su ? `<div class="links" style="margin-top:6px"><a href="${safeUrl(p.su)}">${esc(p.sc)} stats page</a></div>` : ''}</div>
-    <div><h4>Honors</h4>${p.hon.length ? `<ul class="hon">${p.hon.map(h => `<li><span class="yr">${h.y}</span><a class="src" href="${safeUrl(h.u)}" title="${SRC[h.src] || 'ASC'} (source)">${SRC_SHORT[h.src] || 'ASC'}</a><span>${esc(h.t)}${h.unit ? ' · ' + esc(h.unit) : ''}${h.pos ? ' · ' + esc(h.pos) : ''}${h.sch && h.sch !== p.sc ? ` <span class="sub">(${esc(h.sch)})</span>` : ''}</span></li>`).join('')}</ul>` : `<p class="sub" style="margin:0">No ASC all-conference (${esc(D.honor_years)}), D3football.com All-Region (${esc(D.region_years)}) or All-America (${esc(D.aa_years)}) selection.</p>`}</div>
+    ${p.hon.length ? `<div><h4>Honors</h4><ul class="hon">${p.hon.map(h => `<li><span class="yr">${h.y}</span><a class="src" href="${safeUrl(h.u)}" title="${SRC[h.src] || 'ASC'} (source)">${SRC_SHORT[h.src] || 'ASC'}</a><span>${esc(h.t)}${h.unit ? ' · ' + esc(h.unit) : ''}${h.pos ? ' · ' + esc(h.pos) : ''}${h.sch && h.sch !== p.sc ? ` <span class="sub">(${esc(h.sch)})</span>` : ''}</span></li>`).join('')}</ul></div>` : ''}
   </div></td></tr>`;
 };
 const row = p => `<tr class="p${open.has(p.id) ? ' open' : ''}" data-id="${p.id}">
