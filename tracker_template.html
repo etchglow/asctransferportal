@@ -74,7 +74,7 @@ tr.detail td{padding:0 12px 16px;background:var(--hover)}
 .mini{border-collapse:collapse;font-size:12.5px;width:100%}
 .mini td,.mini th{padding:3px 6px 3px 0;border:0;text-transform:none;letter-spacing:0;font-size:12.5px}
 .mini th{color:var(--mut);font-weight:500}
-.hon{font-size:13px;margin:0;padding:0;list-style:none}.hon li+li{margin-top:3px}
+.hon .src{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin-right:2px}.hon{font-size:13px;margin:0;padding:0;list-style:none}.hon li+li{margin-top:3px}
 .empty{padding:40px;text-align:center;color:var(--mut)}
 footer{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
 
@@ -100,7 +100,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
 </style></head><body><main>
 <header>
   <div><h1>ASC Football Transfer Portal Tracker</h1>
-  <p class="lede">American Southwest Conference football players who have announced a transfer-portal entry on X, with their <span id="season-l"></span> season and all-conference honors.</p></div>
+  <p class="lede">American Southwest Conference football players who have announced a transfer-portal entry on X, with their <span id="season-l"></span> season and all-conference, all-region and All-America honors.</p></div>
   <div class="updated" id="updated"></div>
 </header>
 
@@ -114,7 +114,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
     <select id="sort" aria-label="Sort">
       <option value="seen-desc">Newest first</option><option value="seen-asc">Oldest first</option>
       <option value="name-asc">Name A–Z</option><option value="gp-desc">Most games played</option>
-      <option value="honors-desc">All-conference first</option><option value="pos-asc">Position</option>
+      <option value="honors-desc">Most honored first</option><option value="pos-asc">Position</option>
       <option value="school-asc">School</option>
     </select>
   </div>
@@ -122,7 +122,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
     <span class="label">Pos</span><span id="pos" class="row" style="gap:6px"></span>
     <span class="label" style="margin-left:8px">Show</span>
     <button class="chip" data-flag="played">Played in <span class="season"></span></button>
-    <button class="chip" data-flag="honored">All-conference</button>
+    <button class="chip" data-flag="honored" title="ASC all-conference, D3football.com All-Region or All-America">Honored</button>
     <button class="chip" data-flag="offers">Has offers</button>
     <span class="count" id="count"></span><button class="reset" id="reset" hidden>Reset</button>
   </div>
@@ -136,7 +136,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
     <th class="sort" data-k="school">School<span class="arr"></span></th>
     <th class="sort" data-k="gp" title="Games played this season">GP<span class="arr"></span></th>
     <th><span class="season"></span> season</th>
-    <th class="sort" data-k="honors">All-conference<span class="arr"></span></th>
+    <th class="sort" data-k="honors">Honors<span class="arr"></span></th>
     <th>Offers</th>
     <th class="sort" data-k="seen">Seen<span class="arr"></span></th>
   </tr></thead>
@@ -157,16 +157,18 @@ const ST = {'In portal':'in','Likely':'likely','Committed':'done'};
 const SHORT = {'Mary Hardin-Baylor':'UMHB','Hardin-Simmons':'HSU','Howard Payne':'HPU','East Texas Baptist':'ETBU'};
 const sch = s => SHORT[s] || s;
 const POS = ['QB','RB','WR','TE','OL','DL','LB','DB','K/P'];
-const RANK = {'First Team':1,'Second Team':2,'Third Team':3,'Honorable Mention':4};
-const short = h => /of the Year/.test(h.t) ? h.t.replace('Player of the Year','POY').replace(' of the Year',' OTY').replace('Special Teams','ST').replace('Offensive','Off.').replace('Defensive','Def.') :
-  ({'First Team':'1st Team','Second Team':'2nd Team','Third Team':'3rd Team','Honorable Mention':'Hon. Mention'}[h.t] || h.t);
-const best = p => p.hon.slice().sort((a,b) => (/of the Year/.test(b.t) - /of the Year/.test(a.t)) || (b.y - a.y) || ((RANK[a.t]||9) - (RANK[b.t]||9)))[0];
-P.forEach(p => { p.honScore = p.hon.reduce((s,h) => s + (/of the Year/.test(h.t) ? 10 : 5 - (RANK[h.t]||4)) + (h.y - 2020) * .01, 0); });
+const RANK = {'First Team':1,'Second Team':2,'Third Team':3,'Fourth Team':4,'Honorable Mention':5};
+const SRC = {ASC:'ASC', D3:'D3football.com All-Region', AA:'D3football.com All-America'};
+const short = h => ({D3:'All-Region ', AA:'All-American '}[h.src] || '') + short1(h);
+const short1 = h => /of the Year/.test(h.t) ? h.t.replace('Player of the Year','POY').replace(' of the Year',' OTY').replace('Special Teams','ST').replace('Offensive','Off.').replace('Defensive','Def.').replace('Region 3 ','') :
+  ({'First Team':'1st Team','Second Team':'2nd Team','Third Team':'3rd Team','Fourth Team':'4th Team','Honorable Mention':'Hon. Mention'}[h.t] || h.t);
+const best = p => p.hon.slice().sort((a,b) => ((b.src === 'AA') - (a.src === 'AA')) || (/of the Year/.test(b.t) - /of the Year/.test(a.t)) || (b.y - a.y) || ((RANK[a.t]||9) - (RANK[b.t]||9)))[0];
+P.forEach(p => { p.honScore = p.hon.reduce((s,h) => s + (h.src === 'AA' ? 10 : 0) + (/of the Year/.test(h.t) ? 10 : 6 - (RANK[h.t]||5)) + (h.y - 2020) * .01, 0); });
 
 $$('.season').forEach(e => e.textContent = SEASON); $('#season-l').textContent = SEASON;
 $('#updated').textContent = 'Updated ' + D.updated;
 $('#foot').innerHTML = `“Likely” means the player’s post used recruiting language (e.g. “recruitment open”) but didn’t say “portal”. Offers and commitments come from players’ own posts.
-  Games played and season stats come from each school’s ${esc(SEASON)} stats page; players who didn’t appear in a game show “–”. All-conference: ASC teams and awards ${esc(D.honor_years)}.
+  Games played and season stats come from each school’s ${esc(SEASON)} stats page; players who didn’t appear in a game show “–”. Honors: ASC all-conference teams and awards ${esc(D.honor_years)}, D3football.com All-Region 3 teams ${esc(D.region_years)} (ASC schools are in Region 3), and D3football.com All-America teams ${esc(D.aa_years)}.
   Phone numbers and emails are removed from quoted posts.`;
 
 // ---- State (kept in the URL hash, so a filtered view can be bookmarked or shared) ----
@@ -186,7 +188,7 @@ const kpis = [
   ['Likely','likely', p => p.st==='Likely', {status:'Likely'}],
   ['Committed','done', p => p.st==='Committed', {status:'Committed'}],
   [`Played in ${SEASON}`,'', p => p.gp > 0, {played:true}],
-  ['All-conference','gold', p => p.hon.length, {honored:true}],
+  ['Honored','gold', p => p.hon.length, {honored:true}],
   ['Total','', () => true, {}],
 ];
 $('#kpis').innerHTML = kpis.map(([l,c,f],i) => `<button class="kpi ${c}" data-i="${i}"><b>${P.filter(f).length}</b><span>${esc(l)}</span></button>`).join('');
@@ -236,7 +238,7 @@ const open = new Set();
 const handles = p => p.h.map(h => `<a href="https://x.com/${esc(h)}" onclick="event.stopPropagation()">@${esc(h)}</a>`).join(' ');
 const statusCell = p => `<span class="st ${ST[p.st]||''}">${esc(p.st)}</span>`;
 const honors = p => { if (!p.hon.length) return ''; const b = best(p);
-  return `<span class="badge" title="${esc(p.hon.map(h => `${h.y} ${h.t}${h.unit ? ' ' + h.unit : ''}`).join('\n'))}">${esc(short(b))} ’${String(b.y).slice(2)}</span>`
+  return `<span class="badge" title="${esc(p.hon.map(h => `${h.y} ${SRC[h.src] || 'ASC'}: ${h.t}${h.unit ? ' ' + h.unit : ''}`).join('\n'))}">${esc(short(b))} ’${String(b.y).slice(2)}</span>`
     + (p.hon.length > 1 ? `<span class="badge more">+${p.hon.length - 1}</span>` : ''); };
 const offers = p => (p.ct ? `<div class="committed">✓ Committed: ${p.cu ? `<a href="${safeUrl(p.cu)}" onclick="event.stopPropagation()">${esc(p.ct)}</a>` : esc(p.ct)}</div>` : '')
   + p.off.map(o => `<div class="offer"><a href="${safeUrl(o.u)}" onclick="event.stopPropagation()">${esc(o.s || 'offer (see post)')}</a>${o.w ? '<span class="walk">walk-on</span>' : ''}</div>`).join('');
@@ -264,7 +266,7 @@ const detail = p => {
     <div><h4>${esc(SEASON)} season · ${p.gp ? p.gp + ' games' : 'no games played'}</h4>
       ${st ? `<table class="mini">${st}</table>` : `<p class="sub" style="margin:0">${p.gp ? 'Appeared in games; no individual stats recorded (typical for linemen).' : 'Not in the school’s ' + esc(SEASON) + ' stats (didn’t appear in a game, or not on the roster).'}</p>`}
       ${p.su ? `<div class="links" style="margin-top:6px"><a href="${safeUrl(p.su)}">${esc(p.sc)} stats page</a></div>` : ''}</div>
-    <div><h4>All-conference</h4>${p.hon.length ? `<ul class="hon">${p.hon.map(h => `<li><b>${h.y}</b> ${esc(h.t)}${h.unit ? ' · ' + esc(h.unit) : ''}${h.pos ? ' · ' + esc(h.pos) : ''}${h.sch && h.sch !== p.sc ? ` <span class="sub">(${esc(h.sch)})</span>` : ''} <a href="${safeUrl(h.u)}" class="sub">source</a></li>`).join('')}</ul>` : `<p class="sub" style="margin:0">No ASC all-conference selection ${esc(D.honor_years)}.</p>`}</div>
+    <div><h4>Honors</h4>${p.hon.length ? `<ul class="hon">${p.hon.map(h => `<li><b>${h.y}</b> <span class="src">${SRC[h.src] || 'ASC'}</span> ${esc(h.t)}${h.unit ? ' · ' + esc(h.unit) : ''}${h.pos ? ' · ' + esc(h.pos) : ''}${h.sch && h.sch !== p.sc ? ` <span class="sub">(${esc(h.sch)})</span>` : ''} <a href="${safeUrl(h.u)}" class="sub">source</a></li>`).join('')}</ul>` : `<p class="sub" style="margin:0">No ASC all-conference (${esc(D.honor_years)}) , D3football.com All-Region (${esc(D.region_years)}) or All-America (${esc(D.aa_years)}) selection.</p>`}</div>
   </div></td></tr>`;
 };
 const row = p => `<tr class="p${open.has(p.id) ? ' open' : ''}" data-id="${p.id}">

@@ -17,10 +17,16 @@ import csv
 import html
 import re
 import sys
+from pathlib import Path
 
 from player_stats import DATA, fetch, name_key, tables
 
 OUT = DATA / "all_conference.csv"
+# D3football.com All-Region 3 picks from ASC schools. Kept by hand: the site turns away
+# scripted requests, so new years are copied in from a browser (see README).
+D3_FILE = DATA / "d3_all_region.csv"
+# D3football.com All-America picks from ASC schools, kept by hand the same way.
+AA_FILE = DATA / "d3_all_america.csv"
 FIELDS = ["year", "team", "unit", "position", "name", "class", "school", "url"]
 PAGES = {
     2023: "https://ascsports.org/news/2023/11/15/mckinney-kelley-lead-2023-asc-football-awards-and-all-conference-selections.aspx",
@@ -99,10 +105,10 @@ def parse(page: str, year: int, url: str) -> list[dict]:
     return rows
 
 
-def load() -> list[dict]:
-    if not OUT.exists():
+def load(path: Path = OUT) -> list[dict]:
+    if not path.exists():
         return []
-    with OUT.open(newline="", encoding="utf-8") as f:
+    with path.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 

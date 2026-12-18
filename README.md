@@ -13,16 +13,18 @@ Status on the tracker:
 - **Likely**: only recruiting wording ("recruitment open", "years of eligibility"). Worth a quick look.
 
 ## The tracker page
-One row per player, newest first. Click a row for the full portal post, the season's stats and any all-conference honors.
-- **Tiles** at the top (In portal, Likely, Committed, Played this season, All-conference, Total) are also quick filters.
-- **Filters:** search (name, school, handle, offer school), status, school, position group (QB, RB, WR, TE, OL, DL, LB, DB, K/P), "Played this season", "All-conference" and "Has offers".
-- **Sorting:** click a column header, or use the sort menu (newest, name, most games, all-conference first, position, school).
+One row per player, newest first. Click a row for the full portal post, the season's stats and any all-conference, all-region or All-America honors.
+- **Tiles** at the top (In portal, Likely, Committed, Played this season, Honored, Total) are also quick filters.
+- **Filters:** search (name, school, handle, offer school), status, school, position group (QB, RB, WR, TE, OL, DL, LB, DB, K/P), "Played this season", "Honored" (all-conference, all-region or All-America) and "Has offers".
+- **Sorting:** click a column header, or use the sort menu (newest, name, most games, most honored first, position, school).
 - The filters are kept in the page address, so a filtered view can be bookmarked or shared.
 
-## Season stats and all-conference honors
+## Season stats and honors
 - `player_stats.py` reads each school's season stats page (Sidearm's `/sports/football/stats/<season>`; Schreiner's Presto team page) into `data/player_stats.json`: games played for everyone who appeared, plus passing, rushing, receiving, defense, kicking, punting and returns. Players who didn't appear in a game aren't on those pages, so they show "–". Linemen usually have games played but no stats.
 - `all_conference.py` reads the ASC's yearly all-conference announcement (2023–2026 so far) into `data/all_conference.csv`: first, second and third team, honorable mention, and the Player of the Year awards. A tracker player is matched by name and school, or by name alone when he was honored at another ASC school and only one player has that name.
 - Both run in the Action on Mondays (and whenever **Refresh rosters** is ticked). They cost nothing. When the ASC posts a new year's teams, add it: `py all_conference.py --year 2027 --url <the ASC story link>`, or add the link to `PAGES` in `all_conference.py`.
+- `data/d3_all_region.csv` holds the ASC players on D3football.com's All-Region 3 teams (2021–2026; Region 3 is the ASC's region since the 2021 realignment), including the Region 3 Players of the Year. They're matched to tracker players the same way and shown with an "All-Region" label. D3football.com turns away scripted requests, so this file isn't refreshed by the Action. When a new year's teams come out (usually mid-December, at `d3football.com/awards/all-region/<year>/<year>-d3football-all-region-3`), copy the ASC rows in by hand, or ask Claude to read the page in a browser and add them.
+- `data/d3_all_america.csv` holds the ASC players on D3football.com's All-America teams (first through fourth team, plus the national Players of the Year), kept by hand the same way. It covers 2023–2025 so far. The 2026 team is usually announced around Dec. 21 at `d3football.com/awards/all-americans/<year>`. An All-American's badge takes priority on the page.
 
 ## Your part: `data/overrides.csv`
 Edit this file on GitHub to correct the tracker or add players the search can't find:
@@ -75,6 +77,8 @@ Useful extras:
 | `data/overrides.csv` | Your corrections and additions. |
 | `data/player_stats.json` | Season stats and games played from each school's stats page. |
 | `data/all_conference.csv` | ASC all-conference teams and awards, by year. |
+| `data/d3_all_region.csv` | D3football.com All-Region 3 picks from ASC schools, by year (kept by hand). |
+| `data/d3_all_america.csv` | D3football.com All-America picks from ASC schools, by year (kept by hand). |
 | `tracker_template.html` | The tracker page's layout, styles and script; `build_tracker.py` fills in the data. |
 | `data/tracker.csv`, `docs/index.html` | The tracker output. |
 | `data/x_state.json`, `data/teammate_state.json` | Where each search left off, so runs only read new posts. |

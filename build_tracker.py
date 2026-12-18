@@ -244,7 +244,7 @@ def pos_group(position: str) -> str:
     return next((g for g, rx in POS_GROUPS if re.search(rx, pos)), "")
 
 
-HONOR_RANK = {"First Team": 1, "Second Team": 2, "Third Team": 3, "Honorable Mention": 4}
+HONOR_RANK = {"First Team": 1, "Second Team": 2, "Third Team": 3, "Fourth Team": 4, "Honorable Mention": 5}
 
 
 def add_stats_and_honors(rows: list[dict], school_ids: dict[str, str]) -> None:
@@ -253,7 +253,9 @@ def add_stats_and_honors(rows: list[dict], school_ids: dict[str, str]) -> None:
     import all_conference
     import player_stats
     stats = player_stats.load()
-    picks = all_conference.load()
+    picks = [dict(h, src="ASC") for h in all_conference.load()] + \
+            [dict(h, src="D3") for h in all_conference.load(all_conference.D3_FILE)] + \
+            [dict(h, src="AA") for h in all_conference.load(all_conference.AA_FILE)]
     for r in rows:
         sid = school_ids.get(r["school"], "")
         r["school_id"] = sid
@@ -266,9 +268,11 @@ def add_stats_and_honors(rows: list[dict], school_ids: dict[str, str]) -> None:
         r["stats_season"] = stats.get("season", "")
         honors = sorted(all_conference.honors_for(picks, r["school"], r["name"]),
                         key=lambda h: (-int(h["year"]), HONOR_RANK.get(h["team"], 0)))
-        r["honors"] = [{k: h[k] for k in ("year", "team", "unit", "position", "school", "url")} for h in honors]
+        r["honors"] = [{k: h[k] for k in ("year", "team", "unit", "position", "school", "url", "src")}
+                       for h in honors]
         r["all_conference"] = "; ".join(
-            f'{h["year"]} {h["team"]}' + (f' {h["unit"]}' if h["unit"] else "") for h in honors)
+            f'{h["year"]} ' + {"D3": "D3football.com All-Region ", "AA": "D3football.com All-America "}.get(h["src"], "")
+            + h["team"] + (f' {h["unit"]}' if h["unit"] else "") for h in honors)
 
 
 def write_csv(rows: list[dict]) -> None:
@@ -282,8 +286,11 @@ def write_html(rows: list[dict]) -> None:
     """docs/index.html: tracker_template.html with the players embedded as JSON. The page
     filters, sorts and expands rows in the browser; nothing is loaded from elsewhere."""
     DOCS.mkdir(exist_ok=True)
-    years = sorted({int(h["year"]) for r in rows for h in r.get("honors", [])} |
-                   {int(r["year"]) for r in __import__("all_conference").load()})
+    import all_conference
+    span = lambda ys: f"{min(ys)}–{max(ys)}" if ys else ""
+    asc_years = {int(r["year"]) for r in all_conference.load()}
+    d3_years = {int(r["year"]) for r in all_conference.load(all_conference.D3_FILE)}
+    aa_years = {int(r["year"]) for r in all_conference.load(all_conference.AA_FILE)}
     players = []
     for i, r in enumerate(rows):
         players.append({
@@ -296,12 +303,12 @@ def write_html(rows: list[dict]) -> None:
             "gp": r.get("games", 0), "stl": r.get("stats", ""), "sd": r.get("stats_detail", {}),
             "su": r.get("stats_url", ""),
             "hon": [{"y": int(h["year"]), "t": h["team"], "unit": h["unit"], "pos": h["position"], "sch": h["school"],
-                     "u": h["url"]} for h in r.get("honors", [])],
+                     "u": h["url"], "src": h.get("src", "ASC")} for h in r.get("honors", [])],
         })
     data = {
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "season": next((r["stats_season"] for r in rows if r.get("stats_season")), ""),
-        "honor_years": f"{years[0]}–{years[-1]}" if years else "",
+        "honor_years": span(asc_years), "region_years": span(d3_years), "aa_years": span(aa_years),
         "players": players,
     }
     # "</" can't appear inside a <script> block; JSON allows "<\/".
