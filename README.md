@@ -82,6 +82,9 @@ Useful extras:
 | `data/d3_all_america.csv` | D3football.com All-America picks from ASC schools, by year (kept by hand). |
 | `tracker_template.html` | The tracker page's layout, styles and script; `build_tracker.py` fills in the data. |
 | `data/tracker.csv`, `docs/index.html` | The tracker output. |
+| `recruits.py`, `recruits_template.html` | The UMHB recruiting search and its page. |
+| `data/recruits.json`, `docs/recruits.html` | Recruits, their UMHB offer or commitment, and their other offers; the recruiting page. |
+| `data/recruit_state.json`, `data/recruit_coaches.json` | Where the recruiting search left off; coach accounts seen in UMHB offer posts. |
 | `data/x_state.json`, `data/teammate_state.json` | Where each search left off, so runs only read new posts. |
 
 ## News aggregators
@@ -89,6 +92,18 @@ Useful extras:
 
 ## Offers and commitments
 The daily teammate scan already reads every known player's new posts, so it also picks out offers ("Blessed to receive an offer from…", walk-on offers) and commitments ("Committed to…", "100% committed") from each player's own posts, at no extra cost. They're saved in `data/player_updates.jsonl`. The tracker has an Offers column listing each school (linked to the post, marked walk-on where it applies), and a commitment changes the status to **Committed** with the school and a link; the daily email lists new commitments and offers. The school is read from the post ("offer from X", "committed to X", capitals tidied). If the post doesn't name it, the attached graphic is read with OCR for a college name (e.g. "SUL ROSS STATE UNIVERSITY"), skipping the player's own school. Failing both, the account the post tags is shown as @handle. `school_from` in `player_updates.jsonl` records which one was used (post, image or tag). Phrases like "uncommitted" or "committed to the process" don't count. A `committed` row in `overrides.csv` still sets the status by hand. Only players with a known X handle are covered, and only posts from this season. To pick up offers posted before this feature existed, run the workflow with `rescan_since` (e.g. `2026-11-15`).
+
+## UMHB recruiting tracker
+`recruits.py` builds a second page, `docs/recruits.html` (linked from the tracker), of players who post an offer from or a commitment to Mary Hardin-Baylor, high-school recruits and transfers alike.
+
+- **Daily search.** X posts from the last 7 days with offer or commitment wording ("offer", "committed", "PWO"…) that name UMHB ("UMHB", "Mary Hardin-Baylor", "Cru Football", "Cru Nation"), tag @CruFootball or @CruSports, or tag a known UMHB coach. Reposts and the team's own posts are skipped. So are UMHB's own players, ASC team accounts, news aggregators, and posts congratulating someone else ("Congrats @kid…", "Huge for…") or written by a coach. A post counts when the school it names is UMHB (the same rules as portal offers). When the words don't say which school, the graphic is read with OCR.
+- **Other offers.** The first time a recruit is found, their own offer and commitment posts from the last two years are searched once (`from:handle` on X's full-archive search, up to 40 posts). Each offer's school comes from the post, then the graphic, then the tagged account; ASC team accounts are shown as the school's name. Their X bio gives position and recruiting class ("WR/DB", "Class of 2027"). Recruits who haven't committed are rechecked weekly for newer posts only.
+- **Statuses.** Offered, Committed (to UMHB) and Committed elsewhere. A player also on the portal tracker gets a Portal tag.
+- **Coaches.** Recruits often tag the coach instead of the team. Add coach X handles to `"coach_x"` under UMHB in `schools.json`. Coach-looking accounts tagged in UMHB offer posts are also counted in `data/recruit_coaches.json` and added to the search after 3 sightings.
+- **Email.** New UMHB offers and commitments, recruits' new offers, and recruits committing elsewhere are added to the daily email.
+- **Cost.** About $0.005 per post read. The daily search is capped at 100 posts and the per-recruit lookups at 200 (`--max-posts`, `--max-research` in `daily.yml`), so a run costs at most about $1.50; a new recruit usually costs 2–20¢. Recruits waiting when the cap is reached are looked up on the next run.
+- **Gaps.** Offers that aren't posted publicly, private accounts, and posts that only tag a coach we don't know yet. Phone numbers and emails are removed from saved posts and bios. Most recruits are high-school students: the page shows only what they posted publicly.
+- **Other schools.** The code takes `--school`, but the page and workflow are set up for UMHB only; another school would need its own page file.
 
 ## Image OCR
 Many announcements are just a graphic. The Action installs Tesseract (free OCR), and `teammate_scan.py` reads the photos on posts that have no portal wording, but only when the author is a rostered player or names the school in their bio. Hits show `+ocr` in `found_via`. A screenshot of a player's NCAA Transfer Portal record ("Transfer Portal" with fields like Date Entered, Status, Institution) counts as a portal entry and shows `+screenshot`. When an account only shares a roster player's name, the photos are read too: the school or a matching position in the image confirms him, and another school's name (e.g. a Campbell player with the same name) rules him out. To re-check older reposts, go to **Actions → Daily portal scan → Run workflow** and set `rescan_since` (e.g. `2026-11-01`) and optionally `school` (e.g. `umhb`). A rescan re-reads up to 30 posts per account, about $0.15 per account.
