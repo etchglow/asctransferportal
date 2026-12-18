@@ -12,6 +12,18 @@ Status on the tracker:
 - **In portal**: the player's post uses portal wording.
 - **Likely**: only recruiting wording ("recruitment open", "years of eligibility"). Worth a quick look.
 
+## The tracker page
+One row per player, newest first. Click a row for the full portal post, the season's stats and any all-conference honors.
+- **Tiles** at the top (In portal, Likely, Committed, Played this season, All-conference, Total) are also quick filters.
+- **Filters:** search (name, school, handle, offer school), status, school, position group (QB, RB, WR, TE, OL, DL, LB, DB, K/P), "Played this season", "All-conference" and "Has offers".
+- **Sorting:** click a column header, or use the sort menu (newest, name, most games, all-conference first, position, school).
+- The filters are kept in the page address, so a filtered view can be bookmarked or shared.
+
+## Season stats and all-conference honors
+- `player_stats.py` reads each school's season stats page (Sidearm's `/sports/football/stats/<season>`; Schreiner's Presto team page) into `data/player_stats.json`: games played for everyone who appeared, plus passing, rushing, receiving, defense, kicking, punting and returns. Players who didn't appear in a game aren't on those pages, so they show "–". Linemen usually have games played but no stats.
+- `all_conference.py` reads the ASC's yearly all-conference announcement (2023–2026 so far) into `data/all_conference.csv`: first, second and third team, honorable mention, and the Player of the Year awards. A tracker player is matched by name and school, or by name alone when he was honored at another ASC school and only one player has that name.
+- Both run in the Action on Mondays (and whenever **Refresh rosters** is ticked). They cost nothing. When the ASC posts a new year's teams, add it: `py all_conference.py --year 2027 --url <the ASC story link>`, or add the link to `PAGES` in `all_conference.py`.
+
 ## Your part: `data/overrides.csv`
 Edit this file on GitHub to correct the tracker or add players the search can't find:
 
@@ -44,6 +56,8 @@ Put `X_BEARER_TOKEN=...` in a `.env` file in this folder, then:
 py build_watchlist.py
 py x_search.py --max-posts 100
 py teammate_scan.py --max-per-user 30
+py player_stats.py
+py all_conference.py
 py build_tracker.py
 ```
 Useful extras:
@@ -59,6 +73,9 @@ Useful extras:
 | `data/handles_manual.csv` | Handles found by hand or automatically. Merged on every run. |
 | `data/x_posts.jsonl` | Every portal-style post found (phones and emails removed). |
 | `data/overrides.csv` | Your corrections and additions. |
+| `data/player_stats.json` | Season stats and games played from each school's stats page. |
+| `data/all_conference.csv` | ASC all-conference teams and awards, by year. |
+| `tracker_template.html` | The tracker page's layout, styles and script; `build_tracker.py` fills in the data. |
 | `data/tracker.csv`, `docs/index.html` | The tracker output. |
 | `data/x_state.json`, `data/teammate_state.json` | Where each search left off, so runs only read new posts. |
 

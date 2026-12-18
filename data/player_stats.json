@@ -1,0 +1,7712 @@
+{
+ "season": 2026,
+ "schools": {
+  "hsu": {
+   "url": "https://hsuathletics.com/sports/football/stats/2026",
+   "updated": "2026-12-18",
+   "players": {
+    "cayden jones": {
+     "name": "Cayden Jones",
+     "number": "30",
+     "gp": 12,
+     "rush": {
+      "att": 220,
+      "yds": 1139,
+      "td": 13,
+      "long": 47
+     },
+     "rec": {
+      "no": 13,
+      "yds": 80,
+      "td": 0,
+      "long": 21
+     },
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ty thompson": {
+     "name": "Ty Thompson",
+     "number": "15",
+     "gp": 11,
+     "rush": {
+      "att": 84,
+      "yds": 386,
+      "td": 5,
+      "long": 51
+     },
+     "pass": {
+      "cmp": 152,
+      "att": 269,
+      "yds": 1902,
+      "td": 11,
+      "int": 6
+     },
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "terrence scott": {
+     "name": "Terrence Scott",
+     "number": "28",
+     "gp": 11,
+     "rush": {
+      "att": 10,
+      "yds": 78,
+      "td": 1,
+      "long": 36
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tory brooks": {
+     "name": "Tory Brooks",
+     "number": "29",
+     "gp": 9,
+     "rush": {
+      "att": 21,
+      "yds": 215,
+      "td": 3,
+      "long": 42
+     },
+     "rec": {
+      "no": 1,
+      "yds": 1,
+      "td": 0,
+      "long": 1
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jerrion hall": {
+     "name": "Jerrion Hall",
+     "number": "26",
+     "gp": 5,
+     "rush": {
+      "att": 16,
+      "yds": 171,
+      "td": 2,
+      "long": 44
+     },
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "guy powell": {
+     "name": "Guy Powell",
+     "number": "16",
+     "gp": 10,
+     "rush": {
+      "att": 25,
+      "yds": 117,
+      "td": 1,
+      "long": 22
+     },
+     "rec": {
+      "no": 7,
+      "yds": 45,
+      "td": 0,
+      "long": 12
+     },
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 4,
+      "yds": 32,
+      "td": 0
+     }
+    },
+    "jt washington": {
+     "name": "J.T. Washington",
+     "number": "INJ",
+     "gp": 2,
+     "rush": {
+      "att": 14,
+      "yds": 84,
+      "td": 1,
+      "long": 27
+     },
+     "rec": {
+      "no": 1,
+      "yds": -1,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "keagan ables": {
+     "name": "Keagan Ables",
+     "number": "13",
+     "gp": 9,
+     "rush": {
+      "att": 21,
+      "yds": 58,
+      "td": 4,
+      "long": 14
+     },
+     "pass": {
+      "cmp": 1,
+      "att": 4,
+      "yds": 31,
+      "td": 0,
+      "int": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "aidan rios": {
+     "name": "Aidan Rios",
+     "number": "38",
+     "gp": 10,
+     "rush": {
+      "att": 14,
+      "yds": 46,
+      "td": 2,
+      "long": 13
+     },
+     "rec": {
+      "no": 1,
+      "yds": 11,
+      "td": 0,
+      "long": 11
+     },
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tucker griffin": {
+     "name": "Tucker Griffin",
+     "number": "9",
+     "gp": 6,
+     "rush": {
+      "att": 14,
+      "yds": 36,
+      "td": 0,
+      "long": 16
+     },
+     "pass": {
+      "cmp": 34,
+      "att": 55,
+      "yds": 594,
+      "td": 8,
+      "int": 3
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jacob tull": {
+     "name": "Jacob Tull",
+     "number": "",
+     "gp": 1,
+     "rush": {
+      "att": 3,
+      "yds": 16,
+      "td": 0,
+      "long": 9
+     }
+    },
+    "justin herman": {
+     "name": "Justin Herman",
+     "number": "82",
+     "gp": 12,
+     "rush": {
+      "att": 3,
+      "yds": 15,
+      "td": 0,
+      "long": 11
+     },
+     "rec": {
+      "no": 16,
+      "yds": 271,
+      "td": 1,
+      "long": 42
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 16,
+      "yds": 130,
+      "td": 0
+     },
+     "kr": {
+      "no": 7,
+      "yds": 88,
+      "td": 0
+     }
+    },
+    "seth mayberry": {
+     "name": "Seth Mayberry",
+     "number": "",
+     "gp": 1,
+     "rush": {
+      "att": 2,
+      "yds": 13,
+      "td": 0,
+      "long": 7
+     }
+    },
+    "kaden turner": {
+     "name": "Kaden Turner",
+     "number": "84",
+     "gp": 12,
+     "rush": {
+      "att": 1,
+      "yds": 11,
+      "td": 1,
+      "long": 11
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 35,
+      "avg": 43.11
+     }
+    },
+    "kaiden roden": {
+     "name": "Kaiden Roden",
+     "number": "32",
+     "gp": 12,
+     "rush": {
+      "att": 1,
+      "yds": 3,
+      "td": 1,
+      "long": 3
+     },
+     "def": {
+      "tot": 111,
+      "tfl": 14,
+      "sacks": 7.5,
+      "int": 0,
+      "pbu": 1,
+      "ff": 3
+     }
+    },
+    "nate rodriguez": {
+     "name": "Nate Rodriguez",
+     "number": "79",
+     "gp": 12,
+     "rush": {
+      "att": 1,
+      "yds": 1,
+      "td": 1,
+      "long": 1
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "carter chandler": {
+     "name": "Carter Chandler",
+     "number": "63",
+     "gp": 12,
+     "rush": {
+      "att": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "team": {
+     "name": "Team",
+     "number": "",
+     "gp": 12,
+     "rush": {
+      "att": 9,
+      "yds": -13,
+      "td": 0,
+      "long": 3
+     }
+    },
+    "luke dodd": {
+     "name": "Luke Dodd",
+     "number": "14",
+     "gp": 4,
+     "pass": {
+      "cmp": 4,
+      "att": 6,
+      "yds": 48,
+      "td": 0,
+      "int": 0
+     }
+    },
+    "layne honea": {
+     "name": "Layne Honea",
+     "number": "",
+     "gp": 1,
+     "pass": {
+      "cmp": 2,
+      "att": 3,
+      "yds": 16,
+      "td": 0,
+      "int": 0
+     }
+    },
+    "brett laduke": {
+     "name": "Brett LaDuke",
+     "number": "12",
+     "gp": 2,
+     "pass": {
+      "cmp": 1,
+      "att": 1,
+      "yds": 7,
+      "td": 0,
+      "int": 0
+     }
+    },
+    "jairdyn anderson": {
+     "name": "Jairdyn Anderson",
+     "number": "2",
+     "gp": 12,
+     "pass": {
+      "cmp": 0,
+      "att": 1,
+      "yds": 0,
+      "td": 0,
+      "int": 0
+     },
+     "rec": {
+      "no": 53,
+      "yds": 740,
+      "td": 7,
+      "long": 64
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "wes douglas": {
+     "name": "Wes Douglas",
+     "number": "7",
+     "gp": 12,
+     "rec": {
+      "no": 36,
+      "yds": 632,
+      "td": 4,
+      "long": 71
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "harison brockway": {
+     "name": "Harison Brockway",
+     "number": "8",
+     "gp": 12,
+     "rec": {
+      "no": 35,
+      "yds": 495,
+      "td": 4,
+      "long": 75
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "chris woodley": {
+     "name": "Chris Woodley",
+     "number": "44",
+     "gp": 11,
+     "rec": {
+      "no": 9,
+      "yds": 120,
+      "td": 2,
+      "long": 24
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "brandt patek": {
+     "name": "Brandt Patek",
+     "number": "42",
+     "gp": 10,
+     "rec": {
+      "no": 6,
+      "yds": 75,
+      "td": 1,
+      "long": 20
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 3,
+      "yds": 28,
+      "td": 0
+     }
+    },
+    "dylan hardin": {
+     "name": "Dylan Hardin",
+     "number": "3",
+     "gp": 11,
+     "rec": {
+      "no": 9,
+      "yds": 62,
+      "td": 0,
+      "long": 27
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 11,
+      "yds": 320,
+      "td": 2
+     },
+     "kr": {
+      "no": 12,
+      "yds": 411,
+      "td": 2
+     }
+    },
+    "austin hailey": {
+     "name": "Austin Hailey",
+     "number": "81",
+     "gp": 3,
+     "rec": {
+      "no": 4,
+      "yds": 31,
+      "td": 0,
+      "long": 12
+     }
+    },
+    "deandre ralston": {
+     "name": "Deandre Ralston",
+     "number": "80",
+     "gp": 11,
+     "rec": {
+      "no": 1,
+      "yds": 26,
+      "td": 0,
+      "long": 26
+     },
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "donivin lard": {
+     "name": "Donivin Lard",
+     "number": "",
+     "gp": 3,
+     "rec": {
+      "no": 1,
+      "yds": 7,
+      "td": 0,
+      "long": 7
+     }
+    },
+    "theo gray": {
+     "name": "Theo Gray",
+     "number": "",
+     "gp": 1,
+     "rec": {
+      "no": 1,
+      "yds": 3,
+      "td": 0,
+      "long": 3
+     }
+    },
+    "nick chipper": {
+     "name": "Nick Chipper",
+     "number": "48",
+     "gp": 9,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "reggie mcneal": {
+     "name": "Reggie McNeal",
+     "number": "",
+     "gp": 2,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "harrison foster": {
+     "name": "Harrison Foster",
+     "number": "6",
+     "gp": 12,
+     "def": {
+      "tot": 97,
+      "tfl": 3,
+      "sacks": 1,
+      "int": 2,
+      "pbu": 9,
+      "ff": 3
+     }
+    },
+    "colyn donnelly": {
+     "name": "Colyn Donnelly",
+     "number": "35",
+     "gp": 11,
+     "def": {
+      "tot": 69,
+      "tfl": 8,
+      "sacks": 3,
+      "int": 1,
+      "pbu": 4,
+      "ff": 3
+     }
+    },
+    "bruin wright": {
+     "name": "Bruin Wright",
+     "number": "10",
+     "gp": 12,
+     "def": {
+      "tot": 69,
+      "tfl": 2,
+      "sacks": 1,
+      "int": 2,
+      "pbu": 3,
+      "ff": 1
+     }
+    },
+    "rowdy rowan": {
+     "name": "Rowdy Rowan",
+     "number": "5",
+     "gp": 12,
+     "def": {
+      "tot": 55,
+      "tfl": 4.5,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 3,
+      "ff": 0
+     }
+    },
+    "kade sink": {
+     "name": "Kade Sink",
+     "number": "33",
+     "gp": 11,
+     "def": {
+      "tot": 55,
+      "tfl": 5.5,
+      "sacks": 2.5,
+      "int": 0,
+      "pbu": 2,
+      "ff": 2
+     }
+    },
+    "matt pascuzzi": {
+     "name": "Matt Pascuzzi",
+     "number": "40",
+     "gp": 11,
+     "def": {
+      "tot": 49,
+      "tfl": 5,
+      "sacks": 2,
+      "int": 0,
+      "pbu": 2,
+      "ff": 0
+     }
+    },
+    "keyon house": {
+     "name": "Keyon House",
+     "number": "22",
+     "gp": 12,
+     "def": {
+      "tot": 46,
+      "tfl": 6.5,
+      "sacks": 0,
+      "int": 2,
+      "pbu": 4,
+      "ff": 0
+     }
+    },
+    "tyett morris": {
+     "name": "Tyett Morris",
+     "number": "94",
+     "gp": 12,
+     "def": {
+      "tot": 36,
+      "tfl": 12.5,
+      "sacks": 4.5,
+      "int": 0,
+      "pbu": 2,
+      "ff": 1
+     }
+    },
+    "phillip meyers": {
+     "name": "Phillip Meyers",
+     "number": "31",
+     "gp": 11,
+     "def": {
+      "tot": 33,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 2,
+      "pbu": 2,
+      "ff": 1
+     }
+    },
+    "lucas ragsdale": {
+     "name": "Lucas Ragsdale",
+     "number": "4",
+     "gp": 12,
+     "def": {
+      "tot": 30,
+      "tfl": 6.5,
+      "sacks": 4,
+      "int": 1,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "caden sampson stuckey": {
+     "name": "Caden Sampson-Stuckey",
+     "number": "55",
+     "gp": 12,
+     "def": {
+      "tot": 28,
+      "tfl": 2.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jayden moore": {
+     "name": "Jayden Moore",
+     "number": "23",
+     "gp": 11,
+     "def": {
+      "tot": 27,
+      "tfl": 2,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 7,
+      "ff": 0
+     },
+     "pr": {
+      "no": 1,
+      "yds": 27,
+      "td": 1
+     }
+    },
+    "kaden fleming": {
+     "name": "Kaden Fleming",
+     "number": "91",
+     "gp": 11,
+     "def": {
+      "tot": 16,
+      "tfl": 3,
+      "sacks": 2,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "jahmye tyson": {
+     "name": "Jahmye Tyson",
+     "number": "51",
+     "gp": 10,
+     "def": {
+      "tot": 13,
+      "tfl": 5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "micah evans": {
+     "name": "Micah Evans",
+     "number": "18",
+     "gp": 10,
+     "def": {
+      "tot": 12,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "chuks ikwuemesi": {
+     "name": "Chuks Ikwuemesi",
+     "number": "11",
+     "gp": 7,
+     "def": {
+      "tot": 11,
+      "tfl": 6.5,
+      "sacks": 4.5,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "shawn kazouh": {
+     "name": "Shawn Kazouh",
+     "number": "25",
+     "gp": 11,
+     "def": {
+      "tot": 11,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 2,
+      "ff": 0
+     }
+    },
+    "dawson bullard": {
+     "name": "Dawson Bullard",
+     "number": "39",
+     "gp": 10,
+     "def": {
+      "tot": 10,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ethan williams wright": {
+     "name": "Ethan Williams-Wright",
+     "number": "17",
+     "gp": 11,
+     "def": {
+      "tot": 10,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 2,
+      "yds": 21,
+      "td": 0
+     },
+     "kr": {
+      "no": 9,
+      "yds": 133,
+      "td": 0
+     }
+    },
+    "zavyn jenkins": {
+     "name": "Zavyn Jenkins",
+     "number": "21",
+     "gp": 9,
+     "def": {
+      "tot": 9,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 2,
+      "ff": 0
+     }
+    },
+    "brody bobo": {
+     "name": "Brody Bobo",
+     "number": "24",
+     "gp": 12,
+     "def": {
+      "tot": 8,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     },
+     "pr": {
+      "no": 1,
+      "yds": 19,
+      "td": 0
+     }
+    },
+    "hunter howard": {
+     "name": "Hunter Howard",
+     "number": "41",
+     "gp": 7,
+     "def": {
+      "tot": 8,
+      "tfl": 2.5,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "larry smith bell": {
+     "name": "Larry Smith-Bell",
+     "number": "90",
+     "gp": 7,
+     "def": {
+      "tot": 5,
+      "tfl": 2,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "bryan pry": {
+     "name": "Bryan Pry",
+     "number": "96",
+     "gp": 4,
+     "def": {
+      "tot": 4,
+      "tfl": 2,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "demonte carter": {
+     "name": "DeMonte Carter",
+     "number": "56",
+     "gp": 6,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "levi lain": {
+     "name": "Levi Lain",
+     "number": "46",
+     "gp": 10,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "brody mcclure": {
+     "name": "Brody McClure",
+     "number": "20",
+     "gp": 10,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "joseph sutton": {
+     "name": "Joseph Sutton",
+     "number": "",
+     "gp": 2,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "pedro altamirano": {
+     "name": "Pedro Altamirano",
+     "number": "1",
+     "gp": 12,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "fg": {
+      "made_att": "19-21",
+      "long": 51
+     }
+    },
+    "martins aribisala": {
+     "name": "Martins Aribisala",
+     "number": "99",
+     "gp": 10,
+     "def": {
+      "tot": 2,
+      "tfl": 0.5,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tyler brooks": {
+     "name": "Tyler Brooks",
+     "number": "34",
+     "gp": 3,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "hudson butchee": {
+     "name": "Hudson Butchee",
+     "number": "50",
+     "gp": 2,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "brighton devivo": {
+     "name": "Brighton DeVivo",
+     "number": "88",
+     "gp": 8,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "chase medrano": {
+     "name": "Chase Medrano",
+     "number": "95",
+     "gp": 2,
+     "def": {
+      "tot": 2,
+      "tfl": 1.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "nick sarandis": {
+     "name": "Nick Sarandis",
+     "number": "37",
+     "gp": 6,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "caleb williams": {
+     "name": "Caleb Williams",
+     "number": "54",
+     "gp": 12,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jared botary": {
+     "name": "Jared Botary",
+     "number": "92",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "casen carney": {
+     "name": "Casen Carney",
+     "number": "86",
+     "gp": 7,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "casen mcdonald": {
+     "name": "Casen McDonald",
+     "number": "93",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jojo reyes": {
+     "name": "JoJo Reyes",
+     "number": "67",
+     "gp": 11,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "calan castles": {
+     "name": "Calan Castles",
+     "number": "52",
+     "gp": 3,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "bode ham": {
+     "name": "Bode Ham",
+     "number": "45",
+     "gp": 3,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "luke adams": {
+     "name": "Luke Adams",
+     "number": "65",
+     "gp": 7
+    },
+    "jaxon alexander": {
+     "name": "Jaxon Alexander",
+     "number": "57",
+     "gp": 9
+    },
+    "john ault": {
+     "name": "John Ault",
+     "number": "71",
+     "gp": 4
+    },
+    "joey bruhn": {
+     "name": "Joey Bruhn",
+     "number": "89",
+     "gp": 6
+    },
+    "cole burk": {
+     "name": "Cole Burk",
+     "number": "69",
+     "gp": 7
+    },
+    "jackson butchee": {
+     "name": "Jackson Butchee",
+     "number": "85",
+     "gp": 5
+    },
+    "mason butchee": {
+     "name": "Mason Butchee",
+     "number": "53",
+     "gp": 12
+    },
+    "jamarion carter": {
+     "name": "Jamarion Carter",
+     "number": "76",
+     "gp": 9
+    },
+    "jackson dolgener": {
+     "name": "Jackson Dolgener",
+     "number": "72",
+     "gp": 1
+    },
+    "riley dolgener": {
+     "name": "Riley Dolgener",
+     "number": "",
+     "gp": 1
+    },
+    "ethan ferguson": {
+     "name": "Ethan Ferguson",
+     "number": "74",
+     "gp": 3
+    },
+    "brant hargrove": {
+     "name": "Brant Hargrove",
+     "number": "75",
+     "gp": 9
+    },
+    "stratton hayes": {
+     "name": "Stratton Hayes",
+     "number": "19",
+     "gp": 3
+    },
+    "trey hindash": {
+     "name": "Trey Hindash",
+     "number": "70",
+     "gp": 2
+    },
+    "nick johnson": {
+     "name": "Nick Johnson",
+     "number": "97",
+     "gp": 4
+    },
+    "zander landin": {
+     "name": "Zander Landin",
+     "number": "66",
+     "gp": 9
+    },
+    "miguel longoria": {
+     "name": "Miguel Longoria",
+     "number": "36",
+     "gp": 1
+    },
+    "barrett mancini": {
+     "name": "Barrett Mancini",
+     "number": "78",
+     "gp": 1
+    },
+    "mike mcafee": {
+     "name": "Mike McAfee",
+     "number": "77",
+     "gp": 12
+    },
+    "reed michna": {
+     "name": "Reed Michna",
+     "number": "",
+     "gp": 1
+    },
+    "nate nunez": {
+     "name": "Nate Nunez",
+     "number": "87",
+     "gp": 3
+    },
+    "wes ormond": {
+     "name": "Wes Ormond",
+     "number": "",
+     "gp": 2
+    },
+    "carlos perez": {
+     "name": "Carlos Perez",
+     "number": "",
+     "gp": 1
+    },
+    "brent perkins": {
+     "name": "Brent Perkins",
+     "number": "61",
+     "gp": 1
+    },
+    "peyton robinson": {
+     "name": "Peyton Robinson",
+     "number": "73",
+     "gp": 2
+    },
+    "jose singh": {
+     "name": "Jose Singh",
+     "number": "68",
+     "gp": 4
+    },
+    "micah willis": {
+     "name": "Micah Willis",
+     "number": "64",
+     "gp": 10
+    },
+    "dillon wylie": {
+     "name": "Dillon Wylie",
+     "number": "62",
+     "gp": 3
+    }
+   }
+  },
+  "umhb": {
+   "url": "https://cruathletics.com/sports/football/stats/2026",
+   "updated": "2026-12-18",
+   "players": {
+    "jaquaylon silas": {
+     "name": "Ja'Quaylon Silas",
+     "number": "22",
+     "gp": 10,
+     "rush": {
+      "att": 68,
+      "yds": 514,
+      "td": 4,
+      "long": 46
+     },
+     "rec": {
+      "no": 8,
+      "yds": 59,
+      "td": 0,
+      "long": 19
+     },
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 72,
+      "td": 0
+     }
+    },
+    "jet hayes": {
+     "name": "Jet Hayes",
+     "number": "3",
+     "gp": 10,
+     "rush": {
+      "att": 89,
+      "yds": 379,
+      "td": 3,
+      "long": 32
+     },
+     "rec": {
+      "no": 10,
+      "yds": 68,
+      "td": 0,
+      "long": 22
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "maurice moore": {
+     "name": "Maurice Moore",
+     "number": "11",
+     "gp": 9,
+     "rush": {
+      "att": 70,
+      "yds": 337,
+      "td": 3,
+      "long": 24
+     },
+     "rec": {
+      "no": 9,
+      "yds": 110,
+      "td": 1,
+      "long": 55
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 3,
+      "yds": 20,
+      "td": 0
+     },
+     "kr": {
+      "no": 4,
+      "yds": 59,
+      "td": 0
+     }
+    },
+    "deuce solomon": {
+     "name": "Deuce Solomon",
+     "number": "28",
+     "gp": 9,
+     "rush": {
+      "att": 45,
+      "yds": 184,
+      "td": 2,
+      "long": 30
+     },
+     "rec": {
+      "no": 4,
+      "yds": 28,
+      "td": 0,
+      "long": 16
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tyzavion hafford": {
+     "name": "Ty'Zavion Hafford",
+     "number": "7",
+     "gp": 5,
+     "rush": {
+      "att": 27,
+      "yds": 95,
+      "td": 1,
+      "long": 13
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "carson horton": {
+     "name": "Carson Horton",
+     "number": "14",
+     "gp": 12,
+     "rush": {
+      "att": 48,
+      "yds": 61,
+      "td": 1,
+      "long": 19
+     },
+     "pass": {
+      "cmp": 179,
+      "att": 287,
+      "yds": 2391,
+      "td": 25,
+      "int": 9
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "seth mouser": {
+     "name": "Seth Mouser",
+     "number": "18",
+     "gp": 7,
+     "rush": {
+      "att": 11,
+      "yds": 50,
+      "td": 3,
+      "long": 23
+     },
+     "pass": {
+      "cmp": 7,
+      "att": 9,
+      "yds": 39,
+      "td": 2,
+      "int": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "bj stewart": {
+     "name": "BJ Stewart",
+     "number": "0",
+     "gp": 12,
+     "rush": {
+      "att": 2,
+      "yds": -6,
+      "td": 0,
+      "long": 0
+     },
+     "rec": {
+      "no": 55,
+      "yds": 741,
+      "td": 10,
+      "long": 84
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 19,
+      "yds": 270,
+      "td": 1
+     },
+     "kr": {
+      "no": 14,
+      "yds": 442,
+      "td": 2
+     }
+    },
+    "team": {
+     "name": "Team",
+     "number": "",
+     "gp": 12,
+     "rush": {
+      "att": 14,
+      "yds": -12,
+      "td": 0,
+      "long": 1
+     },
+     "pass": {
+      "cmp": 0,
+      "att": 1,
+      "yds": 0,
+      "td": 0,
+      "int": 0
+     },
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 1,
+      "avg": 0
+     }
+    },
+    "kohein jergenson": {
+     "name": "Kohein Jergenson",
+     "number": "16",
+     "gp": 2,
+     "pass": {
+      "cmp": 2,
+      "att": 2,
+      "yds": 10,
+      "td": 0,
+      "int": 0
+     }
+    },
+    "trace meullion": {
+     "name": "Trace Meullion",
+     "number": "82",
+     "gp": 12,
+     "rec": {
+      "no": 49,
+      "yds": 608,
+      "td": 4,
+      "long": 43
+     },
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "will mcclintock": {
+     "name": "Will McClintock",
+     "number": "89",
+     "gp": 12,
+     "rec": {
+      "no": 29,
+      "yds": 377,
+      "td": 8,
+      "long": 40
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 4,
+      "td": 0
+     }
+    },
+    "zeke saldana": {
+     "name": "Zeke Saldana",
+     "number": "15",
+     "gp": 11,
+     "rec": {
+      "no": 14,
+      "yds": 376,
+      "td": 3,
+      "long": 62
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 10,
+      "yds": 108,
+      "td": 0
+     },
+     "kr": {
+      "no": 2,
+      "yds": 32,
+      "td": 0
+     }
+    },
+    "isaiah nesmith": {
+     "name": "Isaiah Nesmith",
+     "number": "1",
+     "gp": 10,
+     "rec": {
+      "no": 4,
+      "yds": 33,
+      "td": 1,
+      "long": 12
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "luke vidal": {
+     "name": "Luke Vidal",
+     "number": "17",
+     "gp": 2,
+     "rec": {
+      "no": 2,
+      "yds": 22,
+      "td": 0,
+      "long": 17
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 2,
+      "yds": 63,
+      "td": 1
+     }
+    },
+    "jason blue": {
+     "name": "Jason Blue",
+     "number": "36",
+     "gp": 2,
+     "rec": {
+      "no": 1,
+      "yds": 14,
+      "td": 0,
+      "long": 14
+     },
+     "pr": {
+      "no": 2,
+      "yds": 41,
+      "td": 0
+     }
+    },
+    "ryder willie": {
+     "name": "Ryder Willie",
+     "number": "88",
+     "gp": 8,
+     "rec": {
+      "no": 1,
+      "yds": 8,
+      "td": 0,
+      "long": 8
+     }
+    },
+    "hunter vivaldi": {
+     "name": "Hunter Vivaldi",
+     "number": "",
+     "gp": 3,
+     "rec": {
+      "no": 1,
+      "yds": 6,
+      "td": 0,
+      "long": 6
+     }
+    },
+    "travion watson": {
+     "name": "Travion Watson",
+     "number": "81",
+     "gp": 3,
+     "rec": {
+      "no": 1,
+      "yds": 4,
+      "td": 0,
+      "long": 4
+     }
+    },
+    "jake shepherd": {
+     "name": "Jake Shepherd",
+     "number": "52",
+     "gp": 9,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 5,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tucker vogel": {
+     "name": "Tucker Vogel",
+     "number": "13",
+     "gp": 2,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "joey johnson": {
+     "name": "Joey Johnson",
+     "number": "9",
+     "gp": 12,
+     "def": {
+      "tot": 84,
+      "tfl": 7,
+      "sacks": 0,
+      "int": 4,
+      "pbu": 3,
+      "ff": 1
+     },
+     "pr": {
+      "no": 2,
+      "yds": 4,
+      "td": 1
+     }
+    },
+    "gavin brzezinski": {
+     "name": "Gavin Brzezinski",
+     "number": "5",
+     "gp": 12,
+     "def": {
+      "tot": 70,
+      "tfl": 6.5,
+      "sacks": 2,
+      "int": 3,
+      "pbu": 5,
+      "ff": 1
+     }
+    },
+    "keilan carver": {
+     "name": "Keilan Carver",
+     "number": "6",
+     "gp": 12,
+     "def": {
+      "tot": 47,
+      "tfl": 4.5,
+      "sacks": 0,
+      "int": 3,
+      "pbu": 9,
+      "ff": 2
+     }
+    },
+    "alyric brown": {
+     "name": "Alyric Brown",
+     "number": "99",
+     "gp": 12,
+     "def": {
+      "tot": 40,
+      "tfl": 3.5,
+      "sacks": 1.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "thony tshitenge": {
+     "name": "Thony Tshitenge",
+     "number": "54",
+     "gp": 12,
+     "def": {
+      "tot": 40,
+      "tfl": 10,
+      "sacks": 5,
+      "int": 1,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "scooby carter": {
+     "name": "Scooby Carter",
+     "number": "2",
+     "gp": 11,
+     "def": {
+      "tot": 35,
+      "tfl": 5.5,
+      "sacks": 0,
+      "int": 3,
+      "pbu": 0,
+      "ff": 2
+     }
+    },
+    "landon norton": {
+     "name": "Landon Norton",
+     "number": "32",
+     "gp": 12,
+     "def": {
+      "tot": 34,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 3,
+      "ff": 0
+     }
+    },
+    "brody woods": {
+     "name": "Brody Woods",
+     "number": "31",
+     "gp": 12,
+     "def": {
+      "tot": 34,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 4,
+      "ff": 0
+     }
+    },
+    "trevor tamplin": {
+     "name": "Trevor Tamplin",
+     "number": "39",
+     "gp": 11,
+     "def": {
+      "tot": 31,
+      "tfl": 9.5,
+      "sacks": 3.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "chase battles": {
+     "name": "Chase Battles",
+     "number": "45",
+     "gp": 12,
+     "def": {
+      "tot": 27,
+      "tfl": 12.5,
+      "sacks": 5,
+      "int": 0,
+      "pbu": 4,
+      "ff": 1
+     }
+    },
+    "cody chapman": {
+     "name": "Cody Chapman",
+     "number": "24",
+     "gp": 12,
+     "def": {
+      "tot": 23,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 2,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ty legg": {
+     "name": "Ty Legg",
+     "number": "21",
+     "gp": 12,
+     "def": {
+      "tot": 23,
+      "tfl": 3.5,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 1,
+      "ff": 0
+     },
+     "pr": {
+      "no": 1,
+      "yds": 5,
+      "td": 0
+     }
+    },
+    "lynford noriega": {
+     "name": "Lynford Noriega",
+     "number": "46",
+     "gp": 12,
+     "def": {
+      "tot": 21,
+      "tfl": 5,
+      "sacks": 2.5,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "kj houston": {
+     "name": "KJ Houston",
+     "number": "12",
+     "gp": 10,
+     "def": {
+      "tot": 20,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "gavin owens": {
+     "name": "Gavin Owens",
+     "number": "44",
+     "gp": 8,
+     "def": {
+      "tot": 18,
+      "tfl": 3,
+      "sacks": 2,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "valentin regalado": {
+     "name": "Valentin Regalado",
+     "number": "98",
+     "gp": 12,
+     "def": {
+      "tot": 17,
+      "tfl": 1,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jaylin hawkins": {
+     "name": "Jaylin Hawkins",
+     "number": "56",
+     "gp": 11,
+     "def": {
+      "tot": 15,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kiran curtis": {
+     "name": "Kiran Curtis",
+     "number": "91",
+     "gp": 11,
+     "def": {
+      "tot": 14,
+      "tfl": 5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "aidan ross": {
+     "name": "Aidan Ross",
+     "number": "30",
+     "gp": 7,
+     "def": {
+      "tot": 14,
+      "tfl": 5,
+      "sacks": 5,
+      "int": 0,
+      "pbu": 1,
+      "ff": 2
+     }
+    },
+    "braden eberwine": {
+     "name": "Braden Eberwine",
+     "number": "33",
+     "gp": 12,
+     "def": {
+      "tot": 13,
+      "tfl": 6,
+      "sacks": 2.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "nikk williams": {
+     "name": "Nikk Williams",
+     "number": "4",
+     "gp": 12,
+     "def": {
+      "tot": 13,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "brandon washington": {
+     "name": "Brandon Washington",
+     "number": "19",
+     "gp": 7,
+     "def": {
+      "tot": 12,
+      "tfl": 1.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 3,
+      "ff": 1
+     }
+    },
+    "deion drinkard": {
+     "name": "Deion Drinkard",
+     "number": "20",
+     "gp": 8,
+     "def": {
+      "tot": 10,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "sakuan foster": {
+     "name": "Sa'kuan Foster",
+     "number": "25",
+     "gp": 10,
+     "def": {
+      "tot": 10,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "javion johnson": {
+     "name": "Javion Johnson",
+     "number": "35",
+     "gp": 8,
+     "def": {
+      "tot": 10,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "gaige sanders": {
+     "name": "Gaige Sanders",
+     "number": "47",
+     "gp": 9,
+     "def": {
+      "tot": 10,
+      "tfl": 3.5,
+      "sacks": 3.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "devon freitag": {
+     "name": "Devon Freitag",
+     "number": "97",
+     "gp": 7,
+     "def": {
+      "tot": 8,
+      "tfl": 2,
+      "sacks": 2,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jordan grant": {
+     "name": "Jordan Grant",
+     "number": "26",
+     "gp": 5,
+     "def": {
+      "tot": 6,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "brody finley": {
+     "name": "Brody Finley",
+     "number": "93",
+     "gp": 4,
+     "def": {
+      "tot": 5,
+      "tfl": 1.5,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "quinton hall": {
+     "name": "Quinton Hall",
+     "number": "38",
+     "gp": 6,
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "colin craig": {
+     "name": "Colin Craig",
+     "number": "40",
+     "gp": 10,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "noah gasque": {
+     "name": "Noah Gasque",
+     "number": "50",
+     "gp": 11,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "eric hicks": {
+     "name": "Eric Hicks jr.",
+     "number": "23",
+     "gp": 5,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "sammie kohn": {
+     "name": "Sammie Kohn",
+     "number": "61",
+     "gp": 3,
+     "def": {
+      "tot": 3,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "daylan ellison": {
+     "name": "Daylan Ellison",
+     "number": "43",
+     "gp": 6,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "gibson granger": {
+     "name": "Gibson Granger",
+     "number": "51",
+     "gp": 10,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "fg": {
+      "made_att": "0-2",
+      "long": 0
+     }
+    },
+    "campton hicks": {
+     "name": "Campton Hicks",
+     "number": "41",
+     "gp": 8,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 2,
+      "yds": 74,
+      "td": 0
+     }
+    },
+    "aiden berryman": {
+     "name": "Aiden Berryman",
+     "number": "27",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kole farmer": {
+     "name": "Kole Farmer",
+     "number": "48",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 1,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jakarvis guice": {
+     "name": "Ja'Karvis Guice",
+     "number": "34",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jorden wright": {
+     "name": "Jorden Wright",
+     "number": "",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "dax dunham": {
+     "name": "Dax Dunham",
+     "number": "60",
+     "gp": 9,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 1,
+      "avg": 35
+     },
+     "fg": {
+      "made_att": "11-15",
+      "long": 45
+     }
+    },
+    "rance purser": {
+     "name": "Rance Purser",
+     "number": "49",
+     "gp": 6,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "fg": {
+      "made_att": "1-3",
+      "long": 36
+     }
+    },
+    "kade kubecka": {
+     "name": "Kade Kubecka",
+     "number": "83",
+     "punt": {
+      "no": 44,
+      "avg": 39.09
+     },
+     "gp": 12
+    },
+    "ryland walker": {
+     "name": "Ryland Walker",
+     "number": "10",
+     "pr": {
+      "no": 1,
+      "yds": 21,
+      "td": 0
+     },
+     "gp": 3
+    },
+    "bryce coleman": {
+     "name": "Bryce Coleman",
+     "number": "58",
+     "gp": 9
+    },
+    "syris corley": {
+     "name": "Syris Corley",
+     "number": "69",
+     "gp": 8
+    },
+    "mitchell george": {
+     "name": "Mitchell George",
+     "number": "85",
+     "gp": 2
+    },
+    "brett harmon": {
+     "name": "Brett Harmon",
+     "number": "65",
+     "gp": 5
+    },
+    "kyan harris": {
+     "name": "Kyan Harris",
+     "number": "57",
+     "gp": 2
+    },
+    "colt hillhouse": {
+     "name": "Colt Hillhouse",
+     "number": "",
+     "gp": 2
+    },
+    "isaac martin": {
+     "name": "Isaac Martin",
+     "number": "71",
+     "gp": 5
+    },
+    "rylan mathis": {
+     "name": "Rylan Mathis",
+     "number": "59",
+     "gp": 12
+    },
+    "mason peacock": {
+     "name": "Mason Peacock",
+     "number": "87",
+     "gp": 7
+    },
+    "manny riveros": {
+     "name": "Manny Riveros",
+     "number": "74",
+     "gp": 5
+    },
+    "jacob scales": {
+     "name": "Jacob Scales",
+     "number": "70",
+     "gp": 2
+    },
+    "setu toala": {
+     "name": "Setu Toala Jr.",
+     "number": "66",
+     "gp": 7
+    },
+    "cayden toon": {
+     "name": "Cayden Toon",
+     "number": "75",
+     "gp": 2
+    },
+    "adam walden": {
+     "name": "Adam Walden",
+     "number": "72",
+     "gp": 4
+    },
+    "emmanuel watkins": {
+     "name": "Emmanuel Watkins",
+     "number": "64",
+     "gp": 12
+    },
+    "kyle willingham": {
+     "name": "Kyle Willingham",
+     "number": "63",
+     "gp": 12
+    }
+   }
+  },
+  "hpu": {
+   "url": "https://hpusports.com/sports/football/stats/2026",
+   "updated": "2026-12-18",
+   "players": {
+    "blessing ngene": {
+     "name": "Blessing Ngene",
+     "number": "1",
+     "gp": 9,
+     "rush": {
+      "att": 152,
+      "yds": 816,
+      "td": 8,
+      "long": 72
+     },
+     "rec": {
+      "no": 7,
+      "yds": 110,
+      "td": 1,
+      "long": 42
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jd mays": {
+     "name": "J.D. Mays",
+     "number": "6",
+     "gp": 9,
+     "rush": {
+      "att": 84,
+      "yds": 458,
+      "td": 2,
+      "long": 62
+     },
+     "rec": {
+      "no": 5,
+      "yds": 54,
+      "td": 1,
+      "long": 22
+     },
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "bryce still": {
+     "name": "Bryce Still",
+     "number": "12",
+     "gp": 9,
+     "rush": {
+      "att": 72,
+      "yds": 168,
+      "td": 3,
+      "long": 22
+     },
+     "pass": {
+      "cmp": 183,
+      "att": 272,
+      "yds": 2761,
+      "td": 28,
+      "int": 6
+     },
+     "rec": {
+      "no": 1,
+      "yds": 17,
+      "td": 0,
+      "long": 17
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "davyon mapps": {
+     "name": "Davyon Mapps",
+     "number": "20",
+     "gp": 6,
+     "rush": {
+      "att": 17,
+      "yds": 51,
+      "td": 1,
+      "long": 18
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "michael phillips": {
+     "name": "Michael Phillips",
+     "number": "10",
+     "gp": 5,
+     "rush": {
+      "att": 7,
+      "yds": 36,
+      "td": 1,
+      "long": 27
+     },
+     "pass": {
+      "cmp": 1,
+      "att": 1,
+      "yds": 3,
+      "td": 0,
+      "int": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kaleb tate": {
+     "name": "Kaleb Tate",
+     "number": "24",
+     "gp": 3,
+     "rush": {
+      "att": 5,
+      "yds": 15,
+      "td": 1,
+      "long": 5
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 1,
+      "yds": 28,
+      "td": 1
+     }
+    },
+    "eli cobos": {
+     "name": "Eli Cobos",
+     "number": "32",
+     "gp": 9,
+     "rush": {
+      "att": 2,
+      "yds": 13,
+      "td": 0,
+      "long": 13
+     },
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 27,
+      "avg": 37.04
+     }
+    },
+    "jalen thomas": {
+     "name": "Jalen Thomas",
+     "number": "80",
+     "gp": 5,
+     "rush": {
+      "att": 2,
+      "yds": 13,
+      "td": 0,
+      "long": 15
+     },
+     "rec": {
+      "no": 4,
+      "yds": 43,
+      "td": 1,
+      "long": 28
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "candelario barrera": {
+     "name": "Candelario Barrera",
+     "number": "28",
+     "gp": 2,
+     "rush": {
+      "att": 3,
+      "yds": 8,
+      "td": 0,
+      "long": 5
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jamel toney black": {
+     "name": "Jamel Toney-Black",
+     "number": "7",
+     "gp": 6,
+     "rush": {
+      "att": 1,
+      "yds": 3,
+      "td": 0,
+      "long": 3
+     },
+     "rec": {
+      "no": 12,
+      "yds": 89,
+      "td": 1,
+      "long": 38
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 4,
+      "yds": 90,
+      "td": 0
+     }
+    },
+    "deuce martin": {
+     "name": "Deuce Martin",
+     "number": "2",
+     "gp": 9,
+     "rush": {
+      "att": 1,
+      "yds": 1,
+      "td": 1,
+      "long": 1
+     },
+     "rec": {
+      "no": 54,
+      "yds": 1122,
+      "td": 10,
+      "long": 79
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 9,
+      "yds": 66,
+      "td": 0
+     },
+     "kr": {
+      "no": 11,
+      "yds": 351,
+      "td": 1
+     }
+    },
+    "team": {
+     "name": "Team",
+     "number": "",
+     "gp": 9,
+     "rush": {
+      "att": 4,
+      "yds": -2,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 2,
+      "avg": 21
+     }
+    },
+    "glendon casas willis": {
+     "name": "Glendon Casas-Willis",
+     "number": "9",
+     "gp": 8,
+     "rush": {
+      "att": 2,
+      "yds": -4,
+      "td": 0,
+      "long": 0
+     },
+     "pass": {
+      "cmp": 3,
+      "att": 6,
+      "yds": 49,
+      "td": 0,
+      "int": 1
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "eric simpson": {
+     "name": "Eric Simpson",
+     "number": "13",
+     "gp": 6,
+     "rush": {
+      "att": 1,
+      "yds": -4,
+      "td": 0,
+      "long": 0
+     },
+     "rec": {
+      "no": 8,
+      "yds": 87,
+      "td": 1,
+      "long": 28
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "bryce fucik": {
+     "name": "Bryce Fucik",
+     "number": "8",
+     "gp": 4,
+     "pass": {
+      "cmp": 1,
+      "att": 1,
+      "yds": 17,
+      "td": 0,
+      "int": 0
+     },
+     "rec": {
+      "no": 1,
+      "yds": 4,
+      "td": 0,
+      "long": 4
+     }
+    },
+    "ellis myers": {
+     "name": "Ellis Myers",
+     "number": "4",
+     "gp": 9,
+     "rec": {
+      "no": 29,
+      "yds": 501,
+      "td": 7,
+      "long": 52
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "chance hehman": {
+     "name": "Chance Hehman",
+     "number": "5",
+     "gp": 9,
+     "rec": {
+      "no": 27,
+      "yds": 268,
+      "td": 4,
+      "long": 27
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jayden evans beckwith": {
+     "name": "Jayden Evans-Beckwith",
+     "number": "14",
+     "gp": 4,
+     "rec": {
+      "no": 11,
+      "yds": 172,
+      "td": 0,
+      "long": 42
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jermaine taylor": {
+     "name": "Jermaine Taylor",
+     "number": "",
+     "gp": 6,
+     "rec": {
+      "no": 13,
+      "yds": 152,
+      "td": 0,
+      "long": 41
+     },
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "preztynn harrison": {
+     "name": "Preztynn Harrison",
+     "number": "87",
+     "gp": 5,
+     "rec": {
+      "no": 8,
+      "yds": 137,
+      "td": 1,
+      "long": 30
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "lathan sauceda": {
+     "name": "Lathan Sauceda",
+     "number": "",
+     "gp": 5,
+     "rec": {
+      "no": 1,
+      "yds": 36,
+      "td": 0,
+      "long": 36
+     },
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ryan campbell": {
+     "name": "Ryan Campbell",
+     "number": "",
+     "gp": 6,
+     "rec": {
+      "no": 1,
+      "yds": 16,
+      "td": 0,
+      "long": 16
+     },
+     "def": {
+      "tot": 21,
+      "tfl": 2,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 1,
+      "ff": 2
+     }
+    },
+    "derin jackson": {
+     "name": "Derin Jackson",
+     "number": "16",
+     "gp": 2,
+     "rec": {
+      "no": 2,
+      "yds": 10,
+      "td": 0,
+      "long": 7
+     }
+    },
+    "devin guillory": {
+     "name": "Devin Guillory",
+     "number": "19",
+     "gp": 8,
+     "rec": {
+      "no": 1,
+      "yds": 5,
+      "td": 0,
+      "long": 5
+     },
+     "def": {
+      "tot": 9,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "armani franklin": {
+     "name": "Armani Franklin",
+     "number": "21",
+     "gp": 9,
+     "rec": {
+      "no": 1,
+      "yds": 3,
+      "td": 0,
+      "long": 3
+     },
+     "def": {
+      "tot": 52,
+      "tfl": 5,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "owen gadd": {
+     "name": "Owen Gadd",
+     "number": "18",
+     "gp": 1,
+     "rec": {
+      "no": 1,
+      "yds": 3,
+      "td": 0,
+      "long": 3
+     }
+    },
+    "cameron hall": {
+     "name": "Cameron Hall",
+     "number": "9",
+     "gp": 9,
+     "rec": {
+      "no": 1,
+      "yds": 1,
+      "td": 1,
+      "long": 1
+     },
+     "def": {
+      "tot": 27,
+      "tfl": 5.5,
+      "sacks": 2,
+      "int": 0,
+      "pbu": 4,
+      "ff": 0
+     }
+    },
+    "connor thompson": {
+     "name": "Connor Thompson",
+     "number": "89",
+     "gp": 2,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "hezekiah parker": {
+     "name": "Hezekiah Parker",
+     "number": "17",
+     "gp": 9,
+     "def": {
+      "tot": 61,
+      "tfl": 4,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 2,
+      "ff": 2
+     }
+    },
+    "elijah flowers goodloe": {
+     "name": "Elijah Flowers-Goodloe",
+     "number": "3",
+     "gp": 9,
+     "def": {
+      "tot": 46,
+      "tfl": 9,
+      "sacks": 2,
+      "int": 1,
+      "pbu": 4,
+      "ff": 0
+     }
+    },
+    "elijah dillard": {
+     "name": "Elijah Dillard",
+     "number": "1",
+     "gp": 9,
+     "def": {
+      "tot": 35,
+      "tfl": 4,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "kevin jacobs": {
+     "name": "Kevin Jacobs",
+     "number": "6",
+     "gp": 9,
+     "def": {
+      "tot": 32,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 3,
+      "pbu": 8,
+      "ff": 0
+     }
+    },
+    "antonio ross": {
+     "name": "Antonio Ross",
+     "number": "0",
+     "gp": 9,
+     "def": {
+      "tot": 30,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "justin griffith": {
+     "name": "Justin Griffith",
+     "number": "8",
+     "gp": 9,
+     "def": {
+      "tot": 29,
+      "tfl": 4,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 1,
+      "ff": 1
+     }
+    },
+    "braeden dozier": {
+     "name": "Braeden Dozier",
+     "number": "11",
+     "gp": 8,
+     "def": {
+      "tot": 28,
+      "tfl": 1.5,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 5,
+      "ff": 0
+     }
+    },
+    "donte zeno": {
+     "name": "Donte Zeno",
+     "number": "5",
+     "gp": 9,
+     "def": {
+      "tot": 25,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 4,
+      "ff": 0
+     },
+     "kr": {
+      "no": 2,
+      "yds": 11,
+      "td": 0
+     }
+    },
+    "bryan elizalde": {
+     "name": "Bryan Elizalde",
+     "number": "10",
+     "gp": 8,
+     "def": {
+      "tot": 22,
+      "tfl": 1,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "trey keith": {
+     "name": "Trey Keith",
+     "number": "30",
+     "gp": 8,
+     "def": {
+      "tot": 22,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "josh novak": {
+     "name": "Josh Novak",
+     "number": "13",
+     "gp": 9,
+     "def": {
+      "tot": 17,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 2,
+      "ff": 0
+     }
+    },
+    "constantin marin": {
+     "name": "Constantin Marin",
+     "number": "29",
+     "gp": 9,
+     "def": {
+      "tot": 15,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "noah cantu": {
+     "name": "Noah Cantu",
+     "number": "22",
+     "gp": 5,
+     "def": {
+      "tot": 13,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 2,
+      "ff": 1
+     }
+    },
+    "jhamauri erilus": {
+     "name": "Jha'Mauri Erilus",
+     "number": "35",
+     "gp": 4,
+     "def": {
+      "tot": 13,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 3,
+      "ff": 0
+     }
+    },
+    "kache hendon": {
+     "name": "Kache Hendon",
+     "number": "39",
+     "gp": 6,
+     "def": {
+      "tot": 13,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "david barajas": {
+     "name": "David Barajas",
+     "number": "50",
+     "gp": 7,
+     "def": {
+      "tot": 12,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     },
+     "kr": {
+      "no": 1,
+      "yds": 0,
+      "td": 0
+     }
+    },
+    "jordan dorsey": {
+     "name": "Jordan Dorsey",
+     "number": "49",
+     "gp": 8,
+     "def": {
+      "tot": 12,
+      "tfl": 4.5,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ayden shaw": {
+     "name": "Ayden Shaw",
+     "number": "25",
+     "gp": 8,
+     "def": {
+      "tot": 10,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 0,
+      "td": 0
+     }
+    },
+    "jalen bray": {
+     "name": "Jalen Bray",
+     "number": "53",
+     "gp": 7,
+     "def": {
+      "tot": 8,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "wesley walsh": {
+     "name": "Wesley Walsh",
+     "number": "44",
+     "gp": 7,
+     "def": {
+      "tot": 8,
+      "tfl": 2,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "jadin jackson": {
+     "name": "Jadin Jackson",
+     "number": "",
+     "gp": 2,
+     "def": {
+      "tot": 7,
+      "tfl": 2,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "cason leavitt": {
+     "name": "Cason Leavitt",
+     "number": "41",
+     "gp": 7,
+     "def": {
+      "tot": 7,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jerwayne parker": {
+     "name": "Jerwayne Parker",
+     "number": "24",
+     "gp": 7,
+     "def": {
+      "tot": 7,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "donovan wright": {
+     "name": "Donovan Wright",
+     "number": "92",
+     "gp": 5,
+     "def": {
+      "tot": 6,
+      "tfl": 2,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jayden finley": {
+     "name": "Jayden Finley",
+     "number": "45",
+     "gp": 5,
+     "def": {
+      "tot": 4,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "gage powell": {
+     "name": "Gage Powell",
+     "number": "15",
+     "gp": 5,
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "lincoln royce": {
+     "name": "Lincoln Royce",
+     "number": "40",
+     "gp": 3,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "omarion barnes": {
+     "name": "Omarion Barnes",
+     "number": "27",
+     "gp": 2,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "dylan sellers": {
+     "name": "Dylan Sellers",
+     "number": "98",
+     "gp": 2,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "iantavion williams": {
+     "name": "Iantavion Williams",
+     "number": "",
+     "gp": 1,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ian cortez": {
+     "name": "Ian Cortez",
+     "number": "33",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "braedon dozier": {
+     "name": "Braedon Dozier",
+     "number": "11",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "isaiah francis": {
+     "name": "Isaiah Francis",
+     "number": "26",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tyreik griffin": {
+     "name": "Tyreik Griffin",
+     "number": "47",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "aiden manous": {
+     "name": "Aiden Manous",
+     "number": "43",
+     "gp": 4,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jerwaine parker": {
+     "name": "Jerwaine Parker",
+     "number": "24",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ivan bonner": {
+     "name": "Ivan Bonner",
+     "number": "94",
+     "gp": 1,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "osvaldo gomez": {
+     "name": "Osvaldo Gomez",
+     "number": "34",
+     "gp": 9,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "fg": {
+      "made_att": "7-7",
+      "long": 37
+     }
+    },
+    "zaire nuells": {
+     "name": "Zaire Nuells",
+     "number": "85",
+     "gp": 1,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": -1,
+      "td": 0
+     }
+    },
+    "anthony chibli": {
+     "name": "Anthony Chibli",
+     "number": "55",
+     "gp": 9
+    },
+    "tristian gadison": {
+     "name": "Tristian Gadison",
+     "number": "72",
+     "gp": 9
+    },
+    "adam jaimes": {
+     "name": "Adam Jaimes",
+     "number": "",
+     "gp": 1
+    },
+    "delbert kincade": {
+     "name": "Delbert Kincade",
+     "number": "66",
+     "gp": 1
+    },
+    "sirchristian kirkwood": {
+     "name": "SirChristian Kirkwood",
+     "number": "",
+     "gp": 1
+    },
+    "robert mckinney": {
+     "name": "Robert McKinney",
+     "number": "82",
+     "gp": 1
+    },
+    "javier mendez": {
+     "name": "Javier Mendez",
+     "number": "73",
+     "gp": 9
+    },
+    "jaxson shamlin": {
+     "name": "Jaxson Shamlin",
+     "number": "76",
+     "gp": 1
+    },
+    "william simmons": {
+     "name": "William Simmons",
+     "number": "56",
+     "gp": 1
+    },
+    "cutter smith": {
+     "name": "Cutter Smith",
+     "number": "61",
+     "gp": 9
+    },
+    "simon starks": {
+     "name": "Simon Starks",
+     "number": "23",
+     "gp": 1
+    },
+    "tyler wachtendorf": {
+     "name": "Tyler Wachtendorf",
+     "number": "60",
+     "gp": 9
+    }
+   }
+  },
+  "etbu": {
+   "url": "https://goetbutigers.com/sports/football/stats/2026",
+   "updated": "2026-12-18",
+   "players": {
+    "paul woodard": {
+     "name": "Paul Woodard",
+     "number": "",
+     "gp": 10,
+     "rush": {
+      "att": 189,
+      "yds": 1362,
+      "td": 16,
+      "long": 74
+     },
+     "pass": {
+      "cmp": 1,
+      "att": 2,
+      "yds": -1,
+      "td": 0,
+      "int": 0
+     },
+     "rec": {
+      "no": 18,
+      "yds": 123,
+      "td": 3,
+      "long": 19
+     },
+     "def": {
+      "tot": 6,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 8,
+      "yds": 285,
+      "td": 1
+     }
+    },
+    "jamichael cooper": {
+     "name": "JaMichael Cooper",
+     "number": "20",
+     "gp": 9,
+     "rush": {
+      "att": 28,
+      "yds": 181,
+      "td": 1,
+      "long": 17
+     },
+     "rec": {
+      "no": 5,
+      "yds": 35,
+      "td": 0,
+      "long": 11
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 21,
+      "td": 0
+     }
+    },
+    "bryson linnear": {
+     "name": "Bryson Linnear",
+     "number": "24",
+     "gp": 10,
+     "rush": {
+      "att": 28,
+      "yds": 133,
+      "td": 1,
+      "long": 27
+     },
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 2,
+      "yds": 21,
+      "td": 0
+     }
+    },
+    "ayson mccray": {
+     "name": "Ayson Mccray",
+     "number": "",
+     "gp": 1,
+     "rush": {
+      "att": 6,
+      "yds": 75,
+      "td": 0,
+      "long": 40
+     }
+    },
+    "dayshun reese": {
+     "name": "Dayshun Reese",
+     "number": "23",
+     "gp": 6,
+     "rush": {
+      "att": 17,
+      "yds": 70,
+      "td": 0,
+      "long": 16
+     },
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "jack crawford": {
+     "name": "Jack Crawford",
+     "number": "",
+     "gp": 10,
+     "rush": {
+      "att": 50,
+      "yds": 43,
+      "td": 2,
+      "long": 24
+     },
+     "pass": {
+      "cmp": 173,
+      "att": 273,
+      "yds": 2566,
+      "td": 31,
+      "int": 7
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tyresse barnes": {
+     "name": "Tyresse Barnes",
+     "number": "33",
+     "gp": 5,
+     "rush": {
+      "att": 2,
+      "yds": 7,
+      "td": 0,
+      "long": 5
+     }
+    },
+    "montrevian cushionberry": {
+     "name": "Montrevian Cushionberry",
+     "number": "21",
+     "gp": 10,
+     "rush": {
+      "att": 1,
+      "yds": 4,
+      "td": 0,
+      "long": 4
+     },
+     "def": {
+      "tot": 41,
+      "tfl": 3,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 15,
+      "ff": 0
+     }
+    },
+    "brandon kennedy": {
+     "name": "Brandon Kennedy",
+     "number": "6",
+     "gp": 10,
+     "rush": {
+      "att": 4,
+      "yds": 4,
+      "td": 0,
+      "long": 6
+     },
+     "pass": {
+      "cmp": 0,
+      "att": 0,
+      "yds": 0,
+      "td": 0,
+      "int": 0
+     },
+     "rec": {
+      "no": 19,
+      "yds": 219,
+      "td": 5,
+      "long": 35
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 2,
+      "yds": 18,
+      "td": 0
+     },
+     "kr": {
+      "no": 22,
+      "yds": 666,
+      "td": 1
+     }
+    },
+    "dakarion judge": {
+     "name": "Dakarion Judge",
+     "number": "19",
+     "gp": 10,
+     "rush": {
+      "att": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "rec": {
+      "no": 17,
+      "yds": 317,
+      "td": 3,
+      "long": 85
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 12,
+      "yds": 115,
+      "td": 0
+     }
+    },
+    "team": {
+     "name": "Team",
+     "number": "",
+     "gp": 10,
+     "rush": {
+      "att": 4,
+      "yds": -2,
+      "td": 0,
+      "long": 0
+     },
+     "pass": {
+      "cmp": 0,
+      "att": 1,
+      "yds": 0,
+      "td": 0,
+      "int": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kyler paul": {
+     "name": "Kyler Paul",
+     "number": "",
+     "gp": 11,
+     "rush": {
+      "att": 1,
+      "yds": -5,
+      "td": 0,
+      "long": 0
+     },
+     "rec": {
+      "no": 37,
+      "yds": 669,
+      "td": 7,
+      "long": 71
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "aidan hernandez": {
+     "name": "Aidan Hernandez",
+     "number": "",
+     "gp": 10,
+     "rush": {
+      "att": 1,
+      "yds": -10,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 30,
+      "avg": 35.87
+     }
+    },
+    "shai markajani": {
+     "name": "Shai Markajani",
+     "number": "",
+     "gp": 4,
+     "rush": {
+      "att": 1,
+      "yds": -15,
+      "td": 0,
+      "long": 0
+     },
+     "pass": {
+      "cmp": 0,
+      "att": 1,
+      "yds": 0,
+      "td": 0,
+      "int": 1
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jaylen spriggs": {
+     "name": "Jaylen Spriggs",
+     "number": "",
+     "gp": 4,
+     "rush": {
+      "att": 6,
+      "yds": -22,
+      "td": 1,
+      "long": 7
+     },
+     "pass": {
+      "cmp": 15,
+      "att": 30,
+      "yds": 346,
+      "td": 5,
+      "int": 2
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "eric stovall": {
+     "name": "Eric Stovall",
+     "number": "",
+     "gp": 9,
+     "rec": {
+      "no": 48,
+      "yds": 1016,
+      "td": 12,
+      "long": 49
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "vontez martin": {
+     "name": "Vontez Martin",
+     "number": "",
+     "gp": 9,
+     "rec": {
+      "no": 16,
+      "yds": 177,
+      "td": 0,
+      "long": 32
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "christopher moore": {
+     "name": "Christopher Moore",
+     "number": "84",
+     "gp": 9,
+     "rec": {
+      "no": 11,
+      "yds": 99,
+      "td": 2,
+      "long": 21
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "carson french": {
+     "name": "Carson French",
+     "number": "13",
+     "gp": 7,
+     "rec": {
+      "no": 4,
+      "yds": 78,
+      "td": 1,
+      "long": 41
+     }
+    },
+    "jordan jones": {
+     "name": "Jordan Jones",
+     "number": "82",
+     "gp": 9,
+     "rec": {
+      "no": 5,
+      "yds": 68,
+      "td": 2,
+      "long": 27
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 17,
+      "td": 0
+     }
+    },
+    "david red": {
+     "name": "David Red",
+     "number": "42",
+     "gp": 9,
+     "rec": {
+      "no": 4,
+      "yds": 42,
+      "td": 1,
+      "long": 18
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jshaun sanders": {
+     "name": "J'shaun Sanders",
+     "number": "",
+     "gp": 1,
+     "rec": {
+      "no": 1,
+      "yds": 36,
+      "td": 0,
+      "long": 36
+     }
+    },
+    "cameron carr": {
+     "name": "Cameron Carr",
+     "number": "81",
+     "gp": 5,
+     "rec": {
+      "no": 1,
+      "yds": 16,
+      "td": 0,
+      "long": 16
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 7,
+      "yds": 212,
+      "td": 1
+     }
+    },
+    "jayden edwards": {
+     "name": "Jayden Edwards",
+     "number": "83",
+     "gp": 2,
+     "rec": {
+      "no": 1,
+      "yds": 13,
+      "td": 0,
+      "long": 13
+     }
+    },
+    "robert owens": {
+     "name": "Robert Owens",
+     "number": "87",
+     "gp": 4,
+     "rec": {
+      "no": 1,
+      "yds": 9,
+      "td": 0,
+      "long": 9
+     }
+    },
+    "jonah greely": {
+     "name": "Jonah Greely",
+     "number": "40",
+     "gp": 6,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "kylevon morrow": {
+     "name": "Kylevon Morrow",
+     "number": "0",
+     "gp": 8,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 23,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "zakarian pearley": {
+     "name": "Zakarian Pearley",
+     "number": "",
+     "gp": 3,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "rayvon sauls": {
+     "name": "Rayvon Sauls",
+     "number": "18",
+     "gp": 10,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 81,
+      "tfl": 8,
+      "sacks": 2,
+      "int": 1,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "kehdrien davis": {
+     "name": "Kehdrien Davis",
+     "number": "70",
+     "gp": 8,
+     "rec": {
+      "no": 1,
+      "yds": -6,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "toby white": {
+     "name": "Toby White",
+     "number": "32",
+     "gp": 10,
+     "def": {
+      "tot": 50,
+      "tfl": 2.5,
+      "sacks": 1.5,
+      "int": 1,
+      "pbu": 0,
+      "ff": 2
+     }
+    },
+    "mason stancliff": {
+     "name": "Mason Stancliff",
+     "number": "3",
+     "gp": 10,
+     "def": {
+      "tot": 46,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 3,
+      "ff": 0
+     }
+    },
+    "jalen wilridge": {
+     "name": "Jalen Wilridge",
+     "number": "17",
+     "gp": 6,
+     "def": {
+      "tot": 40,
+      "tfl": 1.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 2,
+      "ff": 0
+     }
+    },
+    "chance bloodsaw": {
+     "name": "Chance Bloodsaw",
+     "number": "95",
+     "gp": 10,
+     "def": {
+      "tot": 39,
+      "tfl": 3.5,
+      "sacks": 2,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "adrian porter": {
+     "name": "Adrian Porter",
+     "number": "2",
+     "gp": 9,
+     "def": {
+      "tot": 36,
+      "tfl": 5,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 1,
+      "ff": 1
+     }
+    },
+    "cole confessore": {
+     "name": "Cole Confessore",
+     "number": "4",
+     "gp": 10,
+     "def": {
+      "tot": 31,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "marcus palmer": {
+     "name": "Marcus Palmer",
+     "number": "98",
+     "gp": 9,
+     "def": {
+      "tot": 28,
+      "tfl": 2.5,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "josiah dawsey": {
+     "name": "Josiah Dawsey",
+     "number": "99",
+     "gp": 10,
+     "def": {
+      "tot": 26,
+      "tfl": 2.5,
+      "sacks": 2.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ladavian red": {
+     "name": "LaDavian Red",
+     "number": "39",
+     "gp": 8,
+     "def": {
+      "tot": 23,
+      "tfl": 1,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 3,
+      "ff": 0
+     }
+    },
+    "colton wilson": {
+     "name": "Colton Wilson",
+     "number": "11",
+     "gp": 10,
+     "def": {
+      "tot": 19,
+      "tfl": 2,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "javonte motley": {
+     "name": "Javonte Motley",
+     "number": "36",
+     "gp": 9,
+     "def": {
+      "tot": 17,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "eldrick murray": {
+     "name": "Eldrick Murray",
+     "number": "29",
+     "gp": 5,
+     "def": {
+      "tot": 17,
+      "tfl": 1,
+      "sacks": 1,
+      "int": 2,
+      "pbu": 4,
+      "ff": 0
+     }
+    },
+    "seyram tamakloe": {
+     "name": "Seyram Tamakloe",
+     "number": "38",
+     "gp": 10,
+     "def": {
+      "tot": 14,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 4,
+      "ff": 0
+     }
+    },
+    "jayden barnes": {
+     "name": "Jayden Barnes",
+     "number": "26",
+     "gp": 8,
+     "def": {
+      "tot": 12,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "kemaur johnson": {
+     "name": "Kemaur Johnson",
+     "number": "14",
+     "gp": 10,
+     "def": {
+      "tot": 12,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "lemahjae collins": {
+     "name": "Lemahjae Collins",
+     "number": "28",
+     "gp": 3,
+     "def": {
+      "tot": 11,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 1
+     }
+    },
+    "arjawon chibli": {
+     "name": "Arjawon Chibli",
+     "number": "94",
+     "gp": 6,
+     "def": {
+      "tot": 10,
+      "tfl": 3.5,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "joseph london": {
+     "name": "Joseph London",
+     "number": "63",
+     "gp": 6,
+     "def": {
+      "tot": 10,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jakylon thomas": {
+     "name": "Ja'kylon Thomas",
+     "number": "25",
+     "gp": 8,
+     "def": {
+      "tot": 10,
+      "tfl": 1.5,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "dillon miller": {
+     "name": "Dillon Miller",
+     "number": "93",
+     "gp": 9,
+     "def": {
+      "tot": 9,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kyreon prier": {
+     "name": "Kyreon Prier",
+     "number": "27",
+     "gp": 6,
+     "def": {
+      "tot": 9,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jamaal jackson": {
+     "name": "Jr., Jamaal Jackson",
+     "number": "96",
+     "gp": 7,
+     "def": {
+      "tot": 8,
+      "tfl": 1,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "joe stroman": {
+     "name": "Joe Stroman",
+     "number": "22",
+     "gp": 5,
+     "def": {
+      "tot": 8,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "robert bankston": {
+     "name": "Robert Bankston III",
+     "number": "91",
+     "gp": 5,
+     "def": {
+      "tot": 7,
+      "tfl": 1.5,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "torryan hinton": {
+     "name": "Torryan Hinton",
+     "number": "7",
+     "gp": 7,
+     "def": {
+      "tot": 7,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 2,
+      "ff": 0
+     }
+    },
+    "konnor hanks": {
+     "name": "Konnor Hanks",
+     "number": "43",
+     "gp": 6,
+     "def": {
+      "tot": 6,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "kylan smart": {
+     "name": "Kylan Smart",
+     "number": "37",
+     "gp": 3,
+     "def": {
+      "tot": 6,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "brysin green": {
+     "name": "Brysin Green",
+     "number": "48",
+     "gp": 1,
+     "def": {
+      "tot": 5,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "beres owens": {
+     "name": "Beres Owens",
+     "number": "90",
+     "gp": 7,
+     "def": {
+      "tot": 5,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "keith newton": {
+     "name": "Keith Newton",
+     "number": "69",
+     "gp": 3,
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "cassidi smith": {
+     "name": "Cassidi Smith",
+     "number": "44",
+     "gp": 9,
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kai bonner": {
+     "name": "Kai Bonner",
+     "number": "",
+     "gp": 2,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "anthony brown": {
+     "name": "Anthony Brown",
+     "number": "",
+     "gp": 3,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "a porter": {
+     "name": "A porter Iii",
+     "number": "2",
+     "gp": 1,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "mitchell white": {
+     "name": "Mitchell White",
+     "number": "47",
+     "gp": 10,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     },
+     "fg": {
+      "made_att": "7-10",
+      "long": 39
+     }
+    },
+    "christian erb": {
+     "name": "Christian Erb",
+     "number": "31",
+     "gp": 7,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jayrn eagans": {
+     "name": "Jayrn Eagans",
+     "number": "49",
+     "gp": 3,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "caison holley": {
+     "name": "Caison Holley",
+     "number": "51",
+     "gp": 10,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "r bankston": {
+     "name": "R bankston Iii",
+     "number": "91",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tanner jacobs": {
+     "name": "Tanner Jacobs",
+     "number": "17",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "anthony poe": {
+     "name": "Anthony Poe",
+     "number": "",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "ej stovall": {
+     "name": "Ej Stovall",
+     "number": "1",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "sye stroman": {
+     "name": "Sye Stroman",
+     "number": "22",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "pedro cavazos": {
+     "name": "Pedro Cavazos",
+     "number": "46",
+     "gp": 9,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "christian felder": {
+     "name": "Christian Felder",
+     "number": "59",
+     "gp": 1,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jshun sanders": {
+     "name": "J'shun Sanders",
+     "number": "",
+     "pr": {
+      "no": 1,
+      "yds": 12,
+      "td": 0
+     },
+     "kr": {
+      "no": 2,
+      "yds": 39,
+      "td": 0
+     }
+    },
+    "reginald alexander": {
+     "name": "Reginald Alexander",
+     "number": "79",
+     "gp": 4
+    },
+    "bryce anderson": {
+     "name": "Bryce Anderson",
+     "number": "66",
+     "gp": 1
+    },
+    "rhys groom": {
+     "name": "Rhys Groom",
+     "number": "30",
+     "gp": 1
+    },
+    "ashton henry": {
+     "name": "Ashton Henry",
+     "number": "",
+     "gp": 1
+    },
+    "brayden huber": {
+     "name": "Brayden Huber",
+     "number": "57",
+     "gp": 3
+    },
+    "josiah johnson": {
+     "name": "Josiah Johnson",
+     "number": "68",
+     "gp": 1
+    },
+    "justin kruger": {
+     "name": "Justin Kruger",
+     "number": "72",
+     "gp": 9
+    },
+    "rashad lynch": {
+     "name": "Rashad Lynch",
+     "number": "75",
+     "gp": 4
+    },
+    "trusten mallard foreman": {
+     "name": "Trusten Mallard-Foreman",
+     "number": "78",
+     "gp": 1
+    },
+    "kylin manning": {
+     "name": "Kylin Manning",
+     "number": "64",
+     "gp": 1
+    },
+    "david sargent": {
+     "name": "David Sargent",
+     "number": "74",
+     "gp": 7
+    },
+    "ty shannon": {
+     "name": "Ty Shannon",
+     "number": "60",
+     "gp": 2
+    },
+    "chase shaw mathis": {
+     "name": "Chase Shaw-Mathis",
+     "number": "62",
+     "gp": 8
+    },
+    "brody swaim": {
+     "name": "Brody Swaim",
+     "number": "76",
+     "gp": 1
+    },
+    "barron tatum": {
+     "name": "Barron Tatum",
+     "number": "54",
+     "gp": 1
+    }
+   }
+  },
+  "mcm": {
+   "url": "https://mcmurrysports.com/sports/football/stats/2026",
+   "updated": "2026-12-18",
+   "players": {
+    "carson roper": {
+     "name": "Carson Roper",
+     "number": "11",
+     "gp": 9,
+     "rush": {
+      "att": 65,
+      "yds": 353,
+      "td": 7,
+      "long": 31
+     },
+     "pass": {
+      "cmp": 143,
+      "att": 226,
+      "yds": 1904,
+      "td": 12,
+      "int": 7
+     },
+     "rec": {
+      "no": 1,
+      "yds": 2,
+      "td": 1,
+      "long": 2
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "corey layne": {
+     "name": "Corey Layne",
+     "number": "22",
+     "gp": 9,
+     "rush": {
+      "att": 61,
+      "yds": 240,
+      "td": 3,
+      "long": 20
+     },
+     "pass": {
+      "cmp": 2,
+      "att": 2,
+      "yds": 61,
+      "td": 1,
+      "int": 0
+     },
+     "rec": {
+      "no": 18,
+      "yds": 119,
+      "td": 0,
+      "long": 24
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "leroy rodriguez": {
+     "name": "Leroy Rodriguez",
+     "number": "2",
+     "gp": 9,
+     "rush": {
+      "att": 40,
+      "yds": 142,
+      "td": 1,
+      "long": 13
+     },
+     "rec": {
+      "no": 5,
+      "yds": 38,
+      "td": 0,
+      "long": 20
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tedrick williams": {
+     "name": "Tedrick Williams",
+     "number": "0",
+     "gp": 9,
+     "rush": {
+      "att": 39,
+      "yds": 137,
+      "td": 5,
+      "long": 30
+     },
+     "rec": {
+      "no": 5,
+      "yds": 13,
+      "td": 0,
+      "long": 6
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "alex idaho": {
+     "name": "Alex Idaho",
+     "number": "35",
+     "gp": 3,
+     "rush": {
+      "att": 7,
+      "yds": 46,
+      "td": 0,
+      "long": 14
+     },
+     "rec": {
+      "no": 1,
+      "yds": 13,
+      "td": 0,
+      "long": 13
+     }
+    },
+    "thomas chandler": {
+     "name": "Thomas Chandler",
+     "number": "1",
+     "gp": 9,
+     "rush": {
+      "att": 5,
+      "yds": 41,
+      "td": 0,
+      "long": 17
+     },
+     "pass": {
+      "cmp": 1,
+      "att": 2,
+      "yds": 2,
+      "td": 1,
+      "int": 0
+     },
+     "rec": {
+      "no": 57,
+      "yds": 654,
+      "td": 8,
+      "long": 43
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "xavier williams": {
+     "name": "Xavier Williams",
+     "number": "7",
+     "gp": 9,
+     "rush": {
+      "att": 5,
+      "yds": 31,
+      "td": 0,
+      "long": 9
+     },
+     "rec": {
+      "no": 22,
+      "yds": 248,
+      "td": 3,
+      "long": 43
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 1,
+      "yds": 13,
+      "td": 0
+     }
+    },
+    "drake grimes": {
+     "name": "Drake Grimes",
+     "number": "16",
+     "gp": 5,
+     "rush": {
+      "att": 2,
+      "yds": 16,
+      "td": 1,
+      "long": 17
+     },
+     "rec": {
+      "no": 11,
+      "yds": 252,
+      "td": 1,
+      "long": 52
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 29,
+      "td": 0
+     }
+    },
+    "jadyn pruitt": {
+     "name": "Jadyn Pruitt",
+     "number": "8",
+     "gp": 9,
+     "rush": {
+      "att": 3,
+      "yds": 12,
+      "td": 0,
+      "long": 13
+     },
+     "rec": {
+      "no": 30,
+      "yds": 444,
+      "td": 1,
+      "long": 42
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 4,
+      "yds": 10,
+      "td": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 22,
+      "td": 0
+     }
+    },
+    "nyles hullaby": {
+     "name": "Nyles Hullaby",
+     "number": "25",
+     "gp": 3,
+     "rush": {
+      "att": 7,
+      "yds": 11,
+      "td": 1,
+      "long": 5
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "dylan plake": {
+     "name": "Dylan Plake",
+     "number": "9",
+     "gp": 3,
+     "rush": {
+      "att": 4,
+      "yds": 6,
+      "td": 0,
+      "long": 16
+     },
+     "pass": {
+      "cmp": 6,
+      "att": 11,
+      "yds": 51,
+      "td": 0,
+      "int": 2
+     },
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "tre sharp": {
+     "name": "Tre Sharp",
+     "number": "7",
+     "gp": 9,
+     "rush": {
+      "att": 1,
+      "yds": 3,
+      "td": 0,
+      "long": 3
+     },
+     "def": {
+      "tot": 30,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 1,
+      "ff": 0
+     }
+    },
+    "isaiah broadway": {
+     "name": "Isaiah Broadway",
+     "number": "20",
+     "gp": 4,
+     "rush": {
+      "att": 4,
+      "yds": 2,
+      "td": 0,
+      "long": 3
+     },
+     "rec": {
+      "no": 1,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jess hoel": {
+     "name": "Jess Hoel",
+     "number": "5",
+     "gp": 6,
+     "rush": {
+      "att": 22,
+      "yds": 2,
+      "td": 1,
+      "long": 19
+     },
+     "pass": {
+      "cmp": 54,
+      "att": 82,
+      "yds": 507,
+      "td": 5,
+      "int": 1
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 1,
+      "avg": 31
+     }
+    },
+    "team": {
+     "name": "Team",
+     "number": "",
+     "gp": 9,
+     "rush": {
+      "att": 2,
+      "yds": 2,
+      "td": 0,
+      "long": 3
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 3,
+      "avg": 13.67
+     },
+     "pr": {
+      "no": 1,
+      "yds": -5,
+      "td": 0
+     }
+    },
+    "kaleb martinez": {
+     "name": "Kaleb Martinez",
+     "number": "32",
+     "gp": 1,
+     "rush": {
+      "att": 1,
+      "yds": 1,
+      "td": 0,
+      "long": 1
+     },
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "maurice campbell": {
+     "name": "Maurice Campbell",
+     "number": "22",
+     "gp": 6,
+     "rush": {
+      "att": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 8,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 2,
+      "pbu": 1,
+      "ff": 0
+     },
+     "pr": {
+      "no": 1,
+      "yds": 12,
+      "td": 0
+     },
+     "kr": {
+      "no": 4,
+      "yds": 97,
+      "td": 0
+     }
+    },
+    "david seagroves": {
+     "name": "David Seagroves",
+     "number": "65",
+     "gp": 6,
+     "rush": {
+      "att": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "david fraga": {
+     "name": "David Fraga",
+     "number": "34",
+     "gp": 1,
+     "rush": {
+      "att": 1,
+      "yds": -2,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "chris teten": {
+     "name": "Chris Teten",
+     "number": "17",
+     "gp": 1,
+     "rush": {
+      "att": 1,
+      "yds": -8,
+      "td": 0,
+      "long": 0
+     },
+     "pass": {
+      "cmp": 2,
+      "att": 2,
+      "yds": 11,
+      "td": 0,
+      "int": 0
+     }
+    },
+    "alex terrell": {
+     "name": "Alex Terrell",
+     "number": "14",
+     "gp": 6,
+     "pass": {
+      "cmp": 0,
+      "att": 1,
+      "yds": 0,
+      "td": 0,
+      "int": 0
+     },
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kason oshields": {
+     "name": "Kason O'Shields",
+     "number": "14",
+     "gp": 8,
+     "rec": {
+      "no": 29,
+      "yds": 372,
+      "td": 2,
+      "long": 51
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 2,
+      "avg": 9
+     },
+     "pr": {
+      "no": 1,
+      "yds": 11,
+      "td": 0
+     }
+    },
+    "bryson perez": {
+     "name": "Bryson Perez",
+     "number": "18",
+     "gp": 4,
+     "rec": {
+      "no": 5,
+      "yds": 107,
+      "td": 0,
+      "long": 67
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 1,
+      "yds": -5,
+      "td": 0
+     }
+    },
+    "marcus maple": {
+     "name": "Marcus Maple",
+     "number": "10",
+     "gp": 7,
+     "rec": {
+      "no": 6,
+      "yds": 83,
+      "td": 0,
+      "long": 36
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 2,
+      "yds": 6,
+      "td": 0
+     },
+     "kr": {
+      "no": 12,
+      "yds": 322,
+      "td": 0
+     }
+    },
+    "javon goss": {
+     "name": "Javon Goss",
+     "number": "87",
+     "gp": 4,
+     "rec": {
+      "no": 4,
+      "yds": 56,
+      "td": 0,
+      "long": 23
+     }
+    },
+    "rhett butler": {
+     "name": "Rhett Butler",
+     "number": "40",
+     "gp": 9,
+     "rec": {
+      "no": 4,
+      "yds": 44,
+      "td": 3,
+      "long": 19
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jackson stroud": {
+     "name": "Jackson Stroud",
+     "number": "42",
+     "gp": 6,
+     "rec": {
+      "no": 2,
+      "yds": 32,
+      "td": 0,
+      "long": 23
+     },
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 5,
+      "yds": 50,
+      "td": 0
+     }
+    },
+    "malachi cunningham": {
+     "name": "Malachi Cunningham",
+     "number": "84",
+     "gp": 1,
+     "rec": {
+      "no": 1,
+      "yds": 18,
+      "td": 0,
+      "long": 18
+     }
+    },
+    "noah hatcher": {
+     "name": "Noah Hatcher",
+     "number": "0",
+     "gp": 9,
+     "rec": {
+      "no": 1,
+      "yds": 16,
+      "td": 0,
+      "long": 16
+     },
+     "def": {
+      "tot": 16,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 5,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 0,
+      "td": 0
+     }
+    },
+    "malachi jerome": {
+     "name": "Malachi Jerome",
+     "number": "21",
+     "gp": 7,
+     "rec": {
+      "no": 2,
+      "yds": 11,
+      "td": 0,
+      "long": 7
+     },
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 4,
+      "yds": 30,
+      "td": 0
+     },
+     "kr": {
+      "no": 6,
+      "yds": 177,
+      "td": 1
+     }
+    },
+    "bryce thurman": {
+     "name": "Bryce Thurman",
+     "number": "23",
+     "gp": 5,
+     "rec": {
+      "no": 1,
+      "yds": 10,
+      "td": 0,
+      "long": 10
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "pr": {
+      "no": 3,
+      "yds": 11,
+      "td": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 14,
+      "td": 0
+     }
+    },
+    "trystin hayes rimes": {
+     "name": "Trystin Hayes-Rimes",
+     "number": "19",
+     "gp": 1,
+     "rec": {
+      "no": 1,
+      "yds": 6,
+      "td": 0,
+      "long": 6
+     }
+    },
+    "zay alexander": {
+     "name": "Zay Alexander",
+     "number": "4",
+     "gp": 4,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 5,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "cj kensley": {
+     "name": "CJ Kensley",
+     "number": "82",
+     "gp": 1,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "shy stephens deary": {
+     "name": "Shy Stephens-Deary",
+     "number": "12",
+     "gp": 1,
+     "rec": {
+      "no": 0,
+      "yds": 0,
+      "td": 0,
+      "long": 0
+     }
+    },
+    "bryce neves": {
+     "name": "Bryce Neves",
+     "number": "23",
+     "gp": 9,
+     "def": {
+      "tot": 105,
+      "tfl": 10,
+      "sacks": 1.5,
+      "int": 0,
+      "pbu": 3,
+      "ff": 1
+     },
+     "pr": {
+      "no": 1,
+      "yds": 16,
+      "td": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 0,
+      "td": 0
+     }
+    },
+    "cooper barnard": {
+     "name": "Cooper Barnard",
+     "number": "11",
+     "gp": 9,
+     "def": {
+      "tot": 58,
+      "tfl": 9,
+      "sacks": 3.5,
+      "int": 0,
+      "pbu": 3,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 5,
+      "td": 0
+     }
+    },
+    "brayden youree": {
+     "name": "Brayden Youree",
+     "number": "9",
+     "gp": 9,
+     "def": {
+      "tot": 49,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jackson harris": {
+     "name": "Jackson Harris",
+     "number": "15",
+     "gp": 9,
+     "def": {
+      "tot": 43,
+      "tfl": 11,
+      "sacks": 3.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "eric tonche": {
+     "name": "Eric Tonche",
+     "number": "12",
+     "gp": 9,
+     "def": {
+      "tot": 42,
+      "tfl": 3,
+      "sacks": 0,
+      "int": 2,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "zach mitchell": {
+     "name": "Zach Mitchell",
+     "number": "5",
+     "gp": 9,
+     "def": {
+      "tot": 35,
+      "tfl": 2,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 1
+     }
+    },
+    "cole riha": {
+     "name": "Cole Riha",
+     "number": "20",
+     "gp": 8,
+     "def": {
+      "tot": 33,
+      "tfl": 1,
+      "sacks": 1,
+      "int": 1,
+      "pbu": 4,
+      "ff": 0
+     }
+    },
+    "cj kidd": {
+     "name": "CJ Kidd",
+     "number": "98",
+     "gp": 9,
+     "def": {
+      "tot": 29,
+      "tfl": 2.5,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "celdon gooch": {
+     "name": "Celdon Gooch",
+     "number": "2",
+     "gp": 8,
+     "def": {
+      "tot": 23,
+      "tfl": 1.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 1,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 18,
+      "td": 0
+     }
+    },
+    "jayson henley": {
+     "name": "Jayson Henley",
+     "number": "3",
+     "gp": 9,
+     "def": {
+      "tot": 23,
+      "tfl": 2,
+      "sacks": 0,
+      "int": 1,
+      "pbu": 8,
+      "ff": 0
+     }
+    },
+    "ryland hurst": {
+     "name": "Ryland Hurst",
+     "number": "97",
+     "gp": 9,
+     "def": {
+      "tot": 22,
+      "tfl": 4.5,
+      "sacks": 2.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "elijah windham": {
+     "name": "Elijah Windham",
+     "number": "6",
+     "gp": 9,
+     "def": {
+      "tot": 19,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 5,
+      "ff": 1
+     }
+    },
+    "trevor bolden": {
+     "name": "Trevor Bolden",
+     "number": "94",
+     "gp": 8,
+     "def": {
+      "tot": 15,
+      "tfl": 1.5,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jackson preng": {
+     "name": "Jackson Preng",
+     "number": "50",
+     "gp": 7,
+     "def": {
+      "tot": 14,
+      "tfl": 1,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "dolyal bickham": {
+     "name": "Dolyal Bickham",
+     "number": "33",
+     "gp": 8,
+     "def": {
+      "tot": 13,
+      "tfl": 1,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jaylen gude": {
+     "name": "Jaylen Gude",
+     "number": "28",
+     "gp": 5,
+     "def": {
+      "tot": 13,
+      "tfl": 2,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "aamanni strahan": {
+     "name": "Aamanni Strahan",
+     "number": "99",
+     "gp": 6,
+     "def": {
+      "tot": 9,
+      "tfl": 2,
+      "sacks": 1.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jahatten edwards": {
+     "name": "Ja'Hatten Edwards",
+     "number": "96",
+     "gp": 5,
+     "def": {
+      "tot": 6,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "payton mcalister": {
+     "name": "Payton McAlister",
+     "number": "53",
+     "gp": 6,
+     "def": {
+      "tot": 6,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "micah foster": {
+     "name": "Micah Foster",
+     "number": "13",
+     "gp": 4,
+     "def": {
+      "tot": 5,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "dylan gass": {
+     "name": "Dylan Gass",
+     "number": "91",
+     "gp": 4,
+     "def": {
+      "tot": 5,
+      "tfl": 0.5,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kylen white": {
+     "name": "Kylen White",
+     "number": "27",
+     "gp": 4,
+     "def": {
+      "tot": 5,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 0,
+      "td": 0
+     }
+    },
+    "major kimbrough": {
+     "name": "Major Kimbrough",
+     "number": "90",
+     "gp": 4,
+     "def": {
+      "tot": 4,
+      "tfl": 1.5,
+      "sacks": 0.5,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jamal logan": {
+     "name": "Jamal Logan",
+     "number": "31",
+     "gp": 5,
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jax rodriguez": {
+     "name": "Jax Rodriguez",
+     "number": "49",
+     "gp": 9,
+     "def": {
+      "tot": 4,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 30,
+      "avg": 39.53
+     },
+     "fg": {
+      "made_att": "5-8",
+      "long": 47
+     }
+    },
+    "quay veasley": {
+     "name": "Quay Veasley",
+     "number": "29",
+     "gp": 3,
+     "def": {
+      "tot": 3,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jeremiah appel": {
+     "name": "Jeremiah Appel",
+     "number": "8",
+     "gp": 3,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jim boima": {
+     "name": "Jim Boima",
+     "number": "95",
+     "gp": 3,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "kwame collins": {
+     "name": "Kwame Collins",
+     "number": "4",
+     "gp": 2,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jaishawn lee": {
+     "name": "Jai'shawn Lee",
+     "number": "36",
+     "gp": 2,
+     "def": {
+      "tot": 2,
+      "tfl": 1,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "landrum wells": {
+     "name": "Landrum Wells",
+     "number": "46",
+     "gp": 9,
+     "def": {
+      "tot": 2,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "cortez brown": {
+     "name": "Cortez Brown",
+     "number": "38",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jaymion dugas": {
+     "name": "Jay'Mion Dugas",
+     "number": "66",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 1,
+      "sacks": 1,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jayden flores": {
+     "name": "Jayden Flores",
+     "number": "68",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "jermarious jones": {
+     "name": "Jermarious Jones",
+     "number": "21",
+     "gp": 3,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 20,
+      "td": 0
+     }
+    },
+    "john newton": {
+     "name": "John Newton",
+     "number": "26",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "nic nunez": {
+     "name": "Nic Nunez",
+     "number": "24",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "kr": {
+      "no": 1,
+      "yds": 15,
+      "td": 0
+     }
+    },
+    "enrique rodriguez": {
+     "name": "Enrique Rodriguez",
+     "number": "13",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "bryan sanders": {
+     "name": "Bryan Sanders",
+     "number": "10",
+     "gp": 2,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "anthony thomas": {
+     "name": "Anthony Thomas",
+     "number": "41",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "cai whitfield": {
+     "name": "Cai Whitfield",
+     "number": "1",
+     "gp": 3,
+     "def": {
+      "tot": 1,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     }
+    },
+    "owen painter": {
+     "name": "Owen Painter",
+     "number": "47",
+     "gp": 5,
+     "def": {
+      "tot": 0,
+      "tfl": 0,
+      "sacks": 0,
+      "int": 0,
+      "pbu": 0,
+      "ff": 0
+     },
+     "punt": {
+      "no": 1,
+      "avg": 38
+     }
+    },
+    "nick alvarez": {
+     "name": "Nick Alvarez",
+     "number": "73",
+     "gp": 1
+    },
+    "kevin avila": {
+     "name": "Kevin Avila",
+     "number": "79",
+     "gp": 9
+    },
+    "kanen bristol": {
+     "name": "Kanen Bristol",
+     "number": "62",
+     "gp": 4
+    },
+    "drew brooks": {
+     "name": "Drew Brooks",
+     "number": "72",
+     "gp": 4
+    },
+    "tre bryant": {
+     "name": "Tre Bryant",
+     "number": "16",
+     "gp": 1
+    },
+    "gianni gibson": {
+     "name": "Gianni Gibson",
+     "number": "63",
+     "gp": 1
+    },
+    "tristen hall": {
+     "name": "Tristen Hall",
+     "number": "88",
+     "gp": 2
+    },
+    "jeremiah hayes": {
+     "name": "Jeremiah Hayes",
+     "number": "76",
+     "gp": 7
+    },
+    "brayden loyd": {
+     "name": "Brayden Loyd",
+     "number": "15",
+     "gp": 1
+    },
+    "kolby mclean": {
+     "name": "Kolby McLean",
+     "number": "58",
+     "gp": 1
+    },
+    "barrett meadows": {
+     "name": "Barrett Meadows",
+     "number": "78",
+     "gp": 1
+    },
+    "bryson morrow": {
+     "name": "Bryson Morrow",
+     "number": "54",
+     "gp": 3
+    },
+    "aiden moss": {
+     "name": "Aiden Moss",
+     "number": "64",
+     "gp": 1
+    },
+    "anthony pocasangre": {
+     "name": "Anthony Pocasangre",
+     "number": "93",
+     "gp": 1
+    },
+    "brayden reynolds": {
+     "name": "Brayden Reynolds",
+     "number": "60",
+     "gp": 4
+    },
+    "rhyzaya rodriguez": {
+     "name": "Rhyzaya Rodriguez",
+     "number": "26",
+     "gp": 1
+    },
+    "slyder sedlacek": {
+     "name": "Slyder Sedlacek",
+     "number": "67",
+     "gp": 2
+    },
+    "cayden skipper": {
+     "name": "Cayden Skipper",
+     "number": "61",
+     "gp": 1
+    },
+    "wade springfield": {
+     "name": "Wade Springfield",
+     "number": "74",
+     "gp": 1
+    },
+    "zach thomas": {
+     "name": "Zach Thomas",
+     "number": "52",
+     "gp": 9
+    },
+    "noah warren": {
+     "name": "Noah Warren",
+     "number": "85",
+     "gp": 3
+    },
+    "antwoine wright": {
+     "name": "Antwoine Wright",
+     "number": "55",
+     "gp": 7
+    }
+   }
+  },
+  "su": {
+   "url": "https://schreinermountaineers.com/sports/fball/2026-27/teams/schreiner?view=lineup",
+   "updated": "2026-12-18",
+   "players": {
+    "isaac ponce": {
+     "name": "Isaac Ponce",
+     "number": "1",
+     "gp": 8,
+     "pass": {
+      "cmp": 117,
+      "att": 178,
+      "yds": 1444,
+      "td": 7,
+      "int": 5
+     },
+     "rush": {
+      "att": 72,
+      "yds": 192,
+      "td": 5,
+      "long": 30
+     },
+     "punt": {
+      "no": 1,
+      "avg": 38
+     }
+    },
+    "major luna": {
+     "name": "Major Luna",
+     "number": "12",
+     "gp": 10,
+     "pass": {
+      "cmp": 88,
+      "att": 172,
+      "yds": 1059,
+      "td": 6,
+      "int": 11
+     },
+     "rush": {
+      "att": 43,
+      "yds": 169,
+      "td": 0,
+      "long": 21
+     }
+    },
+    "bryce warren": {
+     "name": "Bryce Warren",
+     "number": "18",
+     "gp": 10,
+     "pass": {
+      "cmp": 1,
+      "att": 1,
+      "yds": 19,
+      "td": 0,
+      "int": 0
+     },
+     "fg": {
+      "made_att": "4-8",
+      "long": 38
+     },
+     "punt": {
+      "no": 37,
+      "avg": 40.2
+     }
+    },
+    "gibby alvarado": {
+     "name": "Gibby Alvarado",
+     "number": "2",
+     "gp": 2,
+     "pass": {
+      "cmp": 0,
+      "att": 2,
+      "yds": 0,
+      "td": 0,
+      "int": 0
+     },
+     "rush": {
+      "att": 2,
+      "yds": 7,
+      "td": 0,
+      "long": 9
+     }
+    },
+    "domynik vasquez": {
+     "name": "Domynik Vasquez",
+     "number": "23",
+     "gp": 7,
+     "pass": {
+      "cmp": 0,
+      "att": 1,
+      "yds": 0,
+      "td": 0,
+      "int": 0
+     },
+     "rush": {
+      "att": 38,
+      "yds": 128,
+      "td": 0,
+      "long": 13
+     },
+     "rec": {
+      "no": 4,
+      "yds": 81,
+      "td": 1,
+      "long": 41
+     },
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "alexander manning": {
+     "name": "Alexander Manning",
+     "number": "1M",
+     "gp": 1,
+     "pass": {
+      "cmp": 2,
+      "att": 2,
+      "yds": -4,
+      "td": 0,
+      "int": 0
+     }
+    },
+    "aidan varwig": {
+     "name": "Aidan Varwig",
+     "number": "33",
+     "gp": 8,
+     "rush": {
+      "att": 56,
+      "yds": 248,
+      "td": 2,
+      "long": 13
+     },
+     "rec": {
+      "no": 6,
+      "yds": 24,
+      "td": 0,
+      "long": 9
+     }
+    },
+    "theodis fields": {
+     "name": "Theodis Fields",
+     "number": "4T",
+     "gp": 7,
+     "rush": {
+      "att": 57,
+      "yds": 244,
+      "td": 3,
+      "long": 21
+     },
+     "rec": {
+      "no": 12,
+      "yds": 80,
+      "td": 2,
+      "long": 15
+     }
+    },
+    "christian lora": {
+     "name": "Christian Lora",
+     "number": "8",
+     "gp": 10,
+     "rush": {
+      "att": 63,
+      "yds": 196,
+      "td": 3,
+      "long": 23
+     },
+     "rec": {
+      "no": 14,
+      "yds": 57,
+      "td": 0,
+      "long": 15
+     }
+    },
+    "jason ortiz": {
+     "name": "Jason Ortiz",
+     "number": "2O",
+     "gp": 5,
+     "rush": {
+      "att": 40,
+      "yds": 155,
+      "td": 1,
+      "long": 33
+     },
+     "rec": {
+      "no": 1,
+      "yds": 17,
+      "td": 0,
+      "long": 17
+     }
+    },
+    "traey alvarado": {
+     "name": "Traey Alvarado",
+     "number": "3T",
+     "gp": 5,
+     "rush": {
+      "att": 18,
+      "yds": 99,
+      "td": 2,
+      "long": 37
+     },
+     "rec": {
+      "no": 1,
+      "yds": 13,
+      "td": 0,
+      "long": 13
+     },
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "tyler gilmore": {
+     "name": "Tyler Gilmore",
+     "number": "2G",
+     "gp": 3,
+     "rush": {
+      "att": 14,
+      "yds": 56,
+      "td": 1,
+      "long": 9
+     },
+     "rec": {
+      "no": 1,
+      "yds": 7,
+      "td": 0,
+      "long": 7
+     }
+    },
+    "ethan collida": {
+     "name": "Ethan Collida",
+     "number": "3",
+     "gp": 10,
+     "rush": {
+      "att": 3,
+      "yds": 20,
+      "td": 0,
+      "long": 21
+     },
+     "rec": {
+      "no": 33,
+      "yds": 282,
+      "td": 1,
+      "long": 25
+     },
+     "kr": {
+      "no": 10,
+      "yds": 165,
+      "td": 0
+     },
+     "pr": {
+      "no": 10,
+      "yds": 31,
+      "td": 0
+     },
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "president calamaco": {
+     "name": "President Calamaco",
+     "number": "4P",
+     "gp": 10,
+     "rush": {
+      "att": 3,
+      "yds": 16,
+      "td": 0,
+      "long": 14
+     },
+     "rec": {
+      "no": 60,
+      "yds": 833,
+      "td": 1,
+      "long": 56
+     },
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "marcus potts": {
+     "name": "Marcus Potts",
+     "number": "24",
+     "gp": 4,
+     "rush": {
+      "att": 1,
+      "yds": 6,
+      "td": 0,
+      "long": 6
+     },
+     "rec": {
+      "no": 1,
+      "yds": 4,
+      "td": 0,
+      "long": 4
+     },
+     "def": {
+      "tot": 2,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "sebastian perez": {
+     "name": "Sebastian Perez",
+     "number": "29",
+     "gp": 9,
+     "rush": {
+      "att": 1,
+      "yds": -1,
+      "td": 0,
+      "long": 0
+     },
+     "punt": {
+      "no": 9,
+      "avg": 43
+     }
+    },
+    "markel ford": {
+     "name": "Mar'kel Ford",
+     "number": "6a",
+     "gp": 9,
+     "rush": {
+      "att": 1,
+      "yds": -6,
+      "td": 0,
+      "long": 0
+     },
+     "rec": {
+      "no": 12,
+      "yds": 198,
+      "td": 0,
+      "long": 47
+     },
+     "pr": {
+      "no": 2,
+      "yds": 11,
+      "td": 0
+     },
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "derrick gray": {
+     "name": "Derrick Gray",
+     "number": "7",
+     "gp": 10,
+     "rec": {
+      "no": 40,
+      "yds": 639,
+      "td": 6,
+      "long": 56
+     },
+     "kr": {
+      "no": 17,
+      "yds": 329,
+      "td": 0
+     },
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "demarcus davis": {
+     "name": "DeMarcus Davis",
+     "number": "84",
+     "gp": 10,
+     "rec": {
+      "no": 13,
+      "yds": 147,
+      "td": 1,
+      "long": 23
+     },
+     "kr": {
+      "no": 19,
+      "yds": 460,
+      "td": 1
+     },
+     "pr": {
+      "no": 3,
+      "yds": 27,
+      "td": 0
+     }
+    },
+    "cole hirsch": {
+     "name": "Cole Hirsch",
+     "number": "34",
+     "gp": 9,
+     "rec": {
+      "no": 2,
+      "yds": 7,
+      "td": 0,
+      "long": 9
+     }
+    },
+    "gabriel collins": {
+     "name": "Gabriel Collins",
+     "number": "1G",
+     "gp": 4,
+     "rec": {
+      "no": 1,
+      "yds": 19,
+      "td": 0,
+      "long": 19
+     },
+     "kr": {
+      "no": 1,
+      "yds": 0,
+      "td": 0
+     },
+     "def": {
+      "tot": 7,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "cade jones": {
+     "name": "Cade Jones",
+     "number": "15",
+     "gp": 10,
+     "rec": {
+      "no": 1,
+      "yds": 4,
+      "td": 0,
+      "long": 4
+     }
+    },
+    "jamari klembara chilton": {
+     "name": "Jamari Klembara-Chilton",
+     "number": "87",
+     "gp": 2,
+     "rec": {
+      "no": 1,
+      "yds": 26,
+      "td": 0,
+      "long": 26
+     }
+    },
+    "cash myers": {
+     "name": "Cash Myers",
+     "number": "83",
+     "gp": 2,
+     "rec": {
+      "no": 1,
+      "yds": -2,
+      "td": 0,
+      "long": 0
+     },
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "cameron mcginnis": {
+     "name": "Cameron McGinnis",
+     "number": "8C",
+     "gp": 2,
+     "fg": {
+      "made_att": "0-0",
+      "long": 0
+     },
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "francisco munoz": {
+     "name": "Francisco Munoz",
+     "number": "9m",
+     "kr": {
+      "no": 2,
+      "yds": 11,
+      "td": 0
+     },
+     "gp": 6
+    },
+    "luke burkhalter": {
+     "name": "Luke Burkhalter",
+     "number": "9B",
+     "kr": {
+      "no": 1,
+      "yds": 0,
+      "td": 0
+     }
+    },
+    "devonte mckenzie": {
+     "name": "Devonte Mckenzie",
+     "number": "19",
+     "pr": {
+      "no": 1,
+      "yds": 3,
+      "td": 0
+     },
+     "gp": 9,
+     "def": {
+      "tot": 17,
+      "sacks": 0,
+      "tfl": 2.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "isaac torres": {
+     "name": "Isaac Torres",
+     "number": "1I",
+     "pr": {
+      "no": 1,
+      "yds": -5,
+      "td": 0
+     }
+    },
+    "brady criswell": {
+     "name": "Brady Criswell",
+     "number": "1B",
+     "gp": 9,
+     "def": {
+      "tot": 70,
+      "sacks": 0,
+      "tfl": 1.5,
+      "ff": 0,
+      "int": 1,
+      "pbu": 7
+     }
+    },
+    "devin eure": {
+     "name": "Devin Eure",
+     "number": "27",
+     "gp": 10,
+     "def": {
+      "tot": 69,
+      "sacks": 0,
+      "tfl": 5,
+      "ff": 0,
+      "int": 2,
+      "pbu": 10
+     }
+    },
+    "tristan wilson": {
+     "name": "Tristan Wilson",
+     "number": "3w",
+     "gp": 8,
+     "def": {
+      "tot": 62,
+      "sacks": 1,
+      "tfl": 5,
+      "ff": 2,
+      "int": 1,
+      "pbu": 4
+     }
+    },
+    "kolton strey": {
+     "name": "Kolton Strey",
+     "number": "43",
+     "gp": 9,
+     "def": {
+      "tot": 56,
+      "sacks": 0.5,
+      "tfl": 4,
+      "ff": 0,
+      "int": 0,
+      "pbu": 2
+     }
+    },
+    "andrew henley": {
+     "name": "Andrew Henley",
+     "number": "2A",
+     "gp": 8,
+     "def": {
+      "tot": 41,
+      "sacks": 1,
+      "tfl": 4.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "caleb sosa": {
+     "name": "Caleb Sosa",
+     "number": "1C",
+     "gp": 8,
+     "def": {
+      "tot": 34,
+      "sacks": 3,
+      "tfl": 5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "re char johnson": {
+     "name": "Re Char Johnson",
+     "number": "1J",
+     "gp": 7,
+     "def": {
+      "tot": 31,
+      "sacks": 1,
+      "tfl": 2.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "tobi oladeinde": {
+     "name": "Tobi Oladeinde",
+     "number": "45",
+     "gp": 6,
+     "def": {
+      "tot": 27,
+      "sacks": 0,
+      "tfl": 1.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "ellis rodgers": {
+     "name": "Ellis Rodgers",
+     "number": "41",
+     "gp": 10,
+     "def": {
+      "tot": 26,
+      "sacks": 0,
+      "tfl": 3,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "kaden williams": {
+     "name": "Kaden Williams",
+     "number": "3W",
+     "gp": 7,
+     "def": {
+      "tot": 23,
+      "sacks": 0,
+      "tfl": 1,
+      "ff": 0,
+      "int": 0,
+      "pbu": 1
+     }
+    },
+    "marcus troy": {
+     "name": "Marcus Troy",
+     "number": "1T",
+     "gp": 9,
+     "def": {
+      "tot": 22,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 1,
+      "pbu": 1
+     }
+    },
+    "brandon castenada": {
+     "name": "Brandon Castenada",
+     "number": "70",
+     "gp": 7,
+     "def": {
+      "tot": 16,
+      "sacks": 0,
+      "tfl": 1,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "nicholas hayes": {
+     "name": "Nicholas Hayes",
+     "number": "2N",
+     "gp": 7,
+     "def": {
+      "tot": 16,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 1
+     }
+    },
+    "cameron floyd": {
+     "name": "Cameron Floyd",
+     "number": "1F",
+     "gp": 6,
+     "def": {
+      "tot": 15,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "malachi brooks hoodye": {
+     "name": "Malachi Brooks-Hoodye",
+     "number": "88",
+     "gp": 8,
+     "def": {
+      "tot": 14,
+      "sacks": 2,
+      "tfl": 2,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "luke lorenzen": {
+     "name": "Luke Lorenzen",
+     "number": "55",
+     "gp": 7,
+     "def": {
+      "tot": 13,
+      "sacks": 0,
+      "tfl": 0.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "joaquin martinez": {
+     "name": "Joaquin Martinez",
+     "number": "90",
+     "gp": 9,
+     "def": {
+      "tot": 13,
+      "sacks": 0,
+      "tfl": 1,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "travis johnson": {
+     "name": "Travis Johnson",
+     "number": "4",
+     "gp": 8,
+     "def": {
+      "tot": 12,
+      "sacks": 0,
+      "tfl": 2,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "braylen south": {
+     "name": "Braylen South",
+     "number": "1S",
+     "gp": 7,
+     "def": {
+      "tot": 12,
+      "sacks": 0,
+      "tfl": 1,
+      "ff": 0,
+      "int": 1,
+      "pbu": 6
+     }
+    },
+    "jonah kalu": {
+     "name": "Jonah Kalu",
+     "number": "96",
+     "gp": 5,
+     "def": {
+      "tot": 11,
+      "sacks": 0,
+      "tfl": 1,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "john medaris": {
+     "name": "John Medaris",
+     "number": "20",
+     "gp": 9,
+     "def": {
+      "tot": 11,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 1,
+      "pbu": 1
+     }
+    },
+    "zakary blanchard": {
+     "name": "Zakary Blanchard",
+     "number": "2Z",
+     "gp": 5,
+     "def": {
+      "tot": 9,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 1
+     }
+    },
+    "darren hurtado": {
+     "name": "Darren Hurtado",
+     "number": "2H",
+     "gp": 3,
+     "def": {
+      "tot": 8,
+      "sacks": 0,
+      "tfl": 1,
+      "ff": 0,
+      "int": 0,
+      "pbu": 1
+     }
+    },
+    "markhas rose": {
+     "name": "Markhas Rose",
+     "number": "8R",
+     "gp": 3,
+     "def": {
+      "tot": 8,
+      "sacks": 0,
+      "tfl": 0.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "peculiar henry": {
+     "name": "Peculiar Henry",
+     "number": "30",
+     "gp": 6,
+     "def": {
+      "tot": 7,
+      "sacks": 0.5,
+      "tfl": 0.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "davis holladay": {
+     "name": "Davis Holladay",
+     "number": "1H",
+     "gp": 6,
+     "def": {
+      "tot": 7,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "jakiree teal": {
+     "name": "Ja'kiree Teal",
+     "number": "92",
+     "gp": 3,
+     "def": {
+      "tot": 6,
+      "sacks": 1,
+      "tfl": 1.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "dominic davis": {
+     "name": "Dominic Davis",
+     "number": "1D",
+     "gp": 5,
+     "def": {
+      "tot": 5,
+      "sacks": 0,
+      "tfl": 3,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "ezra morgan": {
+     "name": "Ezra Morgan",
+     "number": "9",
+     "gp": 1,
+     "def": {
+      "tot": 5,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "wyatt porowski": {
+     "name": "Wyatt Porowski",
+     "number": "3p",
+     "gp": 5,
+     "def": {
+      "tot": 5,
+      "sacks": 0,
+      "tfl": 0.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "jared martinez": {
+     "name": "Jared Martinez",
+     "number": "8M",
+     "gp": 3,
+     "def": {
+      "tot": 4,
+      "sacks": 1,
+      "tfl": 1,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "orlando martinez": {
+     "name": "Orlando Martinez",
+     "number": "4o",
+     "gp": 4,
+     "def": {
+      "tot": 4,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "colby morgan": {
+     "name": "Colby Morgan",
+     "number": "25",
+     "gp": 4,
+     "def": {
+      "tot": 4,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "casen warren": {
+     "name": "Casen Warren",
+     "number": "7W",
+     "gp": 3,
+     "def": {
+      "tot": 4,
+      "sacks": 0,
+      "tfl": 0.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "cedrick jones": {
+     "name": "Cedrick Jones",
+     "number": "37",
+     "gp": 5,
+     "def": {
+      "tot": 3,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 1
+     }
+    },
+    "ty weaver": {
+     "name": "Ty Weaver",
+     "number": "47",
+     "gp": 2,
+     "def": {
+      "tot": 3,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "xaiver gonzalez": {
+     "name": "Xaiver Gonzalez",
+     "number": "16",
+     "gp": 1,
+     "def": {
+      "tot": 2,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 1
+     }
+    },
+    "nicholas hall": {
+     "name": "Nicholas Hall",
+     "number": "22",
+     "gp": 1,
+     "def": {
+      "tot": 2,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "jd linnstaedter": {
+     "name": "JD Linnstaedter",
+     "number": "17",
+     "gp": 1,
+     "def": {
+      "tot": 2,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "luke silguero": {
+     "name": "Luke Silguero",
+     "number": "7L",
+     "gp": 9,
+     "def": {
+      "tot": 2,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "david bryson": {
+     "name": "David Bryson",
+     "number": "61",
+     "gp": 10,
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "shaun evans": {
+     "name": "Shaun Evans",
+     "number": "89",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "jaydon hallock": {
+     "name": "Jaydon Hallock",
+     "number": "31",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "major holland": {
+     "name": "Major Holland",
+     "number": "2M",
+     "gp": 3,
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "vamaur johnson": {
+     "name": "Vamaur Johnson",
+     "number": "5",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0.5,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "caden lieck": {
+     "name": "Caden Lieck",
+     "number": "58",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 1,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "maxwell smith": {
+     "name": "Maxwell Smith",
+     "number": "14",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 0
+     }
+    },
+    "jameriest williams": {
+     "name": "Jameriest Williams",
+     "number": "26",
+     "gp": 1,
+     "def": {
+      "tot": 1,
+      "sacks": 0,
+      "tfl": 0,
+      "ff": 0,
+      "int": 0,
+      "pbu": 1
+     }
+    }
+   }
+  }
+ }
+}

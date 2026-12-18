@@ -53,6 +53,7 @@
       "aliases": ["Schreiner", "Schreiner University"],
       "platform": "presto",
       "roster_url": "https://schreinermountaineers.com/sports/fball/2026-27/roster",
+      "stats_url": "https://schreinermountaineers.com/sports/fball/{season}-{next}/teams/schreiner?view=lineup",
       "team_x": ["sumountaineers"]
     }
   ]

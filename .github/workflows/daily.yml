@@ -50,6 +50,17 @@ jobs:
             echo "Not Monday; keeping the current watchlist."
           fi
 
+      - name: Refresh season stats and all-conference teams (Mondays, when asked, or if missing)
+        # Free: each school's own stats page and the ASC's award stories. A failed page keeps
+        # the last good copy, so this never stops the scan.
+        run: |
+          if [ "${{ inputs.refresh_rosters }}" = "true" ] || [ "$(date -u +%u)" = "1" ] || [ ! -f data/player_stats.json ]; then
+            python player_stats.py || echo "Stats refresh failed; keeping the last copy."
+            python all_conference.py || echo "All-conference refresh failed; keeping the last copy."
+          else
+            echo "Not Monday; keeping the current stats."
+          fi
+
       - name: Search X by school name and player accounts
         run: python x_search.py --max-posts 200
 

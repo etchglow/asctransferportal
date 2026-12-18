@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
-import html
 import json
 import re
 from pathlib import Path
@@ -25,7 +24,7 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 OVERRIDES = DATA / "overrides.csv"
 FIELDS = ["status", "school", "name", "position", "class_year", "first_seen", "x_handle", "evidence", "posts", "note",
-          "committed_to", "offers"]
+          "committed_to", "offers", "games", "stats", "all_conference"]
 
 
 def parse_player(s: str) -> tuple[str, str]:
@@ -218,12 +217,58 @@ def build() -> list[dict]:
             "offer_list": offers,
             "offers": "; ".join(f'{u["school"] or "?"}{" (walk-on)" if u["type"] == "walk-on offer" else ""}' for u in offers),
         })
+    add_stats_and_honors(out, {v: k for k, v in schools.items()})
     out.sort(key=lambda r: r["first_seen"] or "0000", reverse=True)  # newest first
     for p, why in skipped:
         print(f"Skipped non-roster post ({why}): {p['url']}")
     for p in unmatched:
         print(f"Aggregator post with no known player or tag (add the player to handles_manual.csv): {p['url']}")
     return out
+
+
+POS_GROUPS = [  # roster positions are written many ways ("Running Back", "RB", "DE", "K/P")
+    ("QB", r"\bQB\b|QUARTERBACK"),
+    ("RB", r"\b(RB|HB|FB)\b|RUNNING|HALFBACK|FULLBACK"),
+    ("WR", r"\bWR\b|RECEIVER|SLOT"),
+    ("TE", r"\bTE\b|TIGHT"),
+    ("OL", r"\b(OL|OT|OG|C|T|G|IOL)\b|OFFENSIVE LINE|GUARD|CENTER|TACKLE(?!.*DEF)"),
+    ("DL", r"\b(DL|DT|DE|NT|EDGE)\b|DEFENSIVE (LINE|END|TACKLE)|NOSE"),
+    ("LB", r"\b(LB|ILB|OLB|MLB)\b|LINEBACKER"),
+    ("DB", r"\b(DB|CB|S|FS|SS|NB)\b|CORNER|SAFETY|DEFENSIVE BACK|NICKEL"),
+    ("K/P", r"\b(K|P|LS|PK)\b|KICK|PUNT|SNAPPER"),
+]
+
+
+def pos_group(position: str) -> str:
+    pos = (position or "").upper()
+    return next((g for g, rx in POS_GROUPS if re.search(rx, pos)), "")
+
+
+HONOR_RANK = {"First Team": 1, "Second Team": 2, "Third Team": 3, "Honorable Mention": 4}
+
+
+def add_stats_and_honors(rows: list[dict], school_ids: dict[str, str]) -> None:
+    """Season stats and games played (player_stats.py) and all-conference picks
+    (all_conference.py) for each tracker row. Both files are optional."""
+    import all_conference
+    import player_stats
+    stats = player_stats.load()
+    picks = all_conference.load()
+    for r in rows:
+        sid = school_ids.get(r["school"], "")
+        r["school_id"] = sid
+        r["pos_group"] = pos_group(r["position"])
+        line = player_stats.find(stats, sid, r["name"]) if not r["name"].startswith("@") else {}
+        r["games"] = line.get("gp", 0) if line else 0
+        r["stats"] = player_stats.summary(line, r["position"]) if line else ""
+        r["stats_detail"] = {k: v for k, v in line.items() if isinstance(v, dict)}
+        r["stats_url"] = stats.get("schools", {}).get(sid, {}).get("url", "")
+        r["stats_season"] = stats.get("season", "")
+        honors = sorted(all_conference.honors_for(picks, r["school"], r["name"]),
+                        key=lambda h: (-int(h["year"]), HONOR_RANK.get(h["team"], 0)))
+        r["honors"] = [{k: h[k] for k in ("year", "team", "unit", "position", "school", "url")} for h in honors]
+        r["all_conference"] = "; ".join(
+            f'{h["year"]} {h["team"]}' + (f' {h["unit"]}' if h["unit"] else "") for h in honors)
 
 
 def write_csv(rows: list[dict]) -> None:
@@ -234,67 +279,34 @@ def write_csv(rows: list[dict]) -> None:
 
 
 def write_html(rows: list[dict]) -> None:
+    """docs/index.html: tracker_template.html with the players embedded as JSON. The page
+    filters, sorts and expands rows in the browser; nothing is loaded from elsewhere."""
     DOCS.mkdir(exist_ok=True)
-    e = html.escape
-    schools = sorted({r["school"] for r in rows})
-    counts = {s: sum(1 for r in rows if r["school"] == s) for s in schools}
-    chips = "".join(f'<button data-s="{e(s)}">{e(s)} <span>{counts[s]}</span></button>' for s in schools)
-    body = []
-    for r in rows:
-        cls = {"In portal": "in", "Likely": "likely", "Committed": "done"}.get(r["status"], "")
-        handle = " ".join(f'<a href="https://x.com/{e(h.strip())}">@{e(h.strip())}</a>' for h in r["x_handle"].split(",") if h.strip())
-        quote = f'<div class="q">{e(r["evidence_text"])}</div>' if r["evidence_text"] else ""
-        link = f'<a href="{e(r["evidence"])}">post</a>' if r["evidence"] else ""
-        offer_links = ", ".join(
-            f'<div><a href="{e(u["url"])}">{e(u["school"] or "offer (see post)")}</a>'
-            f'{' <span class="sub">walk-on</span>' if u["type"] == "walk-on offer" else ""}</div>'
-            for u in r["offer_list"])
-        commit = (f' · <a href="{e(r["commit_url"])}">committed to {e(r["committed_to"])}</a> ({e(r["commit_date"])})'
-                  if r["committed_to"] else "")
-        body.append(
-            f'<tr data-s="{e(r["school"])}"><td><span class="st {cls}">{e(r["status"])}</span></td>'
-            f'<td><b>{e(r["name"])}</b><div class="sub">{e(r["position"])} · {e(r["class_year"])} {handle}</div>{quote}</td>'
-            f'<td>{e(r["school"])}</td><td class="num">{e(r["first_seen"])}</td>'
-            f'<td class="offers">{offer_links or '<span class="sub">–</span>'}</td>'
-            f'<td>{link}{commit}{(" · " + e(r["note"])) if r["note"] else ""}</td></tr>')
-    updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    n_in = sum(r["status"] == "In portal" for r in rows)
-    n_likely = sum(r["status"] == "Likely" for r in rows)
-    n_done = sum(r["status"] == "Committed" for r in rows)
-    page = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASC Football Transfer Portal Tracker</title>
-<style>
-:root{{--bg:#fbfaf8;--fg:#1d1c1a;--mut:#6b6862;--line:#e6e3dd;--card:#fff;--in:#b4441c;--likely:#a07a12;--done:#2f6f4f}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#161514;--fg:#ecebe8;--mut:#9c9891;--line:#2c2a27;--card:#1e1d1b;--in:#f08a5d;--likely:#e3c15a;--done:#7cc4a0}}}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}}
-main{{max-width:1040px;margin:0 auto;padding:32px 20px 60px}}h1{{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}}
-.lede{{color:var(--mut);margin:0 0 20px}}.stats{{display:flex;gap:28px;margin:0 0 20px}}.stats b{{display:block;font-size:28px;font-variant-numeric:tabular-nums}}
-.stats span{{color:var(--mut);font-size:13px}}.chips{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}}
-button{{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}}
-button span{{color:var(--mut)}}button.on{{border-color:var(--fg)}}
-table{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}}
-th,td{{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}}th{{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}}
-tr:last-child td{{border-bottom:0}}.sub{{color:var(--mut);font-size:13px}}.q{{color:var(--mut);font-size:13px;margin-top:6px;max-width:520px}}
-.offers{{font-size:13px;min-width:140px}}.offers div+div{{margin-top:4px}}.num{{font-variant-numeric:tabular-nums;white-space:nowrap}}a{{color:inherit}}
-.st{{font-size:12px;font-weight:600;white-space:nowrap}}.st.in{{color:var(--in)}}.st.likely{{color:var(--likely)}}.st.done{{color:var(--done)}}
-footer{{color:var(--mut);font-size:13px;margin-top:20px}}
-@media (max-width:640px){{th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){{display:none}}}}
-</style></head><body><main>
-<h1>ASC Football Transfer Portal Tracker</h1>
-<p class="lede">American Southwest Conference football players who have announced a transfer-portal entry on X.</p>
-<div class="stats"><div><b>{n_in}</b><span>In portal</span></div><div><b>{n_likely}</b><span>Likely (recruiting post)</span></div><div><b>{n_done}</b><span>Committed</span></div><div><b>{len(rows)}</b><span>Total</span></div></div>
-<div class="chips"><button class="on" data-s="">All <span>{len(rows)}</span></button>{chips}</div>
-<table><thead><tr><th>Status</th><th>Player</th><th>School</th><th>Seen</th><th>Offers</th><th>Source</th></tr></thead>
-<tbody>{"".join(body)}</tbody></table>
-<footer>Updated {updated}. "Likely" means the player's post used recruiting language (e.g. "recruitment open") but didn't say "portal". Offers and commitments come from the players' own posts. Phone numbers and emails are removed from quoted posts.</footer>
-</main>
-<script>
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{{
-  document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('tbody tr').forEach(r=>r.hidden=b.dataset.s&&r.dataset.s!==b.dataset.s);
-}});
-</script></body></html>"""
+    years = sorted({int(h["year"]) for r in rows for h in r.get("honors", [])} |
+                   {int(r["year"]) for r in __import__("all_conference").load()})
+    players = []
+    for i, r in enumerate(rows):
+        players.append({
+            "id": i, "st": r["status"], "sc": r["school"], "n": r["name"], "pos": r["position"],
+            "g": r.get("pos_group", ""), "cls": r["class_year"], "seen": r["first_seen"],
+            "h": [h.strip() for h in r["x_handle"].split(",") if h.strip()],
+            "post": r["evidence"], "q": r["evidence_text"], "note": r["note"],
+            "ct": r["committed_to"], "cu": r["commit_url"], "cd": r["commit_date"],
+            "off": [{"s": u["school"], "u": u["url"], "w": u["type"] == "walk-on offer"} for u in r["offer_list"]],
+            "gp": r.get("games", 0), "stl": r.get("stats", ""), "sd": r.get("stats_detail", {}),
+            "su": r.get("stats_url", ""),
+            "hon": [{"y": int(h["year"]), "t": h["team"], "unit": h["unit"], "pos": h["position"], "sch": h["school"],
+                     "u": h["url"]} for h in r.get("honors", [])],
+        })
+    data = {
+        "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "season": next((r["stats_season"] for r in rows if r.get("stats_season")), ""),
+        "honor_years": f"{years[0]}–{years[-1]}" if years else "",
+        "players": players,
+    }
+    # "</" can't appear inside a <script> block; JSON allows "<\/".
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page = (ROOT / "tracker_template.html").read_text(encoding="utf-8").replace("/*DATA*/", blob)
     (DOCS / "index.html").write_text(page, encoding="utf-8")
 
 
