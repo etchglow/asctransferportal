@@ -57,7 +57,7 @@ tbody tr.p.open td{background:var(--hover);border-bottom-color:transparent}
 .st.in{color:var(--in);background:var(--in-bg)}.st.likely{color:var(--likely);background:var(--likely-bg)}.st.done{color:var(--done);background:var(--done-bg)}
 .pos{display:inline-block;min-width:34px;text-align:center;font-size:12px;font-weight:600;padding:2px 6px;border-radius:6px;background:var(--chip);color:var(--fg)}
 .gp{font-weight:600}.gp.zero{color:var(--faint);font-weight:400}
-.statline{font-size:13px}
+.statline{font-size:13px;line-height:1.45}.statline div+div{color:var(--mut)}
 .none{color:var(--faint)}
 .badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--gold-bg);color:var(--gold);white-space:nowrap;margin:0 4px 3px 0}
 .badge.more{background:var(--chip);color:var(--mut)}
@@ -71,10 +71,14 @@ tr.detail td{padding:0 12px 16px;background:var(--hover)}
 .det h4{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600}
 .quote{font-size:13.5px;border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 8px;color:var(--fg)}
 .links{font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
-.mini{border-collapse:collapse;font-size:12.5px;width:100%}
-.mini td,.mini th{padding:3px 6px 3px 0;border:0;text-transform:none;letter-spacing:0;font-size:12.5px}
-.mini th{color:var(--mut);font-weight:500}
-.hon .src{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin-right:2px}.hon{font-size:13px;margin:0;padding:0;list-style:none}.hon li+li{margin-top:3px}
+.mini{border-collapse:collapse;width:100%}
+.mini td,.mini th{padding:3px 0;border:0;vertical-align:top;line-height:1.45;font-size:13px;text-transform:none;letter-spacing:0;white-space:normal}
+.mini th{width:104px;padding-right:12px;color:var(--mut);font-weight:500;white-space:nowrap}
+.hon{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.45}
+.hon li{display:grid;grid-template-columns:38px 76px 1fr;gap:0 8px;padding:3px 0}
+.hon .yr{font-weight:600;font-variant-numeric:tabular-nums}
+.hon .src{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;padding-top:2px;white-space:nowrap}
+.hon a.src{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}.hon a.src:hover{color:var(--fg)}
 .empty{padding:40px;text-align:center;color:var(--mut)}
 footer{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
 
@@ -159,6 +163,7 @@ const sch = s => SHORT[s] || s;
 const POS = ['QB','RB','WR','TE','OL','DL','LB','DB','K/P'];
 const RANK = {'First Team':1,'Second Team':2,'Third Team':3,'Fourth Team':4,'Honorable Mention':5};
 const SRC = {ASC:'ASC', D3:'D3football.com All-Region', AA:'D3football.com All-America'};
+const SRC_SHORT = {ASC:'ASC', D3:'All-Region', AA:'All-America'};
 const short = h => ({D3:'All-Region ', AA:'All-American '}[h.src] || '') + short1(h);
 const short1 = h => /of the Year/.test(h.t) ? h.t.replace('Player of the Year','POY').replace(' of the Year',' OTY').replace('Special Teams','ST').replace('Offensive','Off.').replace('Defensive','Def.').replace('Region 3 ','') :
   ({'First Team':'1st Team','Second Team':'2nd Team','Third Team':'3rd Team','Fourth Team':'4th Team','Honorable Mention':'Hon. Mention'}[h.t] || h.t);
@@ -247,7 +252,7 @@ const STAT_ROWS = [
   ['pass','Passing', s => `${s.cmp}/${s.att}, ${s.yds} yds, ${s.td} TD, ${s.int} INT`],
   ['rush','Rushing', s => `${s.att} car, ${s.yds} yds, ${s.td} TD` + (s.long ? `, long ${s.long}` : '')],
   ['rec','Receiving', s => `${s.no} rec, ${s.yds} yds, ${s.td} TD` + (s.long ? `, long ${s.long}` : '')],
-  ['def','Defense', s => [`${s.tot} tackles`, s.tfl && `${s.tfl} TFL`, s.sacks && `${s.sacks} sacks`, s.int && `${s.int} INT`, s.pbu && `${s.pbu} PBU`, s.ff && `${s.ff} FF`].filter(Boolean).join(', ')],
+  ['def','Defense', s => [`${s.tot} ${s.tot == 1 ? 'tackle' : 'tackles'}`, s.tfl && `${s.tfl} TFL`, s.sacks && `${s.sacks} sacks`, s.int && `${s.int} INT`, s.pbu && `${s.pbu} PBU`, s.ff && `${s.ff} FF`].filter(Boolean).join(', ')],
   ['fg','Field goals', s => `${s.made_att}` + (s.long ? `, long ${s.long}` : '')],
   ['punt','Punting', s => `${s.no} punts, ${s.avg} avg`],
   ['kr','Kick returns', s => `${s.no} for ${s.yds} yds` + (s.td ? `, ${s.td} TD` : '')],
@@ -266,7 +271,7 @@ const detail = p => {
     <div><h4>${esc(SEASON)} season · ${p.gp ? p.gp + ' games' : 'no games played'}</h4>
       ${st ? `<table class="mini">${st}</table>` : `<p class="sub" style="margin:0">${p.gp ? 'Appeared in games; no individual stats recorded (typical for linemen).' : 'Not in the school’s ' + esc(SEASON) + ' stats (didn’t appear in a game, or not on the roster).'}</p>`}
       ${p.su ? `<div class="links" style="margin-top:6px"><a href="${safeUrl(p.su)}">${esc(p.sc)} stats page</a></div>` : ''}</div>
-    <div><h4>Honors</h4>${p.hon.length ? `<ul class="hon">${p.hon.map(h => `<li><b>${h.y}</b> <span class="src">${SRC[h.src] || 'ASC'}</span> ${esc(h.t)}${h.unit ? ' · ' + esc(h.unit) : ''}${h.pos ? ' · ' + esc(h.pos) : ''}${h.sch && h.sch !== p.sc ? ` <span class="sub">(${esc(h.sch)})</span>` : ''} <a href="${safeUrl(h.u)}" class="sub">source</a></li>`).join('')}</ul>` : `<p class="sub" style="margin:0">No ASC all-conference (${esc(D.honor_years)}) , D3football.com All-Region (${esc(D.region_years)}) or All-America (${esc(D.aa_years)}) selection.</p>`}</div>
+    <div><h4>Honors</h4>${p.hon.length ? `<ul class="hon">${p.hon.map(h => `<li><span class="yr">${h.y}</span><a class="src" href="${safeUrl(h.u)}" title="${SRC[h.src] || 'ASC'} (source)">${SRC_SHORT[h.src] || 'ASC'}</a><span>${esc(h.t)}${h.unit ? ' · ' + esc(h.unit) : ''}${h.pos ? ' · ' + esc(h.pos) : ''}${h.sch && h.sch !== p.sc ? ` <span class="sub">(${esc(h.sch)})</span>` : ''}</span></li>`).join('')}</ul>` : `<p class="sub" style="margin:0">No ASC all-conference (${esc(D.honor_years)}), D3football.com All-Region (${esc(D.region_years)}) or All-America (${esc(D.aa_years)}) selection.</p>`}</div>
   </div></td></tr>`;
 };
 const row = p => `<tr class="p${open.has(p.id) ? ' open' : ''}" data-id="${p.id}">
@@ -275,7 +280,7 @@ const row = p => `<tr class="p${open.has(p.id) ? ' open' : ''}" data-id="${p.id}
   <td class="c-pos">${p.g ? `<span class="pos" title="${esc(p.pos)}">${esc(p.g)}</span>` : '<span class="none">–</span>'}</td>
   <td class="c-school"><span title="${esc(p.sc)}">${esc(sch(p.sc))}</span></td>
   <td class="c-games num"><span class="gp ${p.gp ? '' : 'zero'}">${p.gp || '–'}</span></td>
-  <td class="c-stats statline">${p.stl ? esc(p.stl) : (p.gp ? '<span class="none">no stats (linemen usually have none)</span>' : '<span class="none">–</span>')}</td>
+  <td class="c-stats statline">${p.stl ? p.stl.split(' · ').map(g => `<div>${esc(g)}</div>`).join('') : (p.gp ? '<span class="none">no stats (linemen usually have none)</span>' : '<span class="none">–</span>')}</td>
   <td class="c-hon">${honors(p)}</td>
   <td class="c-off">${offers(p)}</td>
   <td class="c-seen num sub">${esc(p.seen || '')}</td>
