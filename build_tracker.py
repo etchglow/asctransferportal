@@ -89,6 +89,13 @@ def build() -> list[dict]:
     skipped = []
     watch = load_watchlist()
     roster = {(p["school_id"], p["name"].lower()): p for p in watch}
+    # Last season's roster, for players a school left off this season's page (build_watchlist.py).
+    prev_path = DATA / "roster_prev.csv"
+    if prev_path.exists():
+        with prev_path.open(encoding="utf-8") as f:
+            prev = {(p["school_id"], p["name"].lower()): p for p in csv.DictReader(f)}
+    else:
+        prev = {}
     handles = known_handles(watch)
     aggs = {a.lower() for a in load_aggregators()}
     unmatched = []
@@ -189,6 +196,10 @@ def build() -> list[dict]:
             continue  # you marked it as not a portal entry
         ps = sorted(r["posts"], key=lambda p: p.get("created_at", ""))
         p = roster.get((sid, lname), {})
+        if not p and (sid, lname) in prev:
+            old = prev[(sid, lname)]
+            # Last season's class, said as such: it's a year out of date.
+            p = dict(old, class_year=f'{old["class_year"]} on {old["handle_source"]}' if old.get("class_year") else old["handle_source"])
         own = [x for x in ps if x.get("username") in r["handles"]] or ps
         # Quote the player's first portal-worded post if there is one, else their first post.
         own = [x for x in own if x.get("signal", "strong") == "strong"] + [x for x in own if x.get("signal", "strong") != "strong"]

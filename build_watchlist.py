@@ -134,18 +134,34 @@ def load_manual() -> dict[tuple[str, str], dict]:
         return {(r["school_id"], r["name"].lower()): r for r in csv.DictReader(f)}
 
 
+def current_season() -> int:
+    """The football season the portal is about: this year from July, else last year."""
+    import datetime
+    today = datetime.date.today()
+    return today.year if today.month >= 7 else today.year - 1
+
+
+def roster_page(school: dict, season: int) -> str:
+    """A Sidearm school's roster for one season (roster/<year>). The plain roster page can jump to
+    next season early: ETBU's showed its 2027 roster in Dec 2026, without its portal players."""
+    if school["platform"] != "sidearm":
+        return school["roster_url"]
+    return f'{school["roster_url"].rstrip("/")}/{season}'
+
+
 def main() -> int:
     DATA.mkdir(exist_ok=True)
     schools = json.loads((ROOT / "schools.json").read_text(encoding="utf-8"))["schools"]
     manual = load_manual()
     rows: list[dict] = []
     for s in schools:
+        url = roster_page(s, current_season())
         try:
-            page = fetch(s["roster_url"])
+            page = fetch(url)
         except Exception as e:  # keep going if one school's site is down
             print(f"  ! {s['name']}: {e}", file=sys.stderr)
             continue
-        players = PARSERS[s["platform"]](page, s["roster_url"])
+        players = PARSERS[s["platform"]](page, url)
         for p in players:
             p["class_year"] = norm_class(p["class_year"])
             p["handle_source"] = "roster" if (p["x_handle"] or p["instagram"]) else ""
@@ -166,7 +182,38 @@ def main() -> int:
         w.writeheader()
         w.writerows(rows)
     print(f"\nWrote {len(rows)} players to {out.relative_to(ROOT)}")
+    write_prev_rosters(schools, rows)
     return 0
+
+
+def write_prev_rosters(schools: list[dict], current: list[dict]) -> None:
+    """Last season's roster entries for players missing from this season's (data/roster_prev.csv).
+    A player can be missing from this season's page (left the team mid-season, or not yet added),
+    so build_tracker.py looks there for position and class before calling him "not on roster".
+    Lookup only: the X scans don't read these players. Sidearm sites only (roster/<year>)."""
+    prev = current_season() - 1
+    have = {(r["school_id"], r["name"].lower()) for r in current}
+    rows: list[dict] = []
+    for s in schools:
+        if s["platform"] != "sidearm":
+            continue
+        url = roster_page(s, prev)
+        try:
+            players = PARSERS["sidearm"](fetch(url), url)
+        except Exception as e:
+            print(f"  ! {s['name']} {prev} roster: {e}", file=sys.stderr)
+            continue
+        for pl in players:
+            if (s["id"], pl["name"].lower()) not in have:
+                pl["class_year"] = norm_class(pl["class_year"])
+                rows.append({"school_id": s["id"], "school": s["name"], **pl, "handle_source": f"{prev} roster"})
+        time.sleep(1)
+    out = DATA / "roster_prev.csv"
+    with out.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"Wrote {len(rows)} {prev}-only players to {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

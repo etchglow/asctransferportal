@@ -72,6 +72,7 @@ Useful extras:
 |---|---|
 | `schools.json` | ASC football schools: roster URL, site platform, name aliases, official X accounts. Edit when membership changes. |
 | `data/watchlist.csv` | One row per rostered player, including X/Instagram handles when known. |
+| `data/roster_prev.csv` | Last season's roster entries for players missing from this season's page (Sidearm schools). The tracker uses it only for position and class, shown as e.g. "Jr. on 2025 roster"; the X scans don't read these players. |
 | `data/handles_manual.csv` | Handles found by hand or automatically. Merged on every run. |
 | `data/x_posts.jsonl` | Every portal-style post found (phones and emails removed). |
 | `data/overrides.csv` | Your corrections and additions. |

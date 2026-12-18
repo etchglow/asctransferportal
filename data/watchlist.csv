@@ -1,5 +1,5 @@
 school_id,school,name,jersey,position,class_year,hometown,high_school,x_handle,instagram,handle_source,bio_url
-hsu,Hardin-Simmons,Pedro Altamirano,1,K,Sr.,"Abilene, Texas",Clyde (Trinity Valley),,,,https://hsuathletics.com/sports/football/roster/pedro-altamirano/9099
+hsu,Hardin-Simmons,Pedro Altamirano,1,K,Sr.,"Abilene, Texas",Clyde (Trinity Valley),Pedroaltam10,,manual,https://hsuathletics.com/sports/football/roster/pedro-altamirano/9099
 hsu,Hardin-Simmons,Jairdyn Anderson,2,WR,So.,"Whitney, Texas",Whitney (Central Missouri),,,,https://hsuathletics.com/sports/football/roster/jairdyn-anderson/9266
 hsu,Hardin-Simmons,Dylan Hardin,3,WR,Jr.,"Frisco, Texas",Frisco (Midwestern State),dylannhardinn,,manual,https://hsuathletics.com/sports/football/roster/dylan-hardin/9253
 hsu,Hardin-Simmons,Lucas Ragsdale,4,DE,Sr.,"Lorena, Texas",Lorena,,,,https://hsuathletics.com/sports/football/roster/lucas-ragsdale/9184
@@ -373,7 +373,7 @@ umhb,Mary Hardin-Baylor,Anthony Paniagua,,DE,Fr.,"Eagle Pass, TX",Eagle Pass,,,,
 umhb,Mary Hardin-Baylor,Siaosi Patton,,OL,Fr.,"Houston, TX",Second Baptist,,,,https://cruathletics.com/sports/football/roster/siaosi-patton/13354
 umhb,Mary Hardin-Baylor,Ian Perez,,K,Fr.,"Corpus Christi, TX",Calallen,,,,https://cruathletics.com/sports/football/roster/ian-perez/13355
 umhb,Mary Hardin-Baylor,William Perkins,,LB,So.,"San Antonio, TX",San Marcos,,,,https://cruathletics.com/sports/football/roster/william-perkins/13254
-umhb,Mary Hardin-Baylor,Kevin Pointer Jr,,QB,Fr.,"Waxahachie, TX",Corsicana,,,,https://cruathletics.com/sports/football/roster/kevin-pointer-jr/13356
+umhb,Mary Hardin-Baylor,Kevin Pointer Jr,,QB,Fr.,"Waxahachie, TX",Corsicana,KevinPointerJr3,,manual,https://cruathletics.com/sports/football/roster/kevin-pointer-jr/13356
 umhb,Mary Hardin-Baylor,Gabriel Richard,,OL,Fr.,"Pasadena, TX",First Baptist Christian,,,,https://cruathletics.com/sports/football/roster/gabriel-richard/13358
 umhb,Mary Hardin-Baylor,Izaiah Rios,,K,Fr.,"San Angelo, TX",Lake View,,,,https://cruathletics.com/sports/football/roster/izaiah-rios/13359
 umhb,Mary Hardin-Baylor,Jordan Rios,,OL,Fr.,"San Antonio, TX",Sotomayor,,,,https://cruathletics.com/sports/football/roster/jordan-rios/13360
@@ -457,7 +457,7 @@ hpu,Howard Payne,Osvaldo Gomez,34,Kicker,So.,"Dallas, Texas",Kimball HS,,,,https
 hpu,Howard Payne,Jha'Mauri Erilus,35,Defensive Back,So.,"Killeen, Texas",Ellison HS,,,,https://hpusports.com/sports/football/roster/jha-mauri-erilus/7049
 hpu,Howard Payne,Josiah Coronado,36,Running Back,Fr.,"Burnet, Texas",Burnet HS,,,,https://hpusports.com/sports/football/roster/josiah-coronado/7087
 hpu,Howard Payne,Darren Benavides,37,Defensive Back,Sr.,"San Antonio, Texas",Claudia Taylor Johnson HS,,,,https://hpusports.com/sports/football/roster/darren-benavides/7183
-hpu,Howard Payne,Jayden Blevins,38,Defensive Line,Jr.,"Dallas, Texas",Lincoln HS,,,,https://hpusports.com/sports/football/roster/jayden-blevins/7039
+hpu,Howard Payne,Jayden Blevins,38,Defensive Line,Jr.,"Dallas, Texas",Lincoln HS,jblevs52,,manual,https://hpusports.com/sports/football/roster/jayden-blevins/7039
 hpu,Howard Payne,Kache Hendon,39,Defensive Back,Fr.,"Houston, Texas",Summer Creek HS,,,,https://hpusports.com/sports/football/roster/kache-hendon/7185
 hpu,Howard Payne,Lincoln Royce,40,Linebacker,Fr.,"Kilgore, Texas",Sabine HS,,,,https://hpusports.com/sports/football/roster/lincoln-royce/7236
 hpu,Howard Payne,Cason Leavitt,41,Defensive Back,So.,"Maud, Texas",Redwater HS,,,,https://hpusports.com/sports/football/roster/cason-leavitt/7257
@@ -492,7 +492,7 @@ hpu,Howard Payne,Robert McKinney,82,Wide Receiver,So.,"Houston, Texas",South Hou
 hpu,Howard Payne,Brandon Cooks,84,Wide Receiver,So.,"Bryan, Texas",Rudder HS,,,,https://hpusports.com/sports/football/roster/brandon-cooks/7125
 hpu,Howard Payne,Zaire Nuells,85,Wide Receiver,So.,"Elgin, Texas",Elgin HS,,,,https://hpusports.com/sports/football/roster/zaire-nuells/7068
 hpu,Howard Payne,Preztynn Harrison,87,Wide Receiver,Jr.,"Mineral Wells, Texas",Mineral Wells HS,,,,https://hpusports.com/sports/football/roster/preztynn-harrison/7219
-hpu,Howard Payne,Connor Thompson,89,Wide Receiver,Jr.,"Killeen, Texas",Killeen HS,,,,https://hpusports.com/sports/football/roster/connor-thompson/7145
+hpu,Howard Payne,Connor Thompson,89,Wide Receiver,Jr.,"Killeen, Texas",Killeen HS,_Thriller_4,,manual,https://hpusports.com/sports/football/roster/connor-thompson/7145
 hpu,Howard Payne,Jayden Hunter,90,Defensive Line,Fr.,"Houston, Texas",Cy-fair HS,,,,https://hpusports.com/sports/football/roster/jayden-hunter/7191
 hpu,Howard Payne,Isaiah Frank,91,Defensive Line,Fr.,"Livingston, Texas",Livingston HS,,,,https://hpusports.com/sports/football/roster/isaiah-frank/7241
 hpu,Howard Payne,Donovan Wright,92,Defensive Line,Jr.,"Pflugerville, Texas",Pflugerville HS,,,,https://hpusports.com/sports/football/roster/donovan-wright/7147
@@ -586,108 +586,130 @@ hpu,Howard Payne,Ja'carious Wiley,,Wide Receiver,Fr.,"Wharton, Texas",Wharton HS
 hpu,Howard Payne,Iantavion Williams,,Defensive Back,So.,"Grand Prairie, Texas",South Grand Prairie HS,,,,https://hpusports.com/sports/football/roster/iantavion-williams/7127
 hpu,Howard Payne,Jakwan Williams,,Defensive Back,Fr.,"Houston, Texas",Chavez HS,,,,https://hpusports.com/sports/football/roster/jakwan-williams/7156
 hpu,Howard Payne,Darius Williams-Jones,,Defensive Back,So.,"Missouri City, Texas",Elkins HS,,,,https://hpusports.com/sports/football/roster/darius-williams-jones/7128
-etbu,East Texas Baptist,Kylevon Morrow,0,LB,Sr.,"Kaufman, TX",Kaufman,KylevonM,,manual,https://goetbutigers.com/sports/football/roster/kylevon-morrow/12802
-etbu,East Texas Baptist,Adrian Porter,2,LB,Jr.,"Manvel, TX",Iowa Colony,Porterjr2Jr,Thareal_.ap,manual,https://goetbutigers.com/sports/football/roster/adrian-porter/12812
-etbu,East Texas Baptist,Cole Confessore,4,CB,Sr.,"Burleson, TX",Centennial,Coleconfessore,c.confessore4,manual,https://goetbutigers.com/sports/football/roster/cole-confessore/12758
-etbu,East Texas Baptist,Brandon Kennedy,6,WR,So.,"Waskom,TX",Elysian Fields,,,,https://goetbutigers.com/sports/football/roster/brandon-kennedy/12785
-etbu,East Texas Baptist,Torryan Hinton,7,CB,Sr.,"Port Arthur, TX",Port Neches-Groves,torryan_hinton,torryan.hinton,roster,https://goetbutigers.com/sports/football/roster/torryan-hinton/12775
-etbu,East Texas Baptist,Colton Wilson,11,DE,Sr.,"Ennis, TX",Ennis,,,,https://goetbutigers.com/sports/football/roster/colton-wilson/12840
-etbu,East Texas Baptist,Carson French,13,WR,Jr.,"Canton, TX",Canton,Carso_French1,carfrench12,roster,https://goetbutigers.com/sports/football/roster/carson-french/12767
-etbu,East Texas Baptist,Kemaur Johnson,14,FS,Jr.,"Dallas, TX",North Mesquite,Bihh_Kj,,manual,https://goetbutigers.com/sports/football/roster/kemaur-johnson/12781
-etbu,East Texas Baptist,Warren Bowman,16,WR,So.,Coushatta. LA,Red River,,,,https://goetbutigers.com/sports/football/roster/warren-bowman/12748
-etbu,East Texas Baptist,Jalen Wilridge,17,FS,So.,"Houston,TX",Humble,,,,https://goetbutigers.com/sports/football/roster/jalen-wilridge/12839
-etbu,East Texas Baptist,Rayvon Sauls,18,LB,So.,"Humble, TX",Atascocita,Raythegoat6,,manual,https://goetbutigers.com/sports/football/roster/rayvon-sauls/12820
-etbu,East Texas Baptist,Dakarion Judge,19,WR,Gr.,"Orange,TX",West Orange Stark,dakarion10judge,,manual,https://goetbutigers.com/sports/football/roster/dakarion-judge/12784
-etbu,East Texas Baptist,JaMichael Cooper,20,RB,Sr.,"Tyler, TX",Tyler,4Jmikeee,,manual,https://goetbutigers.com/sports/football/roster/jamichael-cooper/12759
-etbu,East Texas Baptist,Montrevian Cushionberry,21,CB,Jr.,"Fort Worth, TX",Burleson,MontrevianC,Forevertretre,roster,https://goetbutigers.com/sports/football/roster/montrevian-cushionberry/12760
-etbu,East Texas Baptist,Joe Stroman,22,FS,Jr.,"Atlanta, TX",Atlanta,,,,https://goetbutigers.com/sports/football/roster/joe-stroman/12826
-etbu,East Texas Baptist,Dayshun Reese,23,RB,Jr.,"Dallas, TX",Cedar Hill,,,,https://goetbutigers.com/sports/football/roster/dayshun-reese/12816
-etbu,East Texas Baptist,Bryson Linnear,24,RB,Jr.,"Waxahachie, TX",Waxahachie,BrysonLinnear,,manual,https://goetbutigers.com/sports/football/roster/bryson-linnear/12788
-etbu,East Texas Baptist,Jakylon Thomas,25,CB,So.,"Breaux Bridge, LA",Breaux Bridge,,,,https://goetbutigers.com/sports/football/roster/jakylon-thomas/12831
-etbu,East Texas Baptist,Jayden Barnes,26,CB,So.,"Conroe, TX",Oak Ridge,,,,https://goetbutigers.com/sports/football/roster/jayden-barnes/12744
-etbu,East Texas Baptist,Kyreon Prier,27,CB,Jr.,"Marksville, LA",Marksville,,,,https://goetbutigers.com/sports/football/roster/kyreon-prier/12813
-etbu,East Texas Baptist,Lemahjae Collins,28,FS,So.,"Crandall, Tx",Crandall,,,,https://goetbutigers.com/sports/football/roster/lemahjae-collins/12757
-etbu,East Texas Baptist,Jeffery Tilloston,29,CB,So.,"Houston, TX",Humble,,,,https://goetbutigers.com/sports/football/roster/jeffery-tilloston/12832
-etbu,East Texas Baptist,Rhys Groom,30,FS,So.,"Athens,TX",Athens,,,,https://goetbutigers.com/sports/football/roster/rhys-groom/12771
-etbu,East Texas Baptist,Christian Erb,31,LB,So.,"Huffman,TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/christian-erb/12764
-etbu,East Texas Baptist,Toby White,32,LB,So.,"Huffman, TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/toby-white/12838
-etbu,East Texas Baptist,Tyresse Barnes,33,RB,Jr.,"La Porte, TX",La Porte,BarnesTyresse,tyressebarness,roster,https://goetbutigers.com/sports/football/roster/tyresse-barnes/12745
-etbu,East Texas Baptist,Javonte Motley,36,FS,So.,"Glenn Heights, TX",Red Oak,Motley__6,,manual,https://goetbutigers.com/sports/football/roster/javonte-motley/12803
-etbu,East Texas Baptist,Kylan Smart,37,FS,So.,"Carrollton, TX",Hebron,,,,https://goetbutigers.com/sports/football/roster/kylan-smart/12823
-etbu,East Texas Baptist,Seyram Tamakloe,38,LB,Jr.,"Dallas, TX",Richardson,,,,https://goetbutigers.com/sports/football/roster/seyram-tamakloe/12828
-etbu,East Texas Baptist,LaDavian Red,39,LB,So.,"Houston, TX",Elkins,,,,https://goetbutigers.com/sports/football/roster/ladavian-red/12815
-etbu,East Texas Baptist,Jonah Greely,40,TE,So.,"Monroe,LA",Wossman,Greely1Jonah,,manual,https://goetbutigers.com/sports/football/roster/jonah-greely/12769
-etbu,East Texas Baptist,David Red,42,TE,So.,"Houston,TX",Elkins,,,,https://goetbutigers.com/sports/football/roster/david-red/12814
-etbu,East Texas Baptist,Konnor Hanks,43,LB,Jr.,"Richmond, TX",Foster,,,,https://goetbutigers.com/sports/football/roster/konnor-hanks/12772
-etbu,East Texas Baptist,Mitchell White,47,K,Jr.,"Corinth, TX",Lake Dallas,,,,https://goetbutigers.com/sports/football/roster/mitchell-white/12837
-etbu,East Texas Baptist,Brysin Green,48,LB,So.,"Dallas, TX",Juan Seguin,,,,https://goetbutigers.com/sports/football/roster/brysin-green/12770
-etbu,East Texas Baptist,Caison Holley,51,DS,Jr.,"Laporte, TX",Laporte,Caisonh2025,Caison_holley,roster,https://goetbutigers.com/sports/football/roster/caison-holley/12776
-etbu,East Texas Baptist,Travis Palmer,53,DL,So.,"Marksville, LA",Marksville,,,,https://goetbutigers.com/sports/football/roster/travis-palmer/12808
-etbu,East Texas Baptist,Barron Tatum,54,DL,So.,"Dallas, TX",Mildred,,,,https://goetbutigers.com/sports/football/roster/barron-tatum/12829
-etbu,East Texas Baptist,Brayden Huber,57,DS,Sr.,"Frisco, TX",Legacy Christian Academcy,,,,https://goetbutigers.com/sports/football/roster/brayden-huber/12778
-etbu,East Texas Baptist,Ty Shannon,60,OL,Jr.,"Paris, TX",Prairiland,,,,https://goetbutigers.com/sports/football/roster/ty-shannon/12821
-etbu,East Texas Baptist,Chase Shaw-Mathis,62,OL,So.,"Fort Worth, TX",Martin,,,,https://goetbutigers.com/sports/football/roster/chase-shaw-mathis/12822
-etbu,East Texas Baptist,Joseph London,63,DL,Jr.,"Baton Rogue, LA",Woodlawn,,,,https://goetbutigers.com/sports/football/roster/joseph-london/12789
-etbu,East Texas Baptist,Kylin Manning,64,OL,So.,"La Porte, TX",La Porte,K_Manning4464,,manual,https://goetbutigers.com/sports/football/roster/kylin-manning/12794
-etbu,East Texas Baptist,Cade Forrest,65,OL,So.,"Huntington,TX",Huntington,,,,https://goetbutigers.com/sports/football/roster/cade-forrest/12766
-etbu,East Texas Baptist,Bryce Anderson,66,OL,Jr.,"Pearland, TX",Pearland,BryceAndersonOL,,manual,https://goetbutigers.com/sports/football/roster/bryce-anderson/12740
-etbu,East Texas Baptist,Nicholas Gardiner,67,DL,Sr.,"Port Arthur, TX",Port Neches-Groves,,,,https://goetbutigers.com/sports/football/roster/nicholas-gardiner/12768
-etbu,East Texas Baptist,Keith Newton,69,DL,So.,"Texarkana, TX",Liberty-Eylau,,,,https://goetbutigers.com/sports/football/roster/keith-newton/12804
-etbu,East Texas Baptist,Kehdrien Davis,70,OL,So.,"Lancaster, TX",Lancaster,,,,https://goetbutigers.com/sports/football/roster/kehdrien-davis/12761
-etbu,East Texas Baptist,Justin Kruger,72,OL,So.,"Huffman,TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/justin-kruger/12786
-etbu,East Texas Baptist,David Sargent,74,OL,So.,"New Braunfels,TX",New Braunfels,,,,https://goetbutigers.com/sports/football/roster/david-sargent/12819
-etbu,East Texas Baptist,Rashad Lynch,75,OL,So.,"Alto, TX",Alto,,,,https://goetbutigers.com/sports/football/roster/rashad-lynch/12791
-etbu,East Texas Baptist,Brody Swaim,76,OL,So.,"Des Arc, AR",Des Arc,,,,https://goetbutigers.com/sports/football/roster/brody-swaim/12827
-etbu,East Texas Baptist,Trusten Mallard-Foreman,78,OL,So.,"Tyler,TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/trusten-mallard-foreman/12793
-etbu,East Texas Baptist,Reginald Alexander,79,OL,Sr.,"Moreauville, LA",Avoyelles,,,,https://goetbutigers.com/sports/football/roster/reginald-alexander/12739
-etbu,East Texas Baptist,Cameron Carr,81,WR,Jr.,"Fort Worth, TX",Brewer,,,,https://goetbutigers.com/sports/football/roster/cameron-carr/12755
-etbu,East Texas Baptist,Jordan Jones,82,WR,So.,"Manvel, TX",Second Baptist,,,,https://goetbutigers.com/sports/football/roster/jordan-jones/12782
-etbu,East Texas Baptist,Jayden Edwards,83,WR,Jr.,"Kilgore, TX",Overton,,,,https://goetbutigers.com/sports/football/roster/jayden-edwards/12763
-etbu,East Texas Baptist,Christopher Moore,84,TE,So.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/christopher-moore/12800
-etbu,East Texas Baptist,Robert Owens,87,TE,So.,"Bastrop, LA",Beekman Charter,,,,https://goetbutigers.com/sports/football/roster/robert-owens/12806
-etbu,East Texas Baptist,Beres Owens,90,DL,Jr.,"Round Rock, TX",Round Rock,,,,https://goetbutigers.com/sports/football/roster/beres-owens/12805
-etbu,East Texas Baptist,Robert Bankston III,91,DL,So.,"East Bernard, TX",East Bernard,,,,https://goetbutigers.com/sports/football/roster/robert-bankston-iii/12743
-etbu,East Texas Baptist,Dillon Miller,93,DL,Sr.,"Midlothian, TX",Midlothian Heritage,,,,https://goetbutigers.com/sports/football/roster/dillon-miller/12799
-etbu,East Texas Baptist,Chance Bloodsaw,95,DL,Jr.,"Houston, TX",Lamar,Cbloodsaw1,,manual,https://goetbutigers.com/sports/football/roster/chance-bloodsaw/12746
-etbu,East Texas Baptist,"Jamaal Jackson, Jr.",96,DL,Jr.,"Duncanville, TX",Cedar Hill,,,,https://goetbutigers.com/sports/football/roster/jamaal-jackson-jr-/12779
-etbu,East Texas Baptist,Marcus Palmer,98,DL,Jr.,"Shreveport, LA",Woodlawn,,,,https://goetbutigers.com/sports/football/roster/marcus-palmer/12807
-etbu,East Texas Baptist,Angel Abimael,,FS,So.,"Lake Jackson,TX",Brazoswood,,,,https://goetbutigers.com/sports/football/roster/angel-abimael/12738
-etbu,East Texas Baptist,Derrian Anderson,,WR,So.,"Beaumont,TX",Beaumont United,,,,https://goetbutigers.com/sports/football/roster/derrian-anderson/12741
-etbu,East Texas Baptist,Ashton Arriaga,,RB,So.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/ashton-arriaga/12742
-etbu,East Texas Baptist,Kai Bonner,,FS,Jr.,"Humble, TX",Summer Creek,KaiBon_06,,manual,https://goetbutigers.com/sports/football/roster/kai-bonner/12747
-etbu,East Texas Baptist,Tristan Brooks,,WR,So.,"Maypearl,TX",Maypearl,,,,https://goetbutigers.com/sports/football/roster/tristan-brooks/12749
-etbu,East Texas Baptist,Anthony Brown,,WR,So.,"Hillsboro,TX",Hillsboro,,,,https://goetbutigers.com/sports/football/roster/anthony-brown/12750
-etbu,East Texas Baptist,Nickolas Buchanan,,WR,So.,"Desoto, TX",Lancaster,,,,https://goetbutigers.com/sports/football/roster/nickolas-buchanan/12751
-etbu,East Texas Baptist,Robert Burns,,WR,So.,"Dallas, TX",L.V Berkner,,,,https://goetbutigers.com/sports/football/roster/robert-burns/12752
-etbu,East Texas Baptist,Isaiah Bush,,RB,Jr.,"Marshall, TX",Marshall,,,,https://goetbutigers.com/sports/football/roster/isaiah-bush/12753
-etbu,East Texas Baptist,Tryston Canady,,FS,So.,"Crandall, TX",Crandall,,,,https://goetbutigers.com/sports/football/roster/tryston-canady/12754
-etbu,East Texas Baptist,Syncere Cleaver,,DL,So.,"Henderson, TX",West Rusk,,,,https://goetbutigers.com/sports/football/roster/syncere-cleaver/12756
-etbu,East Texas Baptist,Timothy Duncan,,WR,Sr.,"Georgetown, TX",East View,,,,https://goetbutigers.com/sports/football/roster/timothy-duncan/12762
-etbu,East Texas Baptist,Lane Fincher,,TE,So.,"Waxahachie,TX",Waxahachie,,,,https://goetbutigers.com/sports/football/roster/lane-fincher/12765
-etbu,East Texas Baptist,JaTari Harris,,FS,Jr.,"Deridder, TX",Deridder,Jatari_9,_.Jatari9,roster,https://goetbutigers.com/sports/football/roster/jatari-harris/12773
-etbu,East Texas Baptist,Ashton Henry,,WR,So.,"Beaumont,TX",Beaumont United,,,,https://goetbutigers.com/sports/football/roster/ashton-henry/12774
-etbu,East Texas Baptist,Rylee Holman,,WR,Jr.,"McKinney, TX",Lucas Christian Academy,,,,https://goetbutigers.com/sports/football/roster/rylee-holman/12777
-etbu,East Texas Baptist,Reginald Jones,,RB,So.,"Sanger, TX",Sanger,,,,https://goetbutigers.com/sports/football/roster/reginald-jones/12783
-etbu,East Texas Baptist,Ty Lindsey,,DL,Jr.,Jacksonville,Jacksonville,,,,https://goetbutigers.com/sports/football/roster/ty-lindsey/12787
-etbu,East Texas Baptist,Ashton Lynch,,TE,Jr.,"Lewisville, TX",Lewisville,,,,https://goetbutigers.com/sports/football/roster/ashton-lynch/12790
-etbu,East Texas Baptist,JaCory Maisonet,,WR,So.,"Sweeny, TX",Sweeny,,,,https://goetbutigers.com/sports/football/roster/jacory-maisonet/12792
-etbu,East Texas Baptist,Brandon Mays,,CB,So.,"Shreveport, LA",Captain Shreve,,,,https://goetbutigers.com/sports/football/roster/brandon-mays/12795
-etbu,East Texas Baptist,Ayson Mccray Jones,,RB,So.,"Paris, TX",Hebron,,,,https://goetbutigers.com/sports/football/roster/ayson-mccray-jones/12796
-etbu,East Texas Baptist,Andrew McKinney,,LB,So.,"Mansfield, TX",Mansfield,,,,https://goetbutigers.com/sports/football/roster/andrew-mckinney/12797
-etbu,East Texas Baptist,Justus McQuay,,WR,So.,"Tyler, TX",Grace Community,,,,https://goetbutigers.com/sports/football/roster/justus-mcquay/12798
-etbu,East Texas Baptist,Layton Morgan,,LB,Jr.,"Wills Point, TX",Boles,,,,https://goetbutigers.com/sports/football/roster/layton-morgan/12801
-etbu,East Texas Baptist,Braylen Patterson,,WR,So.,"Newton, TX",Newton,,,,https://goetbutigers.com/sports/football/roster/braylen-patterson/12809
-etbu,East Texas Baptist,Dajon Patterson,,WR,So.,"Houston, TX",Alief Elsik,,,,https://goetbutigers.com/sports/football/roster/dajon-patterson/12810
-etbu,East Texas Baptist,Anthony Poe,,WR,So.,"Richmond, TX",George Bush,,,,https://goetbutigers.com/sports/football/roster/anthony-poe/12811
-etbu,East Texas Baptist,Jonah Riordan,,WR,Jr.,"Tyler, TX",Chapel Hill,jonah_riordan,,manual,https://goetbutigers.com/sports/football/roster/jonah-riordan/12817
-etbu,East Texas Baptist,Kale Russell,,QB,So.,"Blessing,TX",Tidehaven,,,,https://goetbutigers.com/sports/football/roster/kale-russell/12818
-etbu,East Texas Baptist,Jesstin Starling,,RB,So.,"Henderson, TX",Henderson,,,,https://goetbutigers.com/sports/football/roster/jesstin-starling/12824
-etbu,East Texas Baptist,Marc Stephens,,LB,Jr.,"Killeen, TX",Robert M Shoemaker,ItsMarcJr,,manual,https://goetbutigers.com/sports/football/roster/marc-stephens/12825
-etbu,East Texas Baptist,Allen Thomas,,WR,So.,"Houston, TX",Second Baptist,,,,https://goetbutigers.com/sports/football/roster/allen-thomas/12830
-etbu,East Texas Baptist,Josiah Turner,,CB,So.,"Little Elm, TX",Frisco Panther Creek,,,,https://goetbutigers.com/sports/football/roster/josiah-turner/12833
-etbu,East Texas Baptist,Nicholas Vidrine,,QB,So.,"Monroe, LA",Ouachita Christian,,,,https://goetbutigers.com/sports/football/roster/nicholas-vidrine/12834
-etbu,East Texas Baptist,Millard Walters,,WR,Sr.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/millard-walters/12835
-etbu,East Texas Baptist,Samuuel Walters,,LB,So.,"Tyler, TX",All Saints Episcopal,,,,https://goetbutigers.com/sports/football/roster/samuuel-walters/12836
+etbu,East Texas Baptist,Kylevon Morrow,0,LB,Jr.,"Kaufman, TX",Kaufman,KylevonM,,manual,https://goetbutigers.com/sports/football/roster/kylevon-morrow/11740
+etbu,East Texas Baptist,EJ Stovall,1,WR,Sr.,"Houston, MS",Houston,ej_stovall,,manual,https://goetbutigers.com/sports/football/roster/ej-stovall/11762
+etbu,East Texas Baptist,Adrian Porter,2,LB,So.,"Manvel, TX",Iowa Colony,Porterjr2Jr,Thareal_.ap,manual,https://goetbutigers.com/sports/football/roster/adrian-porter/11746
+etbu,East Texas Baptist,Mason Stancliff,3,FS,Jr.,"Burleson, TX",Centennial,,,,https://goetbutigers.com/sports/football/roster/mason-stancliff/11760
+etbu,East Texas Baptist,Cole Confessore,4,CB,Jr.,"Burleson, TX",Centennial,Coleconfessore,c.confessore4,manual,https://goetbutigers.com/sports/football/roster/cole-confessore/11702
+etbu,East Texas Baptist,Paul Woodard,5,RB,Sr.,"Freeport, TX",Brazosport,,,,https://goetbutigers.com/sports/football/roster/paul-woodard/11783
+etbu,East Texas Baptist,Brandon Kennedy,6,WR,Fr.,"Waskom,TX",Elysian Fields,,,,https://goetbutigers.com/sports/football/roster/brandon-kennedy/12167
+etbu,East Texas Baptist,Torryan Hinton,7,CB,Jr.,"Port Arthur, TX",Port Neches-Groves,torryan_hinton,torryan.hinton,roster,https://goetbutigers.com/sports/football/roster/torryan-hinton/11718
+etbu,East Texas Baptist,Kyler Paul,8,WR,Sr.,"Patterson, LA",Patterson,,,,https://goetbutigers.com/sports/football/roster/kyler-paul/11744
+etbu,East Texas Baptist,Jack Crawford,9,QB,Sr.,"Hattiesburg, MS",Oak Grove,,,,https://goetbutigers.com/sports/football/roster/jack-crawford/12087
+etbu,East Texas Baptist,Colton Wilson,11,DE,Jr.,"Ennis, TX",Ennis,,,,https://goetbutigers.com/sports/football/roster/colton-wilson/11780
+etbu,East Texas Baptist,Shai Markajani,12,QB,So.,"San Antonio, TX",Roosevelt,ShaiMarkajani_,,manual,https://goetbutigers.com/sports/football/roster/shai-markajani/11731
+etbu,East Texas Baptist,Carson French,13,WR,So.,"Canton, TX",Canton,Carso_French1,carfrench12,roster,https://goetbutigers.com/sports/football/roster/carson-french/11711
+etbu,East Texas Baptist,Kemaur Johnson,14,FS,So.,"Dallas, TX",North Mesquite,Bihh_Kj,,manual,https://goetbutigers.com/sports/football/roster/kemaur-johnson/11726
+etbu,East Texas Baptist,Jaylen Spriggs,15,QB,Sr.,"Fort Worth, TX",All Saints Episcopal,,,,https://goetbutigers.com/sports/football/roster/jaylen-spriggs/11759
+etbu,East Texas Baptist,Warren Bowman,16,WR,Fr.,Coushatta. LA,Red River,,,,https://goetbutigers.com/sports/football/roster/warren-bowman/12053
+etbu,East Texas Baptist,Jalen Wilridge,17,FS,Fr.,"Houston,TX",Humble,,,,https://goetbutigers.com/sports/football/roster/jalen-wilridge/12109
+etbu,East Texas Baptist,Rayvon Sauls,18,LB,Fr.,"Humble, TX",Atascocita,Raythegoat6,,manual,https://goetbutigers.com/sports/football/roster/rayvon-sauls/12066
+etbu,East Texas Baptist,Dakarion Judge,19,WR,Sr.,"Orange,TX",West Orange Stark,dakarion10judge,,manual,https://goetbutigers.com/sports/football/roster/dakarion-judge/12164
+etbu,East Texas Baptist,JaMichael Cooper,20,RB,Jr.,"Tyler, TX",Tyler,4Jmikeee,,manual,https://goetbutigers.com/sports/football/roster/jamichael-cooper/12086
+etbu,East Texas Baptist,Montrevian Cushionberry,21,CB,So.,"Fort Worth, TX",Burleson,MontrevianC,Forevertretre,roster,https://goetbutigers.com/sports/football/roster/montrevian-cushionberry/11703
+etbu,East Texas Baptist,Joe Stroman,22,FS,So.,"Atlanta, TX",Atlanta,,,,https://goetbutigers.com/sports/football/roster/joe-stroman/11763
+etbu,East Texas Baptist,Dayshun Reese,23,RB,So.,"Dallas, TX",Cedar Hill,,,,https://goetbutigers.com/sports/football/roster/dayshun-reese/11748
+etbu,East Texas Baptist,Bryson Linnear,24,RB,So.,"Waxahachie, TX",Waxahachie,BrysonLinnear,,manual,https://goetbutigers.com/sports/football/roster/bryson-linnear/11728
+etbu,East Texas Baptist,Jakylon Thomas,25,CB,Fr.,"Breaux Bridge, LA",Breaux Bridge,,,,https://goetbutigers.com/sports/football/roster/jakylon-thomas/12094
+etbu,East Texas Baptist,Jayden Barnes,26,CB,Fr.,"Conroe, TX",Oak Ridge,,,,https://goetbutigers.com/sports/football/roster/jayden-barnes/12051
+etbu,East Texas Baptist,Kyreon Prier,27,CB,So.,"Marksville, LA",Marksville,,,,https://goetbutigers.com/sports/football/roster/kyreon-prier/11747
+etbu,East Texas Baptist,Lemahjae Collins,28,FS,Fr.,"Crandall, Tx",Crandall,,,,https://goetbutigers.com/sports/football/roster/lemahjae-collins/12083
+etbu,East Texas Baptist,Jeffery Tilloston,29,CB,Fr.,"Houston, TX",Humble,,,,https://goetbutigers.com/sports/football/roster/jeffery-tilloston/12095
+etbu,East Texas Baptist,Rhys Groom,30,FS,Fr.,"Athens,TX",Athens,,,,https://goetbutigers.com/sports/football/roster/rhys-groom/12111
+etbu,East Texas Baptist,Christian Erb,31,LB,Fr.,"Huffman,TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/christian-erb/12098
+etbu,East Texas Baptist,Toby White,32,LB,Fr.,"Huffman, TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/toby-white/12106
+etbu,East Texas Baptist,Tyresse Barnes,33,RB,So.,"La Porte, TX",La Porte,BarnesTyresse,tyressebarness,roster,https://goetbutigers.com/sports/football/roster/tyresse-barnes/11692
+etbu,East Texas Baptist,Brandon Thomas,35,LB,Sr.,"Midlothian, TX",Midlothian Heritage,,,,https://goetbutigers.com/sports/football/roster/brandon-thomas/11766
+etbu,East Texas Baptist,Javonte Motley,36,FS,Fr.,"Glenn Heights, TX",Red Oak,Motley__6,,manual,https://goetbutigers.com/sports/football/roster/javonte-motley/12040
+etbu,East Texas Baptist,Kylan Smart,37,FS,Fr.,"Carrollton, TX",Hebron,,,,https://goetbutigers.com/sports/football/roster/kylan-smart/12069
+etbu,East Texas Baptist,Seyram Tamakloe,38,LB,So.,"Dallas, TX",Richardson,,,,https://goetbutigers.com/sports/football/roster/seyram-tamakloe/11765
+etbu,East Texas Baptist,LaDavian Red,39,LB,Fr.,"Houston, TX",Elkins,,,,https://goetbutigers.com/sports/football/roster/ladavian-red/12059
+etbu,East Texas Baptist,Jonah Greely,40,TE,Fr.,"Monroe,LA",Wossman,Greely1Jonah,,manual,https://goetbutigers.com/sports/football/roster/jonah-greely/12107
+etbu,East Texas Baptist,David Red,42,TE,Fr.,"Houston,TX",Elkins,,,,https://goetbutigers.com/sports/football/roster/david-red/12058
+etbu,East Texas Baptist,Konnor Hanks,43,LB,So.,"Richmond, TX",Foster,,,,https://goetbutigers.com/sports/football/roster/konnor-hanks/11714
+etbu,East Texas Baptist,Cassidi Smith,44,LB,Sr.,"Jennings, LA",Lafayette Christian Academy,CassidiSmithLA,,manual,https://goetbutigers.com/sports/football/roster/cassidi-smith/11755
+etbu,East Texas Baptist,Aidan Hernandez,45,P,Sr.,"Linden, TX",Linden-Kildare,,,,https://goetbutigers.com/sports/football/roster/aidan-hernandez/11717
+etbu,East Texas Baptist,Pedro Cavazos,46,K,Sr.,"Needville, TX",Needville,,,,https://goetbutigers.com/sports/football/roster/pedro-cavazos/11701
+etbu,East Texas Baptist,Mitchell White,47,K,So.,"Corinth, TX",Lake Dallas,,,,https://goetbutigers.com/sports/football/roster/mitchell-white/11778
+etbu,East Texas Baptist,Brysin Green,48,LB,Fr.,"Dallas, TX",Juan Seguin,,,,https://goetbutigers.com/sports/football/roster/brysin-green/12110
+etbu,East Texas Baptist,Caison Holley,51,DS,So.,"Laporte, TX",Laporte,Caisonh2025,Caison_holley,roster,https://goetbutigers.com/sports/football/roster/caison-holley/11719
+etbu,East Texas Baptist,Travis Palmer,53,DL,Fr.,"Marksville, LA",Marksville,,,,https://goetbutigers.com/sports/football/roster/travis-palmer/12613
+etbu,East Texas Baptist,Barron Tatum,54,DL,Fr.,"Dallas, TX",Mildred,,,,https://goetbutigers.com/sports/football/roster/barron-tatum/12084
+etbu,East Texas Baptist,Elijah Mankins,55,OL,Sr.,"Midlothian, TX",Midlothian Heritage,Elijahmankins5,,manual,https://goetbutigers.com/sports/football/roster/elijah-mankins/11730
+etbu,East Texas Baptist,Travis Mason,56,OL,Sr.,"Colleyville, TX",Grapevine,,,,https://goetbutigers.com/sports/football/roster/travis-mason/11733
+etbu,East Texas Baptist,Brayden Huber,57,DS,Jr.,"Frisco, TX",Legacy Christian Academcy,,,,https://goetbutigers.com/sports/football/roster/brayden-huber/11720
+etbu,East Texas Baptist,Ty Shannon,60,OL,So.,"Paris, TX",Prairiland,,,,https://goetbutigers.com/sports/football/roster/ty-shannon/11752
+etbu,East Texas Baptist,Chase Shaw-Mathis,62,OL,Fr.,"Fort Worth, TX",Martin,,,,https://goetbutigers.com/sports/football/roster/chase-shaw-mathis/12068
+etbu,East Texas Baptist,Joseph London,63,DL,So.,"Baton Rogue, LA",Woodlawn,,,,https://goetbutigers.com/sports/football/roster/joseph-london/12612
+etbu,East Texas Baptist,Kylin Manning,64,OL,Fr.,"La Porte, TX",La Porte,K_Manning4464,,manual,https://goetbutigers.com/sports/football/roster/kylin-manning/12032
+etbu,East Texas Baptist,Cade Forrest,65,OL,Fr.,"Huntington,TX",Huntington,,,,https://goetbutigers.com/sports/football/roster/cade-forrest/12101
+etbu,East Texas Baptist,Bryce Anderson,66,OL,So.,"Pearland, TX",Pearland,BryceAndersonOL,,manual,https://goetbutigers.com/sports/football/roster/bryce-anderson/11690
+etbu,East Texas Baptist,Nicholas Gardiner,67,DL,Jr.,"Port Arthur, TX",Port Neches-Groves,,,,https://goetbutigers.com/sports/football/roster/nicholas-gardiner/12103
+etbu,East Texas Baptist,Josiah Johnson,68,OL,So.,"Houston, TX",Manvel,,,,https://goetbutigers.com/sports/football/roster/josiah-johnson/11725
+etbu,East Texas Baptist,Keith Newton,69,DL,Fr.,"Texarkana, TX",Liberty-Eylau,,,,https://goetbutigers.com/sports/football/roster/keith-newton/12042
+etbu,East Texas Baptist,Kehdrien Davis,70,OL,Fr.,"Lancaster, TX",Lancaster,,,,https://goetbutigers.com/sports/football/roster/kehdrien-davis/12088
+etbu,East Texas Baptist,Devon Jolly,71,OL,Sr.,"Grand Prairie, TX",Mansfield Timberview,,,,https://goetbutigers.com/sports/football/roster/devon-jolly/11727
+etbu,East Texas Baptist,Justin Kruger,72,OL,Fr.,"Huffman,TX",Hargrave,,,,https://goetbutigers.com/sports/football/roster/justin-kruger/12169
+etbu,East Texas Baptist,Destin Smith,73,OL,Sr.,"Patterson, LA",Patterson,,,,https://goetbutigers.com/sports/football/roster/destin-smith/11756
+etbu,East Texas Baptist,David Sargent,74,OL,Fr.,"New Braunfels,TX",New Braunfels,,,,https://goetbutigers.com/sports/football/roster/david-sargent/12064
+etbu,East Texas Baptist,Rashad Lynch,75,OL,Fr.,"Alto, TX",Alto,,,,https://goetbutigers.com/sports/football/roster/rashad-lynch/12029
+etbu,East Texas Baptist,Brody Swaim,76,OL,Fr.,"Des Arc, AR",Des Arc,,,,https://goetbutigers.com/sports/football/roster/brody-swaim/12078
+etbu,East Texas Baptist,Trusten Mallard-Foreman,78,OL,Fr.,"Tyler,TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/trusten-mallard-foreman/12031
+etbu,East Texas Baptist,Reginald Alexander,79,OL,Jr.,"Moreauville, LA",Avoyelles,,,,https://goetbutigers.com/sports/football/roster/reginald-alexander/12024
+etbu,East Texas Baptist,Austin Berry,80,WR,Jr.,"Henderson, TX",Beckville,,,,https://goetbutigers.com/sports/football/roster/austin-berry/11693
+etbu,East Texas Baptist,Cameron Carr,81,WR,So.,"Fort Worth, TX",Brewer,,,,https://goetbutigers.com/sports/football/roster/cameron-carr/11699
+etbu,East Texas Baptist,Jordan Jones,82,WR,Fr.,"Manvel, TX",Second Baptist,,,,https://goetbutigers.com/sports/football/roster/jordan-jones/12161
+etbu,East Texas Baptist,Jayden Edwards,83,WR,So.,"Kilgore, TX",Overton,,,,https://goetbutigers.com/sports/football/roster/jayden-edwards/11707
+etbu,East Texas Baptist,Christopher Moore,84,TE,Fr.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/christopher-moore/12039
+etbu,East Texas Baptist,Robert Owens,87,TE,Fr.,"Bastrop, LA",Beekman Charter,,,,https://goetbutigers.com/sports/football/roster/robert-owens/12044
+etbu,East Texas Baptist,Vontez Martin,88,WR,Sr.,"Killeen, TX",Shoemaker,,,,https://goetbutigers.com/sports/football/roster/vontez-martin/11732
+etbu,East Texas Baptist,Beres Owens,90,DL,So.,"Round Rock, TX",Round Rock,,,,https://goetbutigers.com/sports/football/roster/beres-owens/11743
+etbu,East Texas Baptist,Robert Bankston III,91,DL,Fr.,"East Bernard, TX",East Bernard,,,,https://goetbutigers.com/sports/football/roster/robert-bankston-iii/12046
+etbu,East Texas Baptist,Dillon Miller,93,DL,Jr.,"Midlothian, TX",Midlothian Heritage,,,,https://goetbutigers.com/sports/football/roster/dillon-miller/11736
+etbu,East Texas Baptist,Chance Bloodsaw,95,DL,So.,"Houston, TX",Lamar,Cbloodsaw1,,manual,https://goetbutigers.com/sports/football/roster/chance-bloodsaw/11694
+etbu,East Texas Baptist,"Jamaal Jackson, Jr.",96,DL,So.,"Duncanville, TX",Cedar Hill,,,,https://goetbutigers.com/sports/football/roster/jamaal-jackson-jr-/11721
+etbu,East Texas Baptist,Marcus Palmer,98,DL,So.,"Shreveport, LA",Woodlawn,,,,https://goetbutigers.com/sports/football/roster/marcus-palmer/12047
+etbu,East Texas Baptist,Josiah Dawsey,99,DL,Sr.,"Webster, TX",Clear Creek,,,,https://goetbutigers.com/sports/football/roster/josiah-dawsey/11704
+etbu,East Texas Baptist,Angel Abimael,,FS,Fr.,"Lake Jackson,TX",Brazoswood,,,,https://goetbutigers.com/sports/football/roster/angel-abimael/12041
+etbu,East Texas Baptist,Derrian Anderson,,WR,Fr.,"Beaumont,TX",Beaumont United,,,,https://goetbutigers.com/sports/football/roster/derrian-anderson/12025
+etbu,East Texas Baptist,Ashton Arriaga,,RB,Fr.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/ashton-arriaga/12045
+etbu,East Texas Baptist,Kai Bonner,,FS,So.,"Humble, TX",Summer Creek,KaiBon_06,,manual,https://goetbutigers.com/sports/football/roster/kai-bonner/11695
+etbu,East Texas Baptist,Lorenzo Bridges,,TE,Fr.,"Katy, TX",Morton Ranch,,,,https://goetbutigers.com/sports/football/roster/lorenzo-bridges/12054
+etbu,East Texas Baptist,Tristan Brooks,,WR,Fr.,"Maypearl,TX",Maypearl,,,,https://goetbutigers.com/sports/football/roster/tristan-brooks/12057
+etbu,East Texas Baptist,Anthony Brown,,WR,Fr.,"Hillsboro,TX",Hillsboro,,,,https://goetbutigers.com/sports/football/roster/anthony-brown/12070
+etbu,East Texas Baptist,Nickolas Buchanan,,WR,Fr.,"Desoto, TX",Lancaster,,,,https://goetbutigers.com/sports/football/roster/nickolas-buchanan/12073
+etbu,East Texas Baptist,Robert Burns,,WR,Fr.,"Dallas, TX",L.V Berkner,,,,https://goetbutigers.com/sports/football/roster/robert-burns/12075
+etbu,East Texas Baptist,Isaiah Bush,,RB,So.,"Marshall, TX",Marshall,,,,https://goetbutigers.com/sports/football/roster/isaiah-bush/11698
+etbu,East Texas Baptist,Tryston Canady,,FS,Fr.,"Crandall, TX",Crandall,,,,https://goetbutigers.com/sports/football/roster/tryston-canady/12614
+etbu,East Texas Baptist,Syncere Cleaver,,DL,Fr.,"Henderson, TX",West Rusk,,,,https://goetbutigers.com/sports/football/roster/syncere-cleaver/12081
+etbu,East Texas Baptist,Timothy Duncan,,WR,Jr.,"Georgetown, TX",East View,,,,https://goetbutigers.com/sports/football/roster/timothy-duncan/12093
+etbu,East Texas Baptist,Nate Espy,,LB,Rs.,"Waskom,TX",Waskom,,,,https://goetbutigers.com/sports/football/roster/nate-espy/12615
+etbu,East Texas Baptist,Christian Felder,,WR,Sr.,"Spring, TX",Legacy SSS,,Christian.kire,roster,https://goetbutigers.com/sports/football/roster/christian-felder/11709
+etbu,East Texas Baptist,Lane Fincher,,TE,Fr.,"Waxahachie,TX",Waxahachie,,,,https://goetbutigers.com/sports/football/roster/lane-fincher/12100
+etbu,East Texas Baptist,JaTari Harris,,FS,So.,"Deridder, TX",Deridder,Jatari_9,_.Jatari9,roster,https://goetbutigers.com/sports/football/roster/jatari-harris/11716
+etbu,East Texas Baptist,Ashton Henry,,WR,Fr.,"Beaumont,TX",Beaumont United,,,,https://goetbutigers.com/sports/football/roster/ashton-henry/12155
+etbu,East Texas Baptist,Rylee Holman,,WR,So.,"McKinney, TX",Lucas Christian Academy,,,,https://goetbutigers.com/sports/football/roster/rylee-holman/12158
+etbu,East Texas Baptist,Reginald Jones,,RB,Fr.,"Sanger, TX",Sanger,,,,https://goetbutigers.com/sports/football/roster/reginald-jones/12163
+etbu,East Texas Baptist,Ty Lindsey,,DL,So.,Jacksonville,Jacksonville,,,,https://goetbutigers.com/sports/football/roster/ty-lindsey/12027
+etbu,East Texas Baptist,Ashton Lynch,,TE,So.,"Lewisville, TX",Lewisville,,,,https://goetbutigers.com/sports/football/roster/ashton-lynch/11729
+etbu,East Texas Baptist,JaCory Maisonet,,WR,Fr.,"Sweeny, TX",Sweeny,,,,https://goetbutigers.com/sports/football/roster/jacory-maisonet/12030
+etbu,East Texas Baptist,Brandon Mays,,CB,Fr.,"Shreveport, LA",Captain Shreve,,,,https://goetbutigers.com/sports/football/roster/brandon-mays/12034
+etbu,East Texas Baptist,Ayson Mccray Jones,,RB,Fr.,"Paris, TX",Hebron,,,,https://goetbutigers.com/sports/football/roster/ayson-mccray-jones/12036
+etbu,East Texas Baptist,Andrew McKinney,,LB,Fr.,"Mansfield, TX",Mansfield,,,,https://goetbutigers.com/sports/football/roster/andrew-mckinney/12037
+etbu,East Texas Baptist,Justus McQuay,,WR,Fr.,"Tyler, TX",Grace Community,,,,https://goetbutigers.com/sports/football/roster/justus-mcquay/12038
+etbu,East Texas Baptist,Layton Morgan,,LB,So.,"Wills Point, TX",Boles,,,,https://goetbutigers.com/sports/football/roster/layton-morgan/11739
+etbu,East Texas Baptist,Braylen Patterson,,WR,Fr.,"Newton, TX",Newton,,,,https://goetbutigers.com/sports/football/roster/braylen-patterson/12049
+etbu,East Texas Baptist,Dajon Patterson,,WR,Fr.,"Houston, TX",Alief Elsik,,,,https://goetbutigers.com/sports/football/roster/dajon-patterson/12050
+etbu,East Texas Baptist,Anthony Poe,,WR,Fr.,"Richmond, TX",George Bush,,,,https://goetbutigers.com/sports/football/roster/anthony-poe/12056
+etbu,East Texas Baptist,Jonah Riordan,,WR,So.,"Tyler, TX",Chapel Hill,jonah_riordan,,manual,https://goetbutigers.com/sports/football/roster/jonah-riordan/11749
+etbu,East Texas Baptist,Kale Russell,,QB,Fr.,"Blessing,TX",Tidehaven,,,,https://goetbutigers.com/sports/football/roster/kale-russell/12063
+etbu,East Texas Baptist,Jesstin Starling,,RB,Fr.,"Henderson, TX",Henderson,,,,https://goetbutigers.com/sports/football/roster/jesstin-starling/12076
+etbu,East Texas Baptist,Marc Stephens,,LB,So.,"Killeen, TX",Robert M Shoemaker,ItsMarcJr,,manual,https://goetbutigers.com/sports/football/roster/marc-stephens/11761
+etbu,East Texas Baptist,Allen Thomas,,WR,Fr.,"Houston, TX",Second Baptist,,,,https://goetbutigers.com/sports/football/roster/allen-thomas/12085
+etbu,East Texas Baptist,Josiah Turner,,CB,Fr.,"Little Elm, TX",Frisco Panther Creek,,,,https://goetbutigers.com/sports/football/roster/josiah-turner/12097
+etbu,East Texas Baptist,Nicholas Vidrine,,QB,Fr.,"Monroe, LA",Ouachita Christian,,,,https://goetbutigers.com/sports/football/roster/nicholas-vidrine/12099
+etbu,East Texas Baptist,Millard Walters,,WR,Jr.,"Tyler, TX",Tyler,,,,https://goetbutigers.com/sports/football/roster/millard-walters/12619
+etbu,East Texas Baptist,Samuuel Walters,,LB,Fr.,"Tyler, TX",All Saints Episcopal,,,,https://goetbutigers.com/sports/football/roster/samuuel-walters/12616
 mcm,McMurry,Noah Hatcher,0,DB,R-Jr.,"Abilene, TX",Abilene HS,,,,https://mcmurrysports.com/sports/football/roster/noah-hatcher/10845
 mcm,McMurry,Tedrick Williams,0,RB,R-Jr.,"Dallas, TX",South Oak Cliff HS,,,,https://mcmurrysports.com/sports/football/roster/tedrick-williams/10907
 mcm,McMurry,Thomas Chandler,1,WR,Sr.,"Waco, TX",Waco HS,,,,https://mcmurrysports.com/sports/football/roster/thomas-chandler/10835
@@ -803,3 +825,137 @@ mcm,McMurry,Maurice McNary,,DB,Fr.,"Monahans, TX",Monahans HS,,,,https://mcmurry
 mcm,McMurry,Zion McPhee,,RB,Fr.,"Venus, TX",Venus HS,,,,https://mcmurrysports.com/sports/football/roster/zion-mcphee/10941
 mcm,McMurry,Hayden Parker,,LB,Fr.,"Anson, TX",Anson HS,,,,https://mcmurrysports.com/sports/football/roster/hayden-parker/11148
 mcm,McMurry,Mateo Roberson,,RB,Fr.,"Wolfforth, TX",Frenship HS,,,,https://mcmurrysports.com/sports/football/roster/mateo-roberson/10948
+su,Schreiner,Isaac Ponce,1,QB,Jr.,"Brazoswood, TX",Brazoswood HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/ponce_isaac_wgmn
+su,Schreiner,Braylen South,1,CB,Fr.,"Lake Charles, LA",Eisenhower HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/south_braylen_rtan
+su,Schreiner,Gibby Alvarado,2,QB,Fr.,"San Antonio, TX",Holy Cross HS/Texas Lutheran University,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/alverado_gibby_39dl
+su,Schreiner,Ethan Collida,3,WR,Jr.,"San Antonio, TX",Brandeis HS/ Hardin Simmons,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/collida_ethan_f2k2
+su,Schreiner,Tristan Wilson,3,ILB,Fr.,"Corpus Christi, TX",Flour Bluff HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/wilson_tristan_426q
+su,Schreiner,President Calamaco,4,WR,Fr.,"Kerrville, TX",Tivy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/calamaco_president_0jqp
+su,Schreiner,Travis Johnson,4,OLB,Fr.,"Missouri City, TX",Episcopal HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/johnson_travis_6ms8
+su,Schreiner,Vamaur Johnson,5,DE,So.,"Katy, TX",Paetow HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/johnson_vamaur_avpc
+su,Schreiner,Joseph Leal,5,WR,Fr.,"Weslaco,TX",Weslaco HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/leal_joseph_8e89
+su,Schreiner,Mar'kel Ford,6,WR,So.,"San Antonio, TX",Wagner HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/ford_mar-kel_qhpg
+su,Schreiner,Derrick Gray,7,WR,So.,"Corpus Christi, TX",Veterans Memorial HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/gray_derrick_1r2a
+su,Schreiner,Casen Warren,7,CB,Fr.,"Houston, TX",Cypress Falls HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/warren_casen_l5sv
+su,Schreiner,Christian Lora,8,RB,So.,"Kingwood, TX",Kingwood Park HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/lora_christian_ie0r
+su,Schreiner,Markhas Rose,8,DL,So.,"Harper, TX",Harper HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/rose_markhas_luyl
+su,Schreiner,Luke Burkhalter,9,OLB,Fr.,"Lumberton, TX",Lumberton HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/burkhalter_luke_x25i
+su,Schreiner,Ezra Morgan,9,QB,So.,"Luling, TX",Texas Virtual Academy,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/morgan_ezra_eq9q
+su,Schreiner,Vincent Reyes,10,ILB,So.,"Pearland, TX",Shadow Creek HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/reyes_vincent_4c6w
+su,Schreiner,Will Spaulding,10,RB,So.,"Somerset, TX",Somerset HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/spaulding_robert_exqm
+su,Schreiner,Jacari Killingsworth,11,QB,Jr.,"Round Rock, TX",Cedar Ridge HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/killingsworth_maurice_1cmp
+su,Schreiner,Caleb Sosa,11,DE,So.,"Spring Branch, TX",Smithson Valley HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/sosa_caleb_ppti
+su,Schreiner,Davis Holladay,12,DB,Fr.,"Frankston, TX",Frankston HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/holladay_davis_a0pb
+su,Schreiner,Major Luna,12,QB,Fr.,"Poth, TX",Poth HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/luna_major_6wiv
+su,Schreiner,Carson Jones,13,WR,So.,"Kerrville, TX",Tivy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/jones_carson_0gfc
+su,Schreiner,Marcus Troy,13,DB,Fr.,"San Antonio, TX",Seguin HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/troy_marcus_hwir
+su,Schreiner,Darren Hurtado,14,DE,Fr.,"Coleman, TX",Coleman HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/hurtado_darren_4mn8
+su,Schreiner,Re Char Johnson,14,OLB,Fr.,"Houston, TX",Davis HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/johnson_re_char_6o6a
+su,Schreiner,Maxwell Smith,14,QB,So.,"Centerville, TX",Centerville HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/smith_maxwell_cf8d
+su,Schreiner,Gabriel Collins,15,DB,Fr.,"Houston, TX",Cypress Falls HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/collins_gabriel_rv37
+su,Schreiner,Dominic Davis,15,DE,Fr.,"Azle, TX",Jarvis HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/davis_dominic_de6c
+su,Schreiner,Cade Jones,15,WR,So.,"Kerrville, TX",Tivy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/jones_cade_pa04
+su,Schreiner,Brady Criswell,16,DB,So.,"Shallowater, TX",Shallowater HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/criswell_brady_csi1
+su,Schreiner,Xaiver Gonzalez,16,QB,Fr.,"Castroville, TX",Medina Valley HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/gonzalez_xaiver_74xy
+su,Schreiner,Cameron Floyd,17,DB,Fr.,"Paris, TX",Paris HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/floyd_cameron_haka
+su,Schreiner,JD Linnstaedter,17,QB,Fr.,"Montgomery, TX",Legacy Prep Christian Academy,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/linnstaedter_james_th6e
+su,Schreiner,Alexander Manning,18,QB,Fr.,"Corpus Christi, TX",London HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/manning_alexander_uvf8
+su,Schreiner,Bryce Warren,18,K,So.,"Victoria, TX",Industrial HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/warren_bryce_7yre
+su,Schreiner,Devonte Mckenzie,19,DE,So.,"La Grange, TX",La Grange HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/mckenzie_devonte_2175
+su,Schreiner,Isaac Torres,19,WR,So.,"Van Ormy, TX",Southwest Legacy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/torres_isaac_85p3
+su,Schreiner,Benjamin Hatcher,20,WR,Fr.,"Austin, TX",Anderson HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/hatcher_benjamin_xvd2
+su,Schreiner,John Medaris,20,CB,So.,"Dallas, TX",Bishop Lynch HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/medaris_john_rn3r
+su,Schreiner,Major Holland,21,DB,So.,"Corpus Christi, TX",King HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/holland_major_k92j
+su,Schreiner,Tylor Simpson,21,RB,So.,"Corpus Christi, TX",Flour Bluff HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/simpson_tylor_h7go
+su,Schreiner,Nicholas Hall,22,WR,So.,"San Antonio, TX",Holy Cross San Antonio,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/hall_nicholas_h19d
+su,Schreiner,Andrew Henley,22,ILB,Fr.,"Victoria, TX",Victoria West HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/henley_andrew_b2pk
+su,Schreiner,Zakary Blanchard,23,DB,Fr.,"Beaumont, TX",West Brook HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/blanchard_zakary_q3ip
+su,Schreiner,Domynik Vasquez,23,RB,So.,"Kerrville, TX",Tivy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/vasquez_domynik_w8zd
+su,Schreiner,Nicholas Hayes,24,CB,Fr.,"San Antonio, TX",Cornerstone Christian,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/hayes_nicholas_j1av
+su,Schreiner,Jason Ortiz,24,RB,Fr.,"Leander, TX",Glenn HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/ortiz_jason_hjx4
+su,Schreiner,Marcus Potts,24,OLB,Fr.,"Houston, TX",Eisenhower HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/potts_marcus_175v
+su,Schreiner,Tyler Gilmore,25,RB,Fr.,"Houston, TX",Morton Ranch HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/gilmore_tyler_ekl7
+su,Schreiner,Colby Morgan,25,DB,Fr.,"Dayton, TX",Barbers Hill HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/morgan_colby_vn43
+su,Schreiner,Julian Johnson,26,WR; DB,Fr.,"Corpus Christi, TX",Flour Bluff HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/tijerina_julian_qamf
+su,Schreiner,Jameriest Williams,26,CB,Fr.,"Garland, TX",Garland HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/williams_jamriest_mwg5
+su,Schreiner,Devin Eure,27,DB,Jr.,"Quakertown, PA",Quakertown Community HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/eure_devin_sxly
+su,Schreiner,Aiden Martinez,27,RB,Fr.,"Agua Dulce, TX",Agua Dulce HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/martinez_aiden_ys9l
+su,Schreiner,Peyton Lopez,28,RB,Fr.,"Burnet, TX",Burnet HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/lopez_peyton_e3tb
+su,Schreiner,Bubba Medrano,28,CB,Fr.,"Harlingen, TX",Harlingen HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/medrano_derek_bdm3
+su,Schreiner,Sebastian Perez,29,Kicker,Fr.,"Katy, TX",Katy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/perez_sebastian_lnvl
+su,Schreiner,Marcos Salas,29,RB,Fr.,"Kenedy, TX",Kenedy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/salas_marcos_76au
+su,Schreiner,Peculiar Henry,30,ILB,Fr.,"Mansfield, TX",Mansfield Lake Ridge HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/henry_peculiar_gwru
+su,Schreiner,Jaydon Hallock,31,CB,Fr.,"Heath, TX",Richardson HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/hallock_jaydon_crfz
+su,Schreiner,Kaden Williams,32,DB; CB,Fr.,"Conroe, TX",Conroe HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/williams_kaden_ukua
+su,Schreiner,Corin Ramesar,33,Kicker,Fr.,"Belton, TX",Belton HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/ramesar_corin_ctzb
+su,Schreiner,Aidan Varwig,33,RB,So.,"Kerrville, TX",McPherson College,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/varwig_aidan_tx4g
+su,Schreiner,Cole Hirsch,34,TE,So.,"San Antonio, TX",Steele HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/hirsch_cole_ikra
+su,Schreiner,Isahia Hinds,37,WR,Fr.,"San Antonio, TX",South San Antonio HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/hinds_isahia_c20r
+su,Schreiner,Cedrick Jones,37,CB,Fr.,"Silsbee, TX",Silsbee HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/jones_cedrick_s14g
+su,Schreiner,Luke Silguero,38,LS,Fr.,"Cedar Park, TX",Cedar Park HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/silguero_luke_qvuk
+su,Schreiner,Traey Alvarado,39,RB,Fr.,"Rockport, TX",Rockport-Fulton HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/alvarado_traey_ymci
+su,Schreiner,Theodis Fields,40,RB,Fr.,"Katy, TX",Cypress Lakes HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/fields_theodis_x7qp
+su,Schreiner,Wyatt Porowski,40,ILB; OLB,Fr.,"Cedar Park, TX",Vista Ridge HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/porowski_wyatt_7iek
+su,Schreiner,Ellis Rodgers,41,DE,Fr.,"Spring, TX",Klein Collins HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/rodgers_ellis_2pf0
+su,Schreiner,Kenneth Peck Jr,42,DB,Fr.,"Mansfield, TX",South Grand Prairie HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/peck_jr_kenneth_yvhb
+su,Schreiner,Kolton Strey,43,OLB,Fr.,"Corpus Christi, TX",Flour Bluff HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/strey_kolton_x48i
+su,Schreiner,Christian Doiron,44,DE,So.,"Kingwood, TX",Kingwood HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/doiron_christian_uoi4
+su,Schreiner,Tobi Oladeinde,45,OLB,Fr.,"Richmond, TX",George Bush HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/oladeinde_oluwatobloba_qzsi
+su,Schreiner,Johnny Guajardo,46,LS,Fr.,"Katy, TX",Cypress Lakes HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/guajardo_johnny_ihur
+su,Schreiner,Ty Weaver,47,ILB,Fr.,"Robinson, TX",Robinson HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/weaver_ty_ilnq
+su,Schreiner,Julius Johnson,48,RB,So.,"San Antonio, TX",Sotomayor HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/johnson_julius_gi6t
+su,Schreiner,Orlando Martinez,48,ILB,Fr.,"Edinburg, TX",Edinburg HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/martinez_orlando_689x
+su,Schreiner,Mason Madtes,49,TE,Fr.,"San Antonio, TX",Roosevelt HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/madtes_mason_38wk
+su,Schreiner,Adrian Agbasoga,50,ILB,Fr.,"Leander, TX",Rouse HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/abasoga_adrian_l5dp
+su,Schreiner,Hayden Donovan,50,OL,Fr.,"Garland, TX",Garland HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/donovan_hayden_bh66
+su,Schreiner,Tory Iles,52,OL,Fr.,"Port Arthur, TX",Memorial HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/iles_tory_efto
+su,Schreiner,Ethan Jones,53,OL,So.,"Buda, TX",Hays HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/jones_ethan_mxw9
+su,Schreiner,Kaleb Gowens,54,OL,Fr.,"Dallas, TX",Lake Highlands HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/gowens_kaleb_arl4
+su,Schreiner,Luke Lorenzen,55,ILB,Fr.,"Johnson City, TX",Johnson City HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/lorenzen_luke_giut
+su,Schreiner,Dakota Marak,56,OL,Fr.,"Taylor, TX",Thrall HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/marak_dakota_x2ch
+su,Schreiner,Nicholas McPherson,56,DL,Fr.,"Kenedy, TX",Kenedy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/mcpherson_nicholas_nmx9
+su,Schreiner,Caden Lieck,58,DB,Fr.,"Spring Branch, TX",Smithson Valley HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/lieck_caden_c5vb
+su,Schreiner,Matthew Howard,59,OL,Fr.,"Corpus Christi, TX",Flour Bluff HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/howard_matthew_pxi0
+su,Schreiner,Logan Reed,60,OL,Fr.,"Rosenberg, TX",Dr. Thomas E. Randle HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/reed_logan_9hol
+su,Schreiner,David Bryson,61,OL,Fr.,"Katy, TX",Tompkins HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/bryson_david_9unb
+su,Schreiner,Kaleb Merchant,62,OL,So.,"Huntsville, TX",Huntsville HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/merchant_kaleb_5vb5
+su,Schreiner,Clint Glass,63,OL,Fr.,"San Antonio, TX",Smithson Valley HS/ Hardin Simmons,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/glass_clint_f15t
+su,Schreiner,Michael Torres,63,DL,So.,"Port Isabel, TX",Port Isabel HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/torres_michael_ysgb
+su,Schreiner,Alexander Vick,64,OL,Fr.,"Austin, TX",Dripping Springs HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/vick_alexander_k9ix
+su,Schreiner,Nathaniel Evans,65,OL,Fr.,"Bandera, TX",Bandera HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/evans_nathaniel_32pa
+su,Schreiner,Maximus Jackson,66,OL,Fr.,"Houston, TX",Davis HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/jackson_maximus_uj5c
+su,Schreiner,Logan Harman,67,OL,Fr.,"Pipe Creek, TX",Bandera HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/harmon_logan_su1o
+su,Schreiner,Evan Guardiola,68,OL,So.,"Pleasanton, TX",Pleasanton HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/guardiola_evan_6kxv
+su,Schreiner,Michael Gonzales,69,OL,Fr.,"Richmond, TX",George Ranch HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/gonzales_michael_hf2b
+su,Schreiner,Brandon Castenada,70,DL,Sr.,/ Northeastern State University,,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/castaneda_brandon_754p
+su,Schreiner,Layton Kopycinski,71,OL,Fr.,"Lake Jackson, TX",Brazoswood HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/kopycinski_layton_kec8
+su,Schreiner,Erik Sanchez,72,OL,Fr.,"Sealy, TX",Sealy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/sanchez_erik_g6wy
+su,Schreiner,Noah Jenkins,73,OL,Fr.,"Baytown, TX",Barbers Hill HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/jenkins_noah_akzd
+su,Schreiner,James McKinney,73,OL,Fr.,"Edgecliff Village, TX",Grace Preparatory Academy,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/mckinney_james_e1vl
+su,Schreiner,Omar Williams,74,OL,Fr.,"Cibolo, TX",Theodore Roosevelt HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/williams_omar_alel
+su,Schreiner,Talon Brengman,75,OL,Fr.,"Corpus Christi, TX",Flour Bluff HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/brengman_talon_2i20
+su,Schreiner,Jaquan Justice,76,OL,Fr.,"Killeen, TX",Ellison High School,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/justice_jaquan_d3j3
+su,Schreiner,Thor Bass,78,OL,Fr.,"Refugio, TX",Refugio HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/bass_thor_4q0x
+su,Schreiner,Mohamed Ndiaye,79,OL,Fr.,"San Angelo, TX",Texas Leadership Charter Academy,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/ndiaye_mohamed_pmfd
+su,Schreiner,Henry Hughes,80,TE/DE,Fr.,"League City, TX",Lutheran South Academy,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/hughes_henry_dqx6
+su,Schreiner,Alejandro Rodriguez,80,WR,Fr.,"San Antonio, TX",Southwest Legacy HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/rodriguez_alejandro_a44b
+su,Schreiner,Riley Conlee,81,LS,So.,/ Hardin Simmons University,,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/conlee_riley_294f
+su,Schreiner,Jett Flores,81,WR,Fr.,"Uvalde, TX",Uvalde HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/flores_jett_1oi9
+su,Schreiner,Isaiah Cathey,82,WR,Fr.,"Cibolo, TX",Steele HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/cathey_isaiah_sp05
+su,Schreiner,Cameron McGinnis,83,Kicker,Fr.,"Portland, TX",Gregory-Portland HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/mcginnis_cameron_7690
+su,Schreiner,Cash Myers,83,WR; DB,Fr.,"Austin, TX",St. Andrew's Episcopal School,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/meyers_matthew_x2f5
+su,Schreiner,DeMarcus Davis,84,WR,Fr.,"Leander, TX",Tom Glenn HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/davis_de-marcus_qici
+su,Schreiner,Jamari Klembara-Chilton,87,WR,Fr.,"San Antonio, TX",Harlan HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/klembara-chilton_jamari_jof8
+su,Schreiner,Malachi Brooks-Hoodye,88,DL,So.,"Beeville, TX",AC Jones HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/brooks-hoodye_malichi_6fx8
+su,Schreiner,Bryson Edmon,88,WR,Fr.,"Houston, TX",Westfield HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/edmond_bryson_apeh
+su,Schreiner,Shaun Evans,89,WR,Fr.,"San Antonio, TX",Brandeis HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/evans_shaun_2gen
+su,Schreiner,Jared Martinez,89,DE,Fr.,"Uvalde, TX",Uvalde HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/martinez_jared_5u3j
+su,Schreiner,Joaquin Martinez,90,DE,So.,"San Antonio, TX",Clark HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/martinez_joaquin_664q
+su,Schreiner,Ja'kiree Teal,92,ILB,Fr.,"Killeen, TX",C E Ellison HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/teal_ja-kiree_d1o7
+su,Schreiner,Dylan Daniels,93,DE,Fr.,"Pflugerville, TX",Pflugerville HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/daniels_dylan_2232
+su,Schreiner,Christopher Alva,94,OL,Fr.,"Ingram,TX",Tom Moore HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/alva_christopher_dg2u
+su,Schreiner,Lawrence Carter,95,DE,Fr.,Elm Mott,Connally HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/carter_lawrence_f0xl
+su,Schreiner,Jonah Kalu,96,DE,Fr.,"Missouri City, TX",Fort Bend Baptist Academy,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/kalu_jonah_c17g
+su,Schreiner,Christopher Gonzalez,99,DE,So.,"Port Isabel, TX",Port Isabel HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/gonzalez_christopher_jt8l
+su,Schreiner,Francisco Munoz,99,TE,Fr.,"Zapata, TX",Zapata HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/munoz_francisco_toaj
+su,Schreiner,Gerardo Nunez,,CB,So.,"Austin,TX",Austin Achieve HS,,,,https://schreinermountaineers.com/sports/fball/2026-27/bios/nunez_gerardo_d66m

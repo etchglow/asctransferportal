@@ -19,7 +19,7 @@ import re
 import sys
 from pathlib import Path
 
-from player_stats import DATA, fetch, name_key, tables
+from player_stats import DATA, fetch, name_key, same_person, tables
 
 OUT = DATA / "all_conference.csv"
 # D3football.com All-Region 3 picks from ASC schools. Kept by hand: the site turns away
@@ -118,7 +118,8 @@ def honors_for(rows: list[dict], school: str, name: str) -> list[dict]:
     conference)."""
     key = name_key(name)
     mine = [r for r in rows if name_key(r["name"]) == key]
-    same = [r for r in mine if r["school"] == school]
+    # Same school: also 'EJ Stovall' on one list and 'Eric Stovall' on another.
+    same = [r for r in rows if r["school"] == school and same_person(key, name_key(r["name"]))]
     if same:
         return same
     return mine if len({r["school"] for r in mine}) == 1 else []

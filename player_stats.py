@@ -321,17 +321,54 @@ def load() -> dict:
     return json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"schools": {}}
 
 
+def same_person(a: str, b: str) -> bool:
+    """Two name keys that can be one player: same last name, and the first names are equal, one
+    starts the other ('christian' / 'sirchristian'), or one is two initials and the other starts
+    with the first of them ('ej' / 'eric', 'jd' / 'jaden')."""
+    pa, pb = a.split(), b.split()
+    if not pa or not pb or pa[-1] != pb[-1]:
+        return False
+    fa, fb = pa[0], pb[0]
+    if fa.startswith(fb) or fb.startswith(fa):
+        return True
+    short, long_ = sorted((fa, fb), key=len)
+    return len(short) == 2 and len(long_) > 2 and long_[0] == short[0]
+
+
+def _zero(group) -> bool:
+    return not isinstance(group, dict) or not any(
+        v not in (0, "", "0", "0-0", None) for v in group.values())
+
+
+def merge_lines(lines: list[dict]) -> dict:
+    """One season line from a player listed under two names on the stats page ('Eric Stovall' in
+    receiving, 'Ej Stovall' in defense): start from the line with the most games, then take each
+    stat group the others have that it lacks or has only zeros in."""
+    lines = sorted(lines, key=lambda l: -(l.get("gp") or 0))
+    out = dict(lines[0])
+    for other in lines[1:]:
+        for k, v in other.items():
+            if isinstance(v, dict) and _zero(out.get(k)) and not _zero(v):
+                out[k] = v
+        out["number"] = out.get("number") or other.get("number", "")
+        out["gp"] = max(out.get("gp") or 0, other.get("gp") or 0)
+    return out
+
+
 def find(stats: dict, school_id: str, name: str) -> dict:
-    """A tracker player's season line, by school and name (tolerant of 'J.D.'/'JD', suffixes)."""
+    """A tracker player's season line, by school and name (tolerant of 'J.D.'/'JD', suffixes,
+    'Christian'/'SirChristian' and 'EJ'/'Eric'). Stats pages sometimes list one player under two
+    names in different tables; when the exact name and exactly one such variant are both there,
+    their lines are merged."""
     players = stats.get("schools", {}).get(school_id, {}).get("players", {})
     key = name_key(name)
-    if key in players:
-        return players[key]
-    # 'Christian Kirkwood' vs 'SirChristian Kirkwood': same last name and one first name starts the other.
-    parts = key.split()
-    hits = [p for k, p in players.items() if k.split()[-1:] == parts[-1:] and parts and
-            (k.split()[0].startswith(parts[0]) or parts[0].startswith(k.split()[0]))]
-    return hits[0] if len(hits) == 1 else {}
+    exact = players.get(key)
+    others = [p for k, p in players.items() if k != key and same_person(key, k)]
+    if exact and len(others) == 1:
+        return merge_lines([exact, others[0]])
+    if exact:
+        return exact
+    return others[0] if len(others) == 1 else {}
 
 
 def stats_url(school: dict, season: int) -> str:
