@@ -498,24 +498,28 @@ def main() -> int:
     st = state.setdefault(school.id, {})
 
     # 1. The daily search.
-    read = 0
+    read = failed = 0
     for q in school.queries():
         key = hashlib.md5(q.encode()).hexdigest()[:12]  # stable across runs
-        params = {"since_id": st[key]} if st.get(key) else {}
         newest = st.get(key, "")
-        try:
-            for t, u, media in search(q, a.max_posts - read, params):
-                read += 1
-                newest = max(newest, t["id"], key=lambda x: (len(x), x))
-                scan.handle(t, u, media, from_search=True)
-        except SystemExit as e:
-            msg = str(e)
-            if "since_id" in msg:  # older than 7 days: start fresh
-                st.pop(key, None)
-            print(f"Search failed: {msg[:200]}")
-            continue
-        if newest:
-            st[key] = newest
+        starts = [{"since_id": newest}, {}] if newest else [{}]
+        for params in starts:
+            try:
+                for t, u, media in search(q, a.max_posts - read, params):
+                    read += 1
+                    newest = max(newest, t["id"], key=lambda x: (len(x), x))
+                    scan.handle(t, u, media, from_search=True)
+            except SystemExit as e:
+                msg = str(e)
+                if params and "since_id" in msg:  # last run was over 7 days ago: read all 7 days
+                    print("Last search is too old to continue from; reading the last 7 days")
+                    continue
+                print(f"Search failed: {msg[:200]}")
+                failed += 1
+            else:
+                if newest:
+                    st[key] = newest
+            break
     print(f"Search: {read} posts read, {len(scan.recruits)} recruits saved")
 
     # 2. Research new recruits, then recheck uncommitted ones weekly.
@@ -549,7 +553,7 @@ def main() -> int:
         Path(a.report).write_text(f"### {school.name} recruiting ({len(scan.new)})\n" + "\n".join(scan.new) + "\n", encoding="utf-8")
     est = (read + used) * 0.005
     print(f"Estimated X cost this run: ${est:.2f}")
-    return 0
+    return 1 if failed else 0  # results are saved either way; the Action shows the failure
 
 
 def write_page(school: School) -> None:

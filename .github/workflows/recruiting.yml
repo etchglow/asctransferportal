@@ -1,0 +1,84 @@
+name: UMHB recruiting scan
+
+on:
+  schedule:
+    - cron: "30 13 * * *"  # every day, 30 minutes after the portal scan. Keep it at least weekly:
+                           # X's search only goes back 7 days.
+  workflow_dispatch:
+    inputs:
+      max_posts:
+        description: "Most posts to read in the UMHB offer search (about $0.005 each)"
+        type: string
+        default: "100"
+      max_research:
+        description: "Most posts to read looking up recruits' other offers"
+        type: string
+        default: "200"
+
+permissions:
+  contents: write        # commit updated data/ and docs/ back to the repo
+  issues: write          # open the "UMHB recruiting" issue, which GitHub emails you
+
+concurrency:
+  group: portal-scan     # shared with daily.yml: waits for the portal scan instead of overlapping it
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # the latest data, even if this run waited for the portal scan
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OCR (reads schools in offer graphics)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr > /dev/null
+
+      - name: Find UMHB offers and commitments
+        env:
+          MAX_POSTS: ${{ inputs.max_posts || '100' }}
+          MAX_RESEARCH: ${{ inputs.max_research || '200' }}
+        run: |
+          for n in "$MAX_POSTS" "$MAX_RESEARCH"; do
+            [[ "$n" =~ ^[0-9]{1,4}$ ]] || { echo "Caps must be whole numbers up to 9999"; exit 1; }
+          done
+          python recruits.py --max-posts "$MAX_POSTS" --max-research "$MAX_RESEARCH" --report "$RUNNER_TEMP/recruits.md"
+
+      - name: Commit results
+        if: ${{ !cancelled() }}   # a failed search still saves whatever else was found
+        run: |
+          git config user.name "portal-scan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "UMHB recruiting scan $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Email recruiting news (via a GitHub issue)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s "$RUNNER_TEMP/recruits.md" ]; then
+            {
+              echo "@${{ github.repository_owner }} the recruiting scan found:"
+              echo
+              cat "$RUNNER_TEMP/recruits.md"
+              echo
+              echo "Recruiting page: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/recruits.html"
+              echo
+              echo "_Close this issue once you've looked._"
+            } > "$RUNNER_TEMP/issue.md"
+            gh issue create --title "UMHB recruiting $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/issue.md"
+          fi

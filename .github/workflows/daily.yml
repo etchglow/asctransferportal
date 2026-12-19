@@ -23,7 +23,7 @@ permissions:
   issues: write          # open the daily "new players" issue, which GitHub emails you
 
 concurrency:
-  group: portal-scan     # never run two scans at once (their saved state would conflict)
+  group: portal-scan     # shared with recruiting.yml: never run two scans at once
   cancel-in-progress: false
 
 jobs:
@@ -34,6 +34,8 @@ jobs:
       X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # the latest data, even if this run waited for another scan
 
       - uses: actions/setup-python@v5
         with:
@@ -83,11 +85,6 @@ jobs:
           fi
           python teammate_scan.py $args
 
-      - name: UMHB recruiting (offers and commitments players post)
-        # Daily search capped at 100 posts, per-recruit offer lookups at 200 (about $1.50 at
-        # most; usually pennies). A failure here never stops the portal scan.
-        run: python recruits.py --max-posts 100 --max-research 200 --report "$RUNNER_TEMP/recruits.md" || echo "Recruit scan failed."
-
       - name: Build tracker page
         run: python build_tracker.py
 
@@ -109,10 +106,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python new_entries.py "$RUNNER_TEMP/old_tracker.csv" data/tracker.csv "$RUNNER_TEMP/new.md"
-          if [ -s "$RUNNER_TEMP/recruits.md" ]; then
-            [ -s "$RUNNER_TEMP/new.md" ] && echo >> "$RUNNER_TEMP/new.md"
-            cat "$RUNNER_TEMP/recruits.md" >> "$RUNNER_TEMP/new.md"
-          fi
           if [ -s "$RUNNER_TEMP/new.md" ]; then
             {
               echo "@${{ github.repository_owner }} the daily scan found:"
@@ -120,7 +113,6 @@ jobs:
               cat "$RUNNER_TEMP/new.md"
               echo
               echo "Full tracker: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
-              echo "UMHB recruiting: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/recruits.html"
               echo
               echo "_Close this issue once you've looked. Wrong? Add a \`not_portal\` row to data/overrides.csv._"
             } > "$RUNNER_TEMP/issue.md"
