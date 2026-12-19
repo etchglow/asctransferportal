@@ -2533,61 +2533,6 @@
    "researched": "2026-12-19",
    "hudl_checked": "2026-12-19"
   },
-  "reeserosenbaum4": {
-   "u": "reeserosenbaum4",
-   "id": "1746391600316416000",
-   "first_seen": "2026-12-19",
-   "offers": [],
-   "name": "reese rosenbaum",
-   "bio": "Texas Twelve Cap City - MIF|5’9|CLASS OF 2027||Lake Belton High School|email : [email]|📞[phone]",
-   "cls": "2027",
-   "commit": {
-    "school": "Mary Hardin-Baylor",
-    "url": "https://x.com/reeserosenbaum4/status/2127853965786140975",
-    "date": "2026-12-01",
-    "mine": true
-   },
-   "offer": {
-    "url": "https://x.com/reeserosenbaum4/status/2127853965786140975",
-    "date": "2026-12-01",
-    "type": "commit",
-    "text": "Blessed for this opportunity to play at the next level! Thank you to Coach Stawski and the whole UMHB staff for giving me the opportunity to come play for them, while also striving to become a better man! Excited and blessed to announce my commitment to The University Of Mary Har"
-   },
-   "last_id": "2127853965786140975",
-   "checked": "2026-12-19",
-   "researched": "2026-12-19",
-   "hudl_checked": "2026-12-19",
-   "hs": {
-    "name": "Lake Belton",
-    "city": "",
-    "state": "TX",
-    "from": "bio"
-   }
-  },
-  "umhb": {
-   "u": "UMHB",
-   "id": "29629859",
-   "first_seen": "2026-12-19",
-   "offers": [],
-   "name": "Mary Hardin-Baylor",
-   "bio": "The University of Mary Hardin-Baylor. Live on Purpose.",
-   "commit": {
-    "school": "see post",
-    "url": "https://x.com/UMHB/status/2125243268007112936",
-    "date": "2026-11-24",
-    "mine": false
-   },
-   "offer": {
-    "url": "https://x.com/UMHB/status/2125243268007112936",
-    "date": "2026-11-24",
-    "type": "commit",
-    "text": "One week until UMHB Day of Giving!\n\nAt UMHB, we're committed to helping students discover their purpose and grow into who God is calling them to be.\n\nJoin us on Tuesday, Dec. 1, to help make a lasting impact in the lives of our students. \n\nVisit https://t.co/7aK5MUOUxO to give. h"
-   },
-   "last_id": "2125243268007112936",
-   "checked": "2026-12-19",
-   "researched": "2026-12-19",
-   "hudl_checked": "2026-12-19"
-  },
   "braylonnnnn2": {
    "u": "Braylonnnnn2",
    "id": "1751462626444390400",
@@ -2883,37 +2828,6 @@
     "city": "Katy",
     "state": "TX",
     "from": "hudl"
-   }
-  },
-  "cgomez2028": {
-   "u": "CGomez2028",
-   "id": "1859307193318662144",
-   "first_seen": "2026-12-19",
-   "offers": [],
-   "name": "Caitlin Gomez",
-   "bio": "2028 | P/2B | #00 | Georgetown High School\nUMHB commit💜💛",
-   "cls": "2028",
-   "commit": {
-    "school": "Mary Hardin-Baylor",
-    "url": "https://x.com/CGomez2028/status/2117723569127895521",
-    "date": "2026-11-03",
-    "mine": true
-   },
-   "offer": {
-    "url": "https://x.com/CGomez2028/status/2117723569127895521",
-    "date": "2026-11-03",
-    "type": "commit",
-    "text": "I am excited for this opportunity!  I have verbally committed to UMHB softball!💜💛#gocru #futurecru @CruSoftball @mkmojica @ashwachtendorf https://t.co/zAb8WzVUoK"
-   },
-   "last_id": "2117723569127895521",
-   "checked": "2026-12-19",
-   "researched": "2026-12-19",
-   "hudl_checked": "2026-12-19",
-   "hs": {
-    "name": "Georgetown",
-    "city": "",
-    "state": "TX",
-    "from": "bio"
    }
   }
  }

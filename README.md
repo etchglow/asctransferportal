@@ -85,7 +85,7 @@ Useful extras:
 | `recruits.py`, `recruits_template.html` | The UMHB recruiting search and its page. |
 | `data/recruits.json`, `docs/recruits.html` | Recruits, their UMHB offer or commitment, and their other offers; the recruiting page. |
 | `high_school.py`, `uil_schools.py`, `data/uil_football.csv` | Finds a recruit's high school; builds the list of UIL football classes and divisions. |
-| `data/recruit_state.json`, `data/recruit_coaches.json` | Where the recruiting search left off; coach accounts seen in UMHB offer posts. |
+| `data/recruit_state.json` | Where the recruiting search left off. |
 | `data/x_state.json`, `data/teammate_state.json` | Where each search left off, so runs only read new posts. |
 
 ## News aggregators
@@ -104,7 +104,8 @@ The daily teammate scan already reads every known player's new posts, so it also
 - **Statuses.** Offered, Committed (to UMHB) and Committed elsewhere. A player also on the portal tracker gets a Portal tag.
 - **Hudl.** Each recruit's Hudl profile is linked on the page. It comes from their X profile, or else from a Hudl link in their own posts if the Hudl page has their name. Recruits without one are searched at most once a month (up to 5¢ each, 50 posts per run).
 - **High school.** Each recruit's high school comes from their Hudl page, or else their X bio, at no X cost. Texas public schools also show their UIL football class and division (e.g. "5A D2") from `data/uil_football.csv`. 6A has no division because the UIL splits it only for the playoffs. Private and out-of-state schools show the name only. The list covers the 2026 and 2027 seasons; when the UIL posts the next alignment (early 2028), update the file names in `uil_schools.py` and run it.
-- **Coaches.** Recruits often tag the coach instead of the team. Add coach X handles to `"coach_x"` under UMHB in `schools.json`. Coach-looking accounts tagged in UMHB offer posts are also counted in `data/recruit_coaches.json` and added to the search after 3 sightings.
+- **Football only.** A post counts when it, the player's X bio or their Hudl page points to football. Posts about other sports are skipped. If the sport isn't clear, the post is listed in the email but not added to the page.
+- **Coaches.** Recruits often tag the coach instead of the team. Add coach X handles to `"coach_x"` under UMHB in `schools.json`. A coach account is also added to the search by itself once recruits from 3 different high schools have tagged it in UMHB offer posts; that keeps their own high-school coaches out.
 - **Email.** New UMHB offers and commitments, recruits' new offers, and recruits committing elsewhere are emailed in their own issue, titled "UMHB recruiting YYYY-MM-DD". Quiet days send nothing.
 - **Cost.** About $0.005 per post read. The daily search is capped at 100 posts and the per-recruit lookups at 200 (`--max-posts`, `--max-research` in `recruiting.yml`, or set them when you run it by hand), so a run costs at most about $1.50; a new recruit usually costs 2–20¢. Recruits waiting when the cap is reached are looked up on the next run.
 - **Gaps.** Offers that aren't posted publicly, private accounts, and posts that only tag a coach we don't know yet. Phone numbers and emails are removed from saved posts and bios. Most recruits are high-school students: the page shows only what they posted publicly.

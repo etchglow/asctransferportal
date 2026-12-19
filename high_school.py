@@ -55,24 +55,32 @@ def uil_match(school: str, city: str = "") -> dict | None:
     return None
 
 
-def from_hudl(url: str) -> dict:
-    """{'name', 'city', 'state', 'cls'} from a Hudl profile page; {} if it can't be read."""
+def hudl_text(url: str) -> str:
+    """The description on a Hudl profile page, or '' if it can't be read: "Joshua High School -
+    Boys Varsity Football / FS / Class of 2027 / Joshua, TX"."""
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=20) as res:
-            page = res.read(500_000).decode("utf-8", "ignore")
+            return description(res.read(500_000).decode("utf-8", "ignore"))
     except (OSError, ValueError, http.client.HTTPException) as e:
         print(f"  Hudl page didn't open: {url} ({e})")
-        return {}
-    return parse_hudl(page)
+        return ""
 
 
-def parse_hudl(page: str) -> dict:
+def description(page: str) -> str:
     m = re.search(r'<meta name="description" content="([^"]*)"', page)
     m = m and re.search(r"More info:\s*(.+)", html.unescape(m.group(1)))
-    if not m:
+    return m.group(1) if m else ""
+
+
+def from_hudl(url: str) -> dict:
+    """{'name', 'city', 'state', 'cls'} from a Hudl profile page; {} if it can't be read."""
+    return parse_hudl(hudl_text(url))
+
+
+def parse_hudl(info: str) -> dict:
+    if not info:
         return {}
-    info = m.group(1)
     name = re.split(r"\s+-\s+|\s+/\s+", info)[0].strip()
     if re.search(r"\b(?:college|university)\b", name, re.I) and not re.search(r"high school", name, re.I):
         return {}

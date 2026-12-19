@@ -17,7 +17,7 @@ Each run:
 X bills per post read (about $0.005). --max-posts caps the daily search and --max-research caps
 the per-recruit lookups, so a run costs at most (max-posts + max-research) x $0.005.
 Coach accounts: list known ones under "coach_x" in schools.json; accounts tagged often next to
-the team in offer posts are learned (data/recruit_coaches.json) and searched once seen 3 times.
+the team are learned once recruits from 3 different high schools have tagged them.
 """
 from __future__ import annotations
 
@@ -33,17 +33,16 @@ import time
 import urllib.parse
 import urllib.request
 
-from high_school import classify_school, from_bio, from_hudl
-from player_updates import classify, school_in_image
+from high_school import classify_school, from_bio, from_hudl, hudl_text
+from player_updates import MENTION_AFTER, classify, school_in_image
 from teammate_scan import find_tesseract, ocr_image, pos_groups
 from x_search import DATA, ROOT, call_api, load_aggregators, load_watchlist, redact
 
 RECRUITS = DATA / "recruits.json"
 STATE = DATA / "recruit_state.json"
-COACHES = DATA / "recruit_coaches.json"
 DOCS = ROOT / "docs"
 MAX_QUERY = 512
-COACH_MIN = 3          # times an account must be tagged with the team before it's searched
+COACH_MIN = 3          # recruits' high schools that must tag a coach before the account is searched
 RECHECK_DAYS = 7
 RESEARCH_YEARS = 2
 TERMS = "(offer OR offered OR committed OR commit OR commitment OR PWO)"
@@ -68,15 +67,28 @@ def save_json(path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def learned_coaches(recruits: dict, team: set[str]) -> set[str]:
+    """This school's coaches, from saved offer posts. Recruits tag their high-school coaches too, but
+    only a college coach is tagged by recruits from several different high schools."""
+    schools: dict[str, set[str]] = {}
+    for r in recruits.values():
+        hs = (r.get("hs") or {}).get("name", "").lower()
+        if hs and (r.get("offer") or {}).get("type") != "commit":
+            for h in re.findall(r"@(\w{1,15})", (r.get("offer") or {}).get("text", "")):
+                schools.setdefault(h.lower(), set()).add(hs)
+    return {h for h, hs in schools.items() if len(hs) >= COACH_MIN and "coach" in h and h not in team}
+
+
 class School:
     """One recruiting school: its names, team accounts and coach accounts."""
 
-    def __init__(self, s: dict, all_schools: list[dict], coaches: dict) -> None:
+    def __init__(self, s: dict, all_schools: list[dict], recruits: dict) -> None:
         self.id, self.name = s["id"], s["name"]
         self.aliases = list(dict.fromkeys(a for a in s["aliases"] + [s["name"]] if len(a) > 2))
         self.team = [h.lower() for h in s.get("team_x", [])]
-        learned = [h for h, n in coaches.get(self.id, {}).items() if n >= COACH_MIN]
-        self.coaches = sorted({h.lower() for h in s.get("coach_x", []) + learned})
+        self.coaches = sorted({h.lower() for h in s.get("coach_x", [])} | learned_coaches(recruits, set(self.team)))
+        # The football accounts among these; "crusports" covers every sport.
+        self.football = {h for h in self.accounts() if not re.search(r"sports|athletic", h)}
         self.alias_re = re.compile(r"(?<![A-Za-z])(?:" + "|".join(
             re.escape(a) for a in sorted(self.aliases, key=len, reverse=True)) + r")(?![A-Za-z])", re.I)
         # Any ASC team account -> school name, for offers that only tag the team.
@@ -229,12 +241,41 @@ def bio_facts(bio: str, name: str = "") -> dict:
     return {"cls": cls, "pos": "/".join(groups)}
 
 
+# Sports other than football. The first part also matches inside handles: "@CruSoftball".
+OTHER_SPORT = re.compile(r"softball|baseball|volleyball|basketball|hoops|soccer|lacrosse|tennis|golf|wrestl|cheer|"
+                         r"swimming|gymnast|bowling|cross ?country|\btrack\b|\bacro\b|\b(?:MIF|INF|RHP|LHP|[123]B)\b", re.I)
+FOOTBALL = re.compile(r"(?i:football)|(?:FB|Fb)\b|\U0001F3C8")
+
+
+def post_sport(text: str, school: School) -> str:
+    """'football', 'other' or '' (the post doesn't say)."""
+    if FOOTBALL.search(text) or any(h.lower() in school.football for h in re.findall(r"@(\w{1,15})", text)):
+        return "football"
+    return "other" if OTHER_SPORT.search(text) else ""
+
+
+def sport_of(text: str, u: dict, school: School) -> str:
+    """The sport of an offer or commitment: from the post, then the X bio, then the Hudl page."""
+    said = post_sport(text, school)
+    if said:
+        return said
+    bio = f'{u.get("name", "")} | {u.get("description", "")}'
+    # "SS" alone doesn't count: it's a shortstop as often as a strong safety.
+    if FOOTBALL.search(bio) or pos_groups(re.sub(r"\bSS\b", " ", bio)):
+        return "football"
+    if OTHER_SPORT.search(bio):
+        return "other"
+    r: dict = {"name": u.get("name", "")}
+    Scan.set_hudl(r, profile_urls(u), own=True)
+    return post_sport(hudl_text(r["hudl"]), school) if r.get("hudl") else ""
+
+
 class Scan:
-    def __init__(self, school: School, tess: str | None, skip_authors: set[str], coaches: dict,
+    def __init__(self, school: School, tess: str | None, skip_authors: set[str],
                  promoters: set[str] = frozenset()) -> None:
         self.promoters = promoters      # known aggregators: their posts are credited to the player named
         self.looked_up = 0
-        self.s, self.tess, self.skip, self.coaches = school, tess, skip_authors, coaches
+        self.s, self.tess, self.skip = school, tess, skip_authors
         self.recruits = load_json(RECRUITS, {}).setdefault(school.id, {})
         self.new: list[str] = []        # report lines
         self.ocr = 0
@@ -251,14 +292,6 @@ class Scan:
         if self.s.alias_re.search(text):
             return self.s.name, text
         return school_in_image(text, [], name), text
-
-    def learn_coaches(self, text: str) -> None:
-        """Accounts tagged alongside the team in an offer for this school, that look like coaches."""
-        for h in re.findall(r"@(\w{1,15})", text):
-            h = h.lower()
-            if h not in self.s.team and re.search(r"coach|^c_|^cb_|^dc_|^oc_", h):
-                d = self.coaches.setdefault(self.s.id, {})
-                d[h] = d.get(h, 0) + 1
 
     def record(self, u: dict) -> dict:
         key = u["username"].lower()
@@ -357,6 +390,10 @@ class Scan:
             self.new.append(f"- **{name}** {what} {self.s.name} · {via} (X account not found, so not on the page)")
             return
         known = player["username"].lower() in self.recruits
+        sport = post_sport(text, self.s) if known else sport_of(text, player, self.s)
+        if sport == "other" or (not known and not sport):
+            print(f"  Skipped @{player['username']}: {sport or 'unclear'} sport")
+            return
         r = self.record(player)
         info = {"url": url, "date": date, "type": kind, "text": redact(text)[:280], "via": u["username"]}
         news = not known
@@ -390,6 +427,8 @@ class Scan:
         if not c:
             return
         kind, school = c
+        if school.startswith("@") and not MENTION_AFTER.search(text) and self.s.alias_re.search(text):
+            school = self.s.name  # the post names the school; the tag is just someone it thanks
         src = "post" if school and not school.startswith("@") else ("tag" if school else "")
         if not school or (school.startswith("@") and not self.s.is_me(school)
                           and school[1:].lower() not in self.s.team_names):
@@ -401,10 +440,23 @@ class Scan:
         known = author in self.recruits
         if not mine and not known:
             return  # someone else's offer, from a player we don't follow
+        if self.s.alias_re.fullmatch(u.get("name", "").strip()) or self.s.alias_re.fullmatch(author):
+            return  # the university itself: "we're committed to helping students"
+        if known:
+            if post_sport(text, self.s) == "other":
+                return  # a football recruit's baseball or track offer
+        else:
+            sport = sport_of(text, u, self.s)
+            if sport != "football":
+                print(f"  Skipped @{u['username']}: {sport or 'unclear'} sport")
+                if not sport:
+                    self.new.append(f"- {u.get('name')} ([@{u['username']}](https://x.com/{u['username']})) posted a "
+                                    f"{self.s.name} {kind}, but the sport isn't clear, so it's not on the page · "
+                                    f"[post](https://x.com/{u['username']}/status/{t['id']})")
+                return
         r = self.record(u)
         if mine:
             school = self.s.name
-            self.learn_coaches(text)
         self.set_hudl(r, post_urls(t), own=False)
         url = f'https://x.com/{u["username"]}/status/{t["id"]}'
         date = t.get("created_at", "")[:10]
@@ -535,8 +587,7 @@ def main() -> int:
 
     schools = json.loads((ROOT / "schools.json").read_text(encoding="utf-8"))["schools"]
     me = next(s for s in schools if s["id"] == a.school)
-    coaches = load_json(COACHES, {})
-    school = School(me, schools, coaches)
+    school = School(me, schools, load_json(RECRUITS, {}).get(me["id"], {}))
     if a.dry_run:
         for q in school.queries():
             print(len(q), q)
@@ -551,7 +602,7 @@ def main() -> int:
     tess = find_tesseract()
     if not tess:
         print("Tesseract not found; offer graphics won't be read.")
-    scan = Scan(school, tess, skip, coaches, {h.lower() for h in load_aggregators()})
+    scan = Scan(school, tess, skip, {h.lower() for h in load_aggregators()})
     for h in [h for h in scan.recruits if h in skip]:  # saved before it was listed as an aggregator
         print(f"Removing @{h}: not a recruit")
         del scan.recruits[h]
@@ -598,7 +649,6 @@ def main() -> int:
     print(f"Search: {read} posts read, {len(scan.recruits)} recruits saved")
     save_json(RECRUITS, all_data)  # keep what's been paid for if a later step fails
     save_json(STATE, state)
-    save_json(COACHES, coaches)
 
     # 2. Research new recruits, then recheck uncommitted ones weekly.
     used = 0
@@ -629,7 +679,6 @@ def main() -> int:
 
     save_json(RECRUITS, all_data)
     save_json(STATE, state)
-    save_json(COACHES, coaches)
     write_page(school)
     if a.report and scan.new:
         from pathlib import Path
