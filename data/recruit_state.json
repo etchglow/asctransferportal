@@ -1,5 +1,18 @@
 {
  "umhb": {
-  "5a93f460aa2e": "2133977218435166431"
+  "5a93f460aa2e": "2133977218435166431",
+  "backfill": {
+   "since": "2026-11-01",
+   "queries": [
+    "(offer OR offered OR committed OR commit OR commitment OR PWO) (\"Mary Hardin-Baylor\" OR \"Mary Hardin Baylor\" OR UMHB OR \"Cru Football\" OR \"Cru Nation\" OR @crufootball OR @crusports OR @coach_brace OR @coach_slee OR @coachbryhicks OR @coachdrecortez OR @coachhermlee OR @coachjordydubb OR @coachmcarey OR @coachoubre) -is:retweet -from:crufootball -from:crusports"
+   ],
+   "until": {
+    "(offer OR offered OR committed OR commit OR commitment OR PWO) (\"Mary Hardin-Baylor\" OR \"Mary Hardin Baylor\" OR UMHB OR \"Cru Football\" OR \"Cru Nation\" OR @crufootball OR @crusports OR @coach_brace OR @coach_slee OR @coachbryhicks OR @coachdrecortez OR @coachhermlee OR @coachjordydubb OR @coachmcarey OR @coachoubre) -is:retweet -from:crufootball -from:crusports": "2116702453123199297"
+   },
+   "done": [
+    "(offer OR offered OR committed OR commit OR commitment OR PWO) (\"Mary Hardin-Baylor\" OR \"Mary Hardin Baylor\" OR UMHB OR \"Cru Football\" OR \"Cru Nation\" OR @crufootball OR @crusports OR @coach_brace OR @coach_slee OR @coachbryhicks OR @coachdrecortez OR @coachhermlee OR @coachjordydubb OR @coachmcarey OR @coachoubre) -is:retweet -from:crufootball -from:crusports"
+   ]
+  },
+  "a7d8209a3ce4": "2133977218435166431"
  }
 }
