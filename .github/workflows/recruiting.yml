@@ -14,6 +14,14 @@ on:
         description: "Most posts to read looking up recruits' other offers"
         type: string
         default: "200"
+      since:
+        description: "One-time look back for older UMHB offers, from this date (YYYY-MM-DD). Blank = normal run"
+        type: string
+        default: ""
+      max_backfill:
+        description: "Most posts to read in the look back (1000 is about $5)"
+        type: string
+        default: "1000"
 
 permissions:
   contents: write        # commit updated data/ and docs/ back to the repo
@@ -26,7 +34,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60      # a long look back reads many graphics
     env:
       X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
     steps:
@@ -45,11 +53,18 @@ jobs:
         env:
           MAX_POSTS: ${{ inputs.max_posts || '100' }}
           MAX_RESEARCH: ${{ inputs.max_research || '200' }}
+          MAX_BACKFILL: ${{ inputs.max_backfill || '1000' }}
+          SINCE: ${{ inputs.since }}
         run: |
-          for n in "$MAX_POSTS" "$MAX_RESEARCH"; do
+          for n in "$MAX_POSTS" "$MAX_RESEARCH" "$MAX_BACKFILL"; do
             [[ "$n" =~ ^[0-9]{1,4}$ ]] || { echo "Caps must be whole numbers up to 9999"; exit 1; }
           done
-          python recruits.py --max-posts "$MAX_POSTS" --max-research "$MAX_RESEARCH" --report "$RUNNER_TEMP/recruits.md"
+          args=(--max-posts "$MAX_POSTS" --max-research "$MAX_RESEARCH" --report "$RUNNER_TEMP/recruits.md")
+          if [ -n "$SINCE" ]; then
+            [[ "$SINCE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "since must be YYYY-MM-DD"; exit 1; }
+            args+=(--since "$SINCE" --max-backfill "$MAX_BACKFILL")
+          fi
+          python recruits.py "${args[@]}"
 
       - name: Commit results
         if: ${{ !cancelled() }}   # a failed search still saves whatever else was found

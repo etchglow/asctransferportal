@@ -67,7 +67,14 @@
    "last_id": "2133977218435166431",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/20202304"
+   "hudl": "https://www.hudl.com/profile/20202304",
+   "cls": "2027",
+   "hs": {
+    "name": "Joshua",
+    "city": "Joshua",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "damionbaizar": {
    "u": "DamionBaizar",
@@ -102,7 +109,13 @@
    "last_id": "2133651944585445445",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/23669113"
+   "hudl": "https://www.hudl.com/profile/23669113",
+   "hs": {
+    "name": "Ennis",
+    "city": "Ennis",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "1emanueljones": {
    "u": "1EmanuelJones",
@@ -122,7 +135,13 @@
    "last_id": "2133590068162175000",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19821625"
+   "hudl": "https://www.hudl.com/profile/19821625",
+   "hs": {
+    "name": "United",
+    "city": "Beaumont",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "anslem_ajayi": {
    "u": "anslem_ajayi",
@@ -164,7 +183,13 @@
    "last_id": "2133364617573245157",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19783180"
+   "hudl": "https://www.hudl.com/profile/19783180",
+   "hs": {
+    "name": "Plano East",
+    "city": "Plano",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "jstafford_8": {
    "u": "JStafford_8",
@@ -254,7 +279,14 @@
    "last_id": "2133363174657188256",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19819822"
+   "hudl": "https://www.hudl.com/profile/19819822",
+   "cls": "2027",
+   "hs": {
+    "name": "Plano East",
+    "city": "Plano",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "theterrionzetar": {
    "u": "Theterrionzetar",
@@ -310,7 +342,13 @@
    "last_id": "2133308155673419969",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19385010"
+   "hudl": "https://www.hudl.com/profile/19385010",
+   "hs": {
+    "name": "West Orange Stark",
+    "city": "Orange",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "ajfetsch": {
    "u": "ajfetsch",
@@ -352,7 +390,13 @@
    "last_id": "2133299387296342066",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19622985"
+   "hudl": "https://www.hudl.com/profile/19622985",
+   "hs": {
+    "name": "Axtell",
+    "city": "Axtell",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "a1denmorris2027": {
    "u": "a1denmorris2027",
@@ -372,7 +416,13 @@
    "last_id": "2133251584784048207",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19926707"
+   "hudl": "https://www.hudl.com/profile/19926707",
+   "hs": {
+    "name": "Diboll",
+    "city": "Diboll",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "croft61connor": {
    "u": "croft61connor",
@@ -404,7 +454,7 @@
    "name": "Croft Connor",
    "bio": "IOL Dripping Springs HS | CO 2027| 6’2 280lb | Wing 77” & Hand 9.5”|3.9 GPA |[phone] [email]|Squat 500lbs|Bench 385lbs| NCAA ID# [phone]",
    "cls": "2027",
-   "pos": "LB",
+   "pos": "OL",
    "offer": {
     "url": "https://x.com/croft61connor/status/2133241823233806637",
     "date": "2026-12-16",
@@ -414,7 +464,13 @@
    "last_id": "2133301117060849901",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/16826063"
+   "hudl": "https://www.hudl.com/profile/16826063",
+   "hs": {
+    "name": "Dripping Springs",
+    "city": "Dripping Springs",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "htx_coy_mcbride": {
    "u": "HTX_Coy_McBride",
@@ -434,7 +490,13 @@
    "last_id": "2132982057206776085",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/20381361"
+   "hudl": "https://www.hudl.com/profile/20381361",
+   "hs": {
+    "name": "Barbers Hill",
+    "city": "Mont Belvieu",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "andrewwiley57": {
    "u": "AndrewWiley57",
@@ -461,7 +523,14 @@
    "last_id": "2132916762437972083",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19974573"
+   "hudl": "https://www.hudl.com/profile/19974573",
+   "cls": "2027",
+   "hs": {
+    "name": "Mart",
+    "city": "Mart",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "caydenhinesley0": {
    "u": "CaydenHinesley0",
@@ -524,7 +593,13 @@
    "last_id": "2132908966048899484",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/23469784"
+   "hudl": "https://www.hudl.com/profile/23469784",
+   "hs": {
+    "name": "Taylor",
+    "city": "Taylor",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "wylie_nichols": {
    "u": "Wylie_Nichols",
@@ -542,7 +617,7 @@
    "name": "Wylie Nichols",
    "bio": "Westlake Highschool #17| 6’3 195lb | DB | 2027 | 3.9 GPA |",
    "cls": "2027",
-   "pos": "DB/LB",
+   "pos": "DB",
    "offer": {
     "url": "https://x.com/Wylie_Nichols/status/2132888523711942806",
     "date": "2026-12-15",
@@ -552,7 +627,13 @@
    "last_id": "2132888523711942806",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/23532434"
+   "hudl": "https://www.hudl.com/profile/23532434",
+   "hs": {
+    "name": "Westlake",
+    "city": "Austin",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "cadenwilliams_1": {
    "u": "CadenWilliams_1",
@@ -615,7 +696,13 @@
    "last_id": "2133657877348790317",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/20324608"
+   "hudl": "https://www.hudl.com/profile/20324608",
+   "hs": {
+    "name": "Royse City",
+    "city": "Royse City",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "coltensgsmith": {
    "u": "ColtenSGSmith",
@@ -663,7 +750,13 @@
    "last_id": "2133654592294470138",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19864564"
+   "hudl": "https://www.hudl.com/profile/19864564",
+   "hs": {
+    "name": "Lexington",
+    "city": "Lexington",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "adrian2blessed": {
    "u": "Adrian2blessed",
@@ -683,7 +776,13 @@
    "last_id": "2132538467683070183",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/20209985"
+   "hudl": "https://www.hudl.com/profile/20209985",
+   "hs": {
+    "name": "Ennis",
+    "city": "Ennis",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "klijahparker": {
    "u": "KlijahParker",
@@ -718,7 +817,13 @@
    "last_id": "2132556533368234135",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/20189829"
+   "hudl": "https://www.hudl.com/profile/20189829",
+   "hs": {
+    "name": "Ennis",
+    "city": "Ennis",
+    "state": "TX",
+    "from": "hudl"
+   }
   },
   "parkerosborne44": {
    "u": "ParkerOsborne44",
@@ -757,7 +862,7 @@
    "name": "Parker Osborne 27’ LB | DE",
    "bio": "H-6’3 | W-225 | 2027 | GPA: 3.3 || Cy Creek || Defensive and Team Captain | 🏈Varsity Linebacker🏈 🥏Varsity Discus🥏 l Email: [email]",
    "cls": "2027",
-   "pos": "LB",
+   "pos": "DL/LB",
    "offer": {
     "url": "https://x.com/ParkerOsborne44/status/2132532496625537024",
     "date": "2026-12-14",
@@ -766,7 +871,13 @@
    },
    "last_id": "2132532496625537024",
    "checked": "2026-12-19",
-   "researched": "2026-12-19"
+   "researched": "2026-12-19",
+   "hs": {
+    "name": "Cy Creek",
+    "city": "",
+    "state": "TX",
+    "from": "bio"
+   }
   },
   "ssylvain1515": {
    "u": "ssylvain1515",
@@ -800,7 +911,14 @@
    "last_id": "2131589449406464016",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl": "https://www.hudl.com/profile/19602874"
+   "hudl": "https://www.hudl.com/profile/19602874",
+   "cls": "2027",
+   "hs": {
+    "name": "Round Rock",
+    "city": "Round Rock",
+    "state": "TX",
+    "from": "hudl"
+   }
   }
  }
 }

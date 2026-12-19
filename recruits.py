@@ -33,6 +33,7 @@ import time
 import urllib.parse
 import urllib.request
 
+from high_school import classify_school, from_bio, from_hudl
 from player_updates import classify, school_in_image
 from teammate_scan import find_tesseract, ocr_image, pos_groups
 from x_search import DATA, ROOT, call_api, load_aggregators, load_watchlist, redact
@@ -216,14 +217,15 @@ def about_someone_else(text: str, name: str, bio: str) -> bool:
 BIO_CLASS = re.compile(r"(?:class of|c/o|co)\s*'?\s*(?:20)?(2\d)\b|(?<!\d)'(2\d)\b|\b(20[23]\d)\b(?!\s*-)", re.I)
 
 
-def bio_facts(bio: str) -> dict:
-    """Position group(s) and recruiting class from an X bio ('6'2 WR/DB | Class of 2027')."""
+def bio_facts(bio: str, name: str = "") -> dict:
+    """Position group(s) and recruiting class from an X bio ('6'2 WR/DB | Class of 2027'), plus
+    positions in the display name ('Sam Hill LB | DE'): capitals only, so "De Andre" isn't a DE."""
     m = BIO_CLASS.search(bio or "")
     cls = ""
     if m:
         y = next(g for g in m.groups() if g)
         cls = y if len(y) == 4 else "20" + y
-    groups = sorted(pos_groups(bio or ""))
+    groups = sorted(pos_groups(bio or "") | pos_groups(" ".join(re.findall(r"\b[A-Z]{2,4}\b", name or ""))))
     return {"cls": cls, "pos": "/".join(groups)}
 
 
@@ -264,7 +266,7 @@ class Scan:
                                            "first_seen": today(), "offers": []})
         r["name"] = u.get("name", r.get("name", ""))
         r["bio"] = redact(u.get("description", r.get("bio", "")))[:300]
-        r.update({k: v for k, v in bio_facts(r["bio"]).items() if v})
+        r.update({k: v for k, v in bio_facts(r["bio"], r["name"]).items() if v})
         self.set_hudl(r, profile_urls(u), own=True)
         return r
 
@@ -458,17 +460,78 @@ class Scan:
         return n
 
 
+def find_school(r: dict) -> None:
+    """Save r["hs"]. A school read from Hudl is kept; one from the bio is replaced once there's Hudl."""
+    if (r.get("hs") or {}).get("from") == "hudl":
+        return
+    hs, src = (from_hudl(r["hudl"]) if r.get("hudl") else {}), "hudl"
+    if not hs:
+        hs, src = from_bio(r.get("bio", "")), "bio"
+    if hs:
+        cls = hs.pop("cls", "")
+        if cls and not r.get("cls"):
+            r["cls"] = cls
+        r["hs"] = {**hs, "from": src}
+
+
+def look_back(scan: Scan, back: dict, budget: int) -> tuple[int, int]:
+    """Older offers, newest first, from now back to back["since"] on the full archive. Progress is
+    kept in `back`, so a run that reaches the cap is continued by the next one. (posts read, failures)"""
+    read = failed = 0
+    for q in back["queries"]:
+        if q in back["done"]:
+            continue
+        if read >= budget:
+            break
+        params = {"start_time": f"{back['since']}T00:00:00Z"}
+        if back["until"].get(q):
+            params["until_id"] = back["until"][q]
+        n, room, oldest = 0, budget - read, ""
+        try:
+            for t, u, media in search(q, room, params, "all"):
+                n += 1
+                oldest = t.get("created_at", "")[:10]
+                back["until"][q] = t["id"]
+                back.setdefault("newest", {}).setdefault(q, t["id"])
+                scan.handle(t, u, media, from_search=True)
+        except SystemExit as e:
+            print(f"Look back failed: {str(e)[:200]}")
+            failed += 1
+            read += n
+            continue
+        read += n
+        if n < room:
+            back["done"].append(q)
+            print(f"Look back: {n} posts read; finished back to {back['since']}")
+        else:
+            print(f"Look back: {n} posts read, back to {oldest}; cap reached. "
+                  f"Run again with the same date to continue.")
+    if len(back["done"]) == len(back["queries"]) and not read and not failed:
+        print(f"Look back to {back['since']} was already finished")
+    return read, failed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--school", default="umhb")
     ap.add_argument("--max-posts", type=int, default=100, help="daily search cap (posts)")
     ap.add_argument("--max-research", type=int, default=200, help="per-recruit lookups cap (posts)")
+    ap.add_argument("--since", help="one-time look back for older offers, from this date (YYYY-MM-DD); "
+                                    "run again with the same date to continue after the cap")
+    ap.add_argument("--max-backfill", type=int, default=1000, help="look-back cap (posts)")
     ap.add_argument("--max-hudl", type=int, default=50, help="Hudl link lookups cap (posts)")
     ap.add_argument("--report", help="write new offers/commitments (markdown) here")
     ap.add_argument("--page-only", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    if a.since:
+        try:
+            if not dt.date(2006, 3, 21) <= dt.date.fromisoformat(a.since) < dt.date.today():
+                raise ValueError
+        except ValueError:
+            ap.error("--since must be a past date like 2026-09-01")
 
     schools = json.loads((ROOT / "schools.json").read_text(encoding="utf-8"))["schools"]
     me = next(s for s in schools if s["id"] == a.school)
@@ -499,7 +562,13 @@ def main() -> int:
 
     # 1. The daily search.
     read = failed = 0
-    for q in school.queries():
+    back = st.get("backfill", {})
+    if a.since and back.get("since") != a.since:
+        back = {"since": a.since, "queries": school.queries(), "until": {}, "done": []}
+        st["backfill"] = back
+    # A new look back starts from now, so it covers the daily search too.
+    first_back = bool(a.since) and not back["until"] and not back["done"]
+    for q in [] if first_back else school.queries():
         key = hashlib.md5(q.encode()).hexdigest()[:12]  # stable across runs
         newest = st.get(key, "")
         starts = [{"since_id": newest}, {}] if newest else [{}]
@@ -520,7 +589,16 @@ def main() -> int:
                 if newest:
                     st[key] = newest
             break
+    if a.since:
+        n, bad = look_back(scan, back, a.max_backfill)
+        read += n
+        failed += bad
+        if first_back:  # the daily search continues from here
+            st.update({hashlib.md5(q.encode()).hexdigest()[:12]: top for q, top in back.pop("newest", {}).items()})
     print(f"Search: {read} posts read, {len(scan.recruits)} recruits saved")
+    save_json(RECRUITS, all_data)  # keep what's been paid for if a later step fails
+    save_json(STATE, state)
+    save_json(COACHES, coaches)
 
     # 2. Research new recruits, then recheck uncommitted ones weekly.
     used = 0
@@ -544,13 +622,21 @@ def main() -> int:
     used += hudl
     print(f"Hudl: {sum(1 for r in scan.recruits.values() if r.get('hudl'))} of {len(scan.recruits)} recruits; {hudl} posts read")
 
+    # 4. High schools, from each recruit's Hudl page or X bio. Free: no X calls.
+    for r in scan.recruits.values():
+        find_school(r)
+    print(f"High schools: {sum(1 for r in scan.recruits.values() if r.get('hs'))} of {len(scan.recruits)} recruits")
+
     save_json(RECRUITS, all_data)
     save_json(STATE, state)
     save_json(COACHES, coaches)
     write_page(school)
     if a.report and scan.new:
         from pathlib import Path
-        Path(a.report).write_text(f"### {school.name} recruiting ({len(scan.new)})\n" + "\n".join(scan.new) + "\n", encoding="utf-8")
+        lines = scan.new[:100]
+        if len(scan.new) > 100:  # a look back can find more than a GitHub issue can hold
+            lines.append(f"- …and {len(scan.new) - 100} more on the recruiting page")
+        Path(a.report).write_text(f"### {school.name} recruiting ({len(scan.new)})\n" + "\n".join(lines) + "\n", encoding="utf-8")
     est = (read + used) * 0.005
     print(f"Estimated X cost this run: ${est:.2f}")
     return 1 if failed else 0  # results are saved either way; the Action shows the failure
@@ -581,6 +667,12 @@ def write_page(school: School) -> None:
             seen.add(k)
             uniq.append({"s": school.school_name(o["school"]), "u": o["url"], "d": o["date"],
                          "w": o["type"] == "walk-on offer"})
+        hs = r.get("hs") or {}
+        uil = classify_school(hs)
+        # Show the city when the name alone is unclear: "United (Beaumont)".
+        city = hs.get("city", "") if hs.get("city", "").lower() not in hs.get("name", "").lower() else ""
+        if hs.get("state") not in ("TX", "", None):
+            city = ", ".join(x for x in (hs.get("city"), hs["state"]) if x)
         c = r.get("commit") or {}
         status = "Committed" if c.get("mine") else ("Elsewhere" if c else "Offered")
         out.append({
@@ -593,6 +685,7 @@ def write_page(school: School) -> None:
             "off": uniq, "portal": portal.get(r["u"].lower(), ""),
             "seen": r.get("first_seen", ""), "chk": r.get("checked", ""),
             "hudl": r.get("hudl", ""),
+            "hs": hs.get("name", ""), "hc": city, "uc": uil.get("class", ""), "ud": uil.get("division", ""),
         })
     data = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "school": school.name, "recruits": out}

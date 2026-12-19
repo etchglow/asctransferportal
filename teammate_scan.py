@@ -82,7 +82,7 @@ POSITIONS = {
     "RB": r"rb|hb|fb|running ?back|halfback|fullback",
     "WR": r"wr|wide ?receiver|receiver|slot",
     "TE": r"te|tight ?end",
-    "OL": r"ol|ot|og|offensive ?line(?:man)?|guard|center",
+    "OL": r"i?ol|ot|og|offensive ?line(?:man)?|guard|center",
     "DL": r"dl|dt|de|nt|edge|defensive ?(?:line(?:man)?|tackle|end)|nose ?tackle",
     "LB": r"lb|olb|ilb|mlb|linebacker",
     "DB": r"db|cb|fs|ss|safety|corner(?:back)?|nickel|defensive ?back",
@@ -91,9 +91,13 @@ POSITIONS = {
 _POS_RE = {g: re.compile(rf"(?<![a-z])(?:{p})(?![a-z])", re.I) for g, p in POSITIONS.items()}
 
 
+_WEIGHT = re.compile(r"(?<!\d)[1-9]\d\d[\s-]*lbs?(?![a-z])", re.I)  # "280lb" isn't a linebacker
+
+
 def pos_groups(text: str) -> set[str]:
     """Position groups named in text: 'DT/NT/DE' -> {'DL'}; 'Defensive Back' -> {'DB'}."""
-    return {g for g, r in _POS_RE.items() if r.search(text or "")}
+    text = _WEIGHT.sub(" ", text or "")
+    return {g for g, r in _POS_RE.items() if r.search(text)}
 
 
 # A screenshot of the player's NCAA Transfer Portal record: "Transfer Portal" plus the
