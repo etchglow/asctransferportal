@@ -2827,9 +2827,52 @@
    "u": "jorgitoserna",
    "id": "1421284444393050112",
    "first_seen": "2026-12-18",
-   "offers": [],
+   "offers": [
+    {
+     "school": "Ottawa University Arizona",
+     "url": "https://x.com/jorgitoserna/status/2130005586494550231",
+     "date": "2026-12-07",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Ottawa University Arizona",
+     "url": "https://x.com/jorgitoserna/status/2130005289793384458",
+     "date": "2026-12-07",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "@Widener_FB",
+     "url": "https://x.com/jorgitoserna/status/2004335788004385123",
+     "date": "2025-12-25",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "@HPUFootball",
+     "url": "https://x.com/jorgitoserna/status/1934765104018653432",
+     "date": "2025-06-17",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "@HPUFootball",
+     "url": "https://x.com/jorgitoserna/status/1934756712323400068",
+     "date": "2025-06-16",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "@mcPherson",
+     "url": "https://x.com/jorgitoserna/status/1870299804804538657",
+     "date": "2024-12-21",
+     "type": "offer",
+     "from": "tag"
+    }
+   ],
    "name": "jorge serna",
-   "bio": "Top 1% ELITE ATH (9🅾️)\n🏈 D2 LB | TRANSFER PORTAL\n6’1” | 220-250 LBS | 3.4 GPA\n4 YEARS ELIGIBILITY‼️ https://t.co/dMyYr2dIpK\nSTATECHAMP DISCUS 50m\n5YR EL",
+   "bio": "Top 1% ELITE ATH (9🅾️)\n🏈 D2 LB | TRANSFER PORTAL\n6’1” | 220-250 LBS | 3.4 GPA\n4 YEARS ELIGIBILITY‼️ https://t.co/dMyYr2dIpK \nSTATECHAMP DISCUS 50m\n5YR EL",
    "pos": "LB",
    "hudl": "https://www.hudl.com/profile/19336654",
    "hudl_src": "https://hudl.com/v/2LevNb",
@@ -2844,6 +2887,69 @@
     "city": "San Antonio",
     "state": "TX",
     "from": "hudl"
+   },
+   "last_id": "2134043480276009063",
+   "checked": "2026-12-19",
+   "researched": "2026-12-19"
+  },
+  "tremaynec_5": {
+   "u": "TremayneC_5",
+   "id": "1733715373806010368",
+   "first_seen": "2026-12-19",
+   "offers": [
+    {
+     "school": "Ottawa University",
+     "url": "https://x.com/TremayneC_5/status/2064018616903668161",
+     "date": "2026-06-08",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Samford University",
+     "url": "https://x.com/TremayneC_5/status/2054612488931430583",
+     "date": "2026-05-13",
+     "type": "offer",
+     "from": "post"
+    }
+   ],
+   "name": "Tremayne Cartwright",
+   "bio": "Tremayne Cartwright| Class 27’ Cypress Creek | TE/Slot | 6’3 230| 5.1 GPA| AP/DC course taker| 2x 1st Team All-District | [email]| 📲 [phone] |",
+   "pos": "TE/WR",
+   "offer": {
+    "url": "https://x.com/TremayneC_5/status/2133267377861099748",
+    "date": "2026-12-16",
+    "type": "offer",
+    "text": "After a great conversation, I am blessed with the opportunity to play at University Of Mary Hardin-Baylor. https://t.co/E3lWX4sIOt"
+   },
+   "last_id": "2133311055979852214",
+   "checked": "2026-12-19",
+   "researched": "2026-12-19",
+   "hudl_checked": "2026-12-19"
+  },
+  "bdaguizan50": {
+   "u": "BDaguizan50",
+   "id": "1898387224762155008",
+   "first_seen": "2026-12-19",
+   "offers": [],
+   "name": "Billy Jr Daguizan",
+   "bio": "🎓C/O 27'| TAYLOR HS| OFFENSIVE TACKLE, DEFENSIVE END, LINEBACKER| 💪6'2 215LBS|SWISS ARMY KNIFE 🇨🇭🗡️|📚GPA 3.4| 📧E:[email]|",
+   "cls": "2027",
+   "pos": "DL/LB",
+   "offer": {
+    "url": "https://x.com/BDaguizan50/status/2132911442747609476",
+    "date": "2026-12-15",
+    "type": "offer",
+    "text": "Just received an offer from the University Of Mary-Hardin Baylor. Thank you Coach Brace @Coach_Brace @officialflow32 @coachjknightOL @Recruit_Taylor https://t.co/jFj6fagbGt"
+   },
+   "last_id": "2132911442747609476",
+   "checked": "2026-12-19",
+   "researched": "2026-12-19",
+   "hudl_checked": "2026-12-19",
+   "hs": {
+    "name": "TAYLOR",
+    "city": "",
+    "state": "TX",
+    "from": "bio"
    }
   }
  }
