@@ -85,7 +85,7 @@ Useful extras:
 | `recruits.py`, `recruits_template.html` | The UMHB recruiting search and its page. |
 | `data/recruits.json`, `docs/recruits.html` | Recruits, their UMHB offer or commitment, and their other offers; the recruiting page. |
 | `high_school.py`, `uil_schools.py`, `data/uil_football.csv` | Finds a recruit's high school; builds the list of UIL football classes and divisions. |
-| `data/colleges.csv` | College names, X accounts and other spellings, used for recruits' offers. |
+| `data/colleges.csv` | College names, X accounts and other spellings, used for offers on both pages. |
 | `data/recruit_state.json` | Where the recruiting search left off. |
 | `data/x_state.json`, `data/teammate_state.json` | Where each search left off, so runs only read new posts. |
 

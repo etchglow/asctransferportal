@@ -51,7 +51,8 @@ COACHY = re.compile(r"coach|^c_|^cb_", re.I)
 def school_named(text: str) -> str:
     """Best guess at the school a post names: text after 'offer from'/'committed to', else the
     account tagged there, else the first tagged account that doesn't look like a coach's."""
-    text = text.replace("\xa0", " ")
+    text = re.sub(r"\bUniv?\.? of\b", "University of", text.replace("\xa0", " "))
+    text = re.sub(r"\b(St|Mt|Univ?)\.(?= [A-Z])", r"\1", text)  # this full stop doesn't end the name
     m = SCHOOL_AFTER.search(text)
     if m:
         return tidy_school(m.group("school"))

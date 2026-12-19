@@ -17,6 +17,7 @@ import json
 import re
 from pathlib import Path
 
+from colleges import Colleges
 from player_updates import read_updates, school_in_image, school_named, tidy_school
 from x_search import DATA, known_handles, load_aggregators, load_watchlist, read_posts, redact, tagged_players
 
@@ -159,23 +160,28 @@ def build() -> list[dict]:
         row["override"] = o
 
     # Offers and commitments players announced this season (found by teammate_scan.py).
+    colleges = Colleges()  # one spelling per college
     news: dict[tuple[str, str], list[dict]] = {}
     for u in sorted(read_updates(), key=lambda u: u.get("created_at", "")):
         if (u.get("created_at") or "") >= season_start:
             # Read the school from the post again, so offers saved by an older version of the
             # rules pick up later fixes. A school read from the graphic is kept as it is.
             # The graphic's saved text is re-read the same way when the post doesn't name it.
-            in_post = school_named(u.get("text", ""))
+            in_post = colleges.name(school_named(u.get("text", "")))
+            if in_post.startswith("@"):
+                in_post = colleges.tagged(u["text"]) or in_post
             in_image = ""
             if u.get("image_text") and (not in_post or in_post.startswith("@")):
                 in_image = school_in_image(u["image_text"], aliases.get(u["school_id"], []), u.get("name", ""))
-            if in_post and not in_post.startswith("@"):
+            if u.get("school_from") == "manual":
+                pass  # corrected by hand in player_updates.jsonl
+            elif in_post and not in_post.startswith("@"):
                 u["school"] = in_post
             elif in_image:
                 u["school"] = in_image
             elif u.get("school_from") != "image":
                 u["school"] = in_post or u.get("school", "")
-            u["school"] = tidy_school(u["school"])
+            u["school"] = colleges.name(tidy_school(u["school"]))
             news.setdefault((u["school_id"], u["name"].lower()), []).append(u)
 
     out = []
