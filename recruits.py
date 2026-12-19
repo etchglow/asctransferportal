@@ -23,11 +23,15 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
+import http.client
 import datetime as dt
 import json
 import re
 import sys
 import time
+import urllib.parse
+import urllib.request
 
 from player_updates import classify, school_in_image
 from teammate_scan import find_tesseract, ocr_image, pos_groups
@@ -44,9 +48,9 @@ RESEARCH_YEARS = 2
 TERMS = "(offer OR offered OR committed OR commit OR commitment OR PWO)"
 
 POST_PARAMS = {
-    "tweet.fields": "created_at,author_id,attachments,note_tweet",
+    "tweet.fields": "created_at,author_id,attachments,note_tweet,entities",
     "expansions": "author_id,attachments.media_keys",
-    "user.fields": "username,name,description",
+    "user.fields": "username,name,description,entities,url",
     "media.fields": "type,url",
 }
 
@@ -122,6 +126,41 @@ def text_of(t: dict) -> str:
     return (t.get("note_tweet") or {}).get("text") or t.get("text", "")
 
 
+HUDL_ID = re.compile(r"hudl\.com/(?:athlete/|profile/|video/3/)(\d+)", re.I)
+
+
+def profile_urls(u: dict) -> list[str]:
+    """Links in an X profile (website field, then bio), expanded from t.co."""
+    ent = u.get("entities") or {}
+    urls = [x.get("expanded_url", "") for part in ("url", "description")
+            for x in (ent.get(part) or {}).get("urls", [])]
+    # Some bios give only the end of the link: "profile/20381361".
+    m = re.search(r"(?<![\w/])/?profile/(\d{6,10})\b", u.get("description", ""))
+    return urls + ([f"https://www.hudl.com/profile/{m.group(1)}"] if m else [])
+
+
+def post_urls(t: dict) -> list[str]:
+    parts = [t.get("entities") or {}, (t.get("note_tweet") or {}).get("entities") or {}]
+    return [x.get("unwound_url") or x.get("expanded_url", "") for e in parts for x in e.get("urls", [])]
+
+
+def is_hudl(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return host == "hudl.com" or host.endswith(".hudl.com")
+
+
+def open_hudl(url: str) -> tuple[str, str]:
+    """(final address, page title) of a Hudl link; ('', '') if it doesn't open."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as res:
+            m = re.search(r"<title[^>]*>(.*?)</title>", res.read(500_000).decode("utf-8", "ignore"), re.S)
+            return res.url, html.unescape(m.group(1)).strip() if m else ""
+    except (OSError, ValueError, http.client.HTTPException) as e:
+        print(f"  Hudl link didn't open: {url} ({e})")
+        return "", ""
+
+
 def photos_of(t: dict, media: dict) -> list[str]:
     return [media[k]["url"] for k in t.get("attachments", {}).get("media_keys", [])
             if k in media and media[k].get("type") == "photo" and media[k].get("url")][:4]
@@ -153,6 +192,27 @@ def search(query: str, budget: int, params: dict, endpoint: str = "recent"):
 NOT_SELF = re.compile(r"\bcongrat|\bshout ?out\b|\bproud of\b|\bwelcome (?:to|the)\b|\bhuge for\b", re.I)
 COACH_BIO = re.compile(r"\b(?:coach|coordinator|recruiting|athletic director|AD at|scout)\b", re.I)
 
+# Promoters, scouting services and media that announce other people's offers.
+PROMO_BIO = re.compile(r"\b(?:promotions?|evaluations?|prospects|scouting|recruits|exposure|media|"
+                       r"news|coverage|rankings|analyst|reporter|photograph\w*)\b", re.I)
+FIRST_PERSON = re.compile(r"\b(?:I|I[\u2019']?(?:m|ve)|my|me|blessed|honou?red|thankful|grateful|humbled|excited)\b|#?agtg", re.I)
+# "ATH Colten Smith from Lexington HS (TX) received an offer": news about a named player.
+THIRD_PERSON = re.compile(r"\b([A-Z][\w\u2019'.-]+ [A-Z][\w\u2019'.-]+)(?:,? (?:\([^)\n]*\)|(?:from|of|out of|at) [^!\n]{1,60}?))?"
+                          r" (?:has |have |just |also |officially )*(?:received?s?|earn(?:s|ed)|pick(?:s|ed) up|land(?:s|ed)|"
+                          r"gets|got|commit(?:s|ted))\b")
+
+
+def about_someone_else(text: str, name: str, bio: str) -> bool:
+    """True for a post announcing another player's offer, not the author's own. A promoter-style
+    bio only counts without a class year, since recruits' bios can say "media" or "prospects" too."""
+    if FIRST_PERSON.search(text):
+        return bool(PROMO_BIO.search(bio) and not BIO_CLASS.search(bio))
+    m = THIRD_PERSON.search(text)
+    if m and not set(m.group(1).lower().split()) & set(name.lower().split()):
+        return True
+    return bool(PROMO_BIO.search(bio) and not BIO_CLASS.search(bio))
+
+
 BIO_CLASS = re.compile(r"(?:class of|c/o|co)\s*'?\s*(?:20)?(2\d)\b|(?<!\d)'(2\d)\b|\b(20[23]\d)\b(?!\s*-)", re.I)
 
 
@@ -168,7 +228,10 @@ def bio_facts(bio: str) -> dict:
 
 
 class Scan:
-    def __init__(self, school: School, tess: str | None, skip_authors: set[str], coaches: dict) -> None:
+    def __init__(self, school: School, tess: str | None, skip_authors: set[str], coaches: dict,
+                 promoters: set[str] = frozenset()) -> None:
+        self.promoters = promoters      # known aggregators: their posts are credited to the player named
+        self.looked_up = 0
         self.s, self.tess, self.skip, self.coaches = school, tess, skip_authors, coaches
         self.recruits = load_json(RECRUITS, {}).setdefault(school.id, {})
         self.new: list[str] = []        # report lines
@@ -202,7 +265,46 @@ class Scan:
         r["name"] = u.get("name", r.get("name", ""))
         r["bio"] = redact(u.get("description", r.get("bio", "")))[:300]
         r.update({k: v for k, v in bio_facts(r["bio"]).items() if v})
+        self.set_hudl(r, profile_urls(u), own=True)
         return r
+
+    @staticmethod
+    def set_hudl(r: dict, urls: list[str], own: bool) -> None:
+        """Save the recruit's Hudl profile. A link in their X profile always counts; one in a post
+        only if there's none yet and the Hudl page has their name (players share teammates' film)."""
+        url = next((x for x in urls if is_hudl(x)), "")
+        if not url or url == r.get("hudl_src") or (not own and r.get("hudl")):
+            return
+        final, title = url, ""
+        if not own or not HUDL_ID.search(url):
+            final, title = open_hudl(url)
+        if not own:
+            names = [w for w in re.findall(r"[a-z]+", r.get("name", "").lower()) if len(w) > 2]
+            if not any(re.search(rf"\b{w}\b", title.lower()) for w in names):
+                return
+        m = HUDL_ID.search(final)
+        if m:
+            r["hudl"] = f"https://www.hudl.com/profile/{m.group(1)}"
+        elif own and not r.get("hudl"):
+            r["hudl"] = url  # didn't open just now; the link itself still works for a visitor
+        else:
+            return
+        r["hudl_src"] = url
+
+    def find_hudl(self, r: dict) -> int:
+        """Look for a Hudl link in the recruit's own posts. Returns posts read."""
+        r["hudl_checked"] = today()
+        q, n = f'from:{r["u"]} url:"hudl.com" -is:retweet', 0
+        try:
+            rows = list(search(q, 10, {}, "all"))
+        except SystemExit as e:
+            print(f"  Hudl search failed for @{r['u']}: {str(e)[:120]}")
+            return 0
+        for t, u, _ in rows:
+            n += 1
+            self.set_hudl(r, profile_urls(u), own=True)
+            self.set_hudl(r, post_urls(t), own=False)
+        return n
 
     @staticmethod
     def add_offer(r: dict, school: str, t: dict, kind: str, src: str) -> bool:
@@ -213,17 +315,75 @@ class Scan:
                             "type": kind, "from": src})
         return True
 
+    def find_player(self, name: str, text: str) -> dict | None:
+        """The tagged account belonging to the player a promoter's post names, from X profiles."""
+        tags = [h for h in dict.fromkeys(x.lower() for x in re.findall(r"@(\w{1,15})", text))
+                if h not in self.skip and h not in self.s.accounts() and h not in self.s.team_names
+                and "coach" not in h][:10]
+        if not tags:
+            return None
+        try:
+            users = call_api("users/by", {"usernames": ",".join(tags), "user.fields": POST_PARAMS["user.fields"]}).get("data", [])
+        except SystemExit as e:
+            print(f"  profile lookup failed for {name}: {str(e)[:120]}")
+            return None
+        self.looked_up += len(users)
+        words = [re.sub(r"[^a-z]", "", w) for w in name.lower().split()]
+        for u in users:
+            own = re.sub(r"[^a-z]", "", (u.get("name", "") + u["username"]).lower())
+            if all(w in own for w in words) and not COACH_BIO.search(u.get("description", "")):
+                return u
+        return None
+
+    def credit(self, t: dict, u: dict, text: str) -> None:
+        """A promoter's post about a player's offer from this school: save the player, not the promoter."""
+        # classify() expects a player's own wording; put news wording in the same form.
+        plain = re.sub(r"\bcommits to\b", "committed to", text, flags=re.I)
+        plain = re.sub(r"\b(?:receives|earns|earned|lands|landed|gets|got|picks up|picked up)\b(?=[^.!\n]{0,30}\boffer)",
+                       "received", plain, flags=re.I)
+        c, m = classify(plain), THIRD_PERSON.search(text)
+        if not c or not m or not self.s.is_me(self.s.school_name(c[1])):
+            return
+        kind, name = c[0], m.group(1)
+        url = f'https://x.com/{u["username"]}/status/{t["id"]}'
+        date = t.get("created_at", "")[:10]
+        what = "committed to" if kind == "commit" else f"{kind} from"
+        via = f"via [@{u['username']}]({url})"
+        player = self.find_player(name, text)
+        if not player:
+            print(f"  {name}: {what} {self.s.name} per @{u['username']}, but no matching account is tagged")
+            self.new.append(f"- **{name}** {what} {self.s.name} · {via} (X account not found, so not on the page)")
+            return
+        known = player["username"].lower() in self.recruits
+        r = self.record(player)
+        info = {"url": url, "date": date, "type": kind, "text": redact(text)[:280], "via": u["username"]}
+        news = not known
+        if kind == "commit" and (r.get("commit") or {}).get("date", "") < date:
+            news = news or not (r.get("commit") or {}).get("mine")
+            r["commit"] = {"school": self.s.name, "url": url, "date": date, "mine": True}
+        if not r.get("offer"):
+            r["offer"] = info
+            news = True
+        if news:
+            self.new.append(f"- **{r['name']}** ([@{r['u']}](https://x.com/{r['u']})) {what} {self.s.name} · {via}")
+
     def handle(self, t: dict, u: dict, media: dict, from_search: bool) -> None:
         """One offer/commitment post by its author (the recruit)."""
         if not u.get("username"):
             return
         author = u["username"].lower()
+        text = text_of(t)
+        if from_search and (author in self.promoters or (
+                author not in self.skip and author not in self.recruits and author not in self.s.accounts()
+                and about_someone_else(text, u.get("name", ""), u.get("description", "")))):
+            self.credit(t, u, text)
+            return
         if author in self.skip or author in self.s.accounts():
             return
-        text = text_of(t)
         if author not in self.recruits and (NOT_SELF.search(text) or COACH_BIO.search(u.get("description", ""))
-                                            or re.search(r"coach", author)):
-            return  # a coach, parent or fan congratulating someone, not the recruit's own post
+                                            or re.search(r"coach", author)
+                                            or about_someone_else(text, u.get("name", ""), u.get("description", ""))):
+            return  # a coach, parent, fan or promoter posting about someone else
         c = classify(text)
         if not c:
             return
@@ -243,6 +403,7 @@ class Scan:
         if mine:
             school = self.s.name
             self.learn_coaches(text)
+        self.set_hudl(r, post_urls(t), own=False)
         url = f'https://x.com/{u["username"]}/status/{t["id"]}'
         date = t.get("created_at", "")[:10]
         if kind == "commit":
@@ -256,7 +417,8 @@ class Scan:
                 r["offer"] = {"url": url, "date": date, "type": "commit", "text": redact(text)[:280]}
             return
         if mine:
-            if not r.get("offer") or r["offer"].get("type") == "commit":
+            # The recruit's own post replaces a commitment or a promoter's post.
+            if not r.get("offer") or r["offer"].get("type") == "commit" or r["offer"].get("via"):
                 r["offer"] = {"url": url, "date": date, "type": kind, "text": redact(text)[:280]}
                 if not known:
                     self.new.append(f"- **{r['name']}** ([@{r['u']}](https://x.com/{r['u']})) "
@@ -301,6 +463,7 @@ def main() -> int:
     ap.add_argument("--school", default="umhb")
     ap.add_argument("--max-posts", type=int, default=100, help="daily search cap (posts)")
     ap.add_argument("--max-research", type=int, default=200, help="per-recruit lookups cap (posts)")
+    ap.add_argument("--max-hudl", type=int, default=50, help="Hudl link lookups cap (posts)")
     ap.add_argument("--report", help="write new offers/commitments (markdown) here")
     ap.add_argument("--page-only", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -325,7 +488,10 @@ def main() -> int:
     tess = find_tesseract()
     if not tess:
         print("Tesseract not found; offer graphics won't be read.")
-    scan = Scan(school, tess, skip, coaches)
+    scan = Scan(school, tess, skip, coaches, {h.lower() for h in load_aggregators()})
+    for h in [h for h in scan.recruits if h in skip]:  # saved before it was listed as an aggregator
+        print(f"Removing @{h}: not a recruit")
+        del scan.recruits[h]
     all_data = load_json(RECRUITS, {})
     all_data[school.id] = scan.recruits
     state = load_json(STATE, {})
@@ -363,7 +529,16 @@ def main() -> int:
             print(f"Research cap reached; {len(todo)} recruits waiting for the next run")
             break
         used += scan.research(r, min(40, a.max_research - used))
-    print(f"Research: {used} posts read; {scan.ocr} images read")
+    print(f"Research: {used} posts read; {scan.ocr} images read; {scan.looked_up} profiles looked up")
+
+    # 3. Hudl links for recruits whose X profile has none, at most once a month each.
+    month_ago = (dt.date.today() - dt.timedelta(days=30)).isoformat()
+    hudl = 0
+    for r in scan.recruits.values():
+        if not r.get("hudl") and r.get("hudl_checked", "") <= month_ago and hudl < a.max_hudl:
+            hudl += scan.find_hudl(r)
+    used += hudl
+    print(f"Hudl: {sum(1 for r in scan.recruits.values() if r.get('hudl'))} of {len(scan.recruits)} recruits; {hudl} posts read")
 
     save_json(RECRUITS, all_data)
     save_json(STATE, state)
@@ -413,6 +588,7 @@ def write_page(school: School) -> None:
             "cs": school.school_name(c.get("school", "")), "cu": c.get("url", ""), "cd": c.get("date", ""),
             "off": uniq, "portal": portal.get(r["u"].lower(), ""),
             "seen": r.get("first_seen", ""), "chk": r.get("checked", ""),
+            "hudl": r.get("hudl", ""),
         })
     data = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "school": school.name, "recruits": out}

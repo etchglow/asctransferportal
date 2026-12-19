@@ -251,7 +251,7 @@ function row(r) {
   return `<tr class="p ${open === r.u ? 'open' : ''}" data-u="${esc(r.u)}">
     <td class="c-status"><span class="st ${STC[r.st]}">${esc(r.st === 'Committed' ? 'Committed' : r.st === 'Elsewhere' ? 'Elsewhere' : 'Offered')}</span></td>
     <td class="c-player"><div class="name">${esc(r.n)}${r.portal ? `<span class="portal" title="On the ASC transfer portal tracker (${esc(r.portal)})">Portal</span>` : ''}</div>
-      <div class="sub">${h ? `@${h}` : ''}<span class="m-only">${[r.pos, r.cls].filter(Boolean).map(x => ' · ' + esc(x)).join('')}</span></div>
+      <div class="sub">${h ? `@${h}` : ''}${r.hudl ? ` · <a href="${safeUrl(r.hudl)}" target="_blank" rel="noopener">Hudl</a>` : ''}<span class="m-only">${[r.pos, r.cls].filter(Boolean).map(x => ' · ' + esc(x)).join('')}</span></div>
       ${r.bio ? `<div class="bio">${esc(r.bio)}</div>` : ''}</td>
     <td class="c-pos">${r.pos ? `<span class="pos">${esc(r.pos)}</span>` : '<span class="none">–</span>'}</td>
     <td class="c-cls num">${esc(r.cls) || '<span class="none">–</span>'}</td>
@@ -268,6 +268,7 @@ function detail(r) {
       <div class="links">${r.ou ? `<a href="${safeUrl(r.ou)}" target="_blank" rel="noopener">Offer post</a>` : ''}
         ${r.cu ? `<a href="${safeUrl(r.cu)}" target="_blank" rel="noopener">Commitment post</a>` : ''}
         ${h ? `<a href="https://x.com/${h}" target="_blank" rel="noopener">@${h} on X</a>` : ''}
+        ${r.hudl ? `<a href="${safeUrl(r.hudl)}" target="_blank" rel="noopener">Hudl film</a>` : ''}
         ${r.portal ? `<a href="./#q=${encodeURIComponent(r.n)}">Portal tracker</a>` : ''}</div></div>
     <div><h4>Other offers (${r.off.length})</h4>${all ? `<ul class="ol">${all}</ul>` : '<span class="none">None posted</span>'}</div>
     <div><h4>Bio</h4><div style="font-size:13px">${esc(r.bio) || '<span class="none">–</span>'}</div>
