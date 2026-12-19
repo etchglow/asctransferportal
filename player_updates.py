@@ -32,24 +32,35 @@ WALK_ON = re.compile(r"walk[- ]?on|\bPWO\b", re.I)
 # The school, written after "offer from", "committed to", etc. Stops at punctuation, a line
 # break, a hashtag, a mention, an emoji or a link.
 _END = r"(?=[!.,;:?\n#@|(]|\s+(?:and|to play|for|after|i |🙏)|\s*https?://|\s*[\U0001F300-\U0001FAFF☀-➿]|$)"
+_OFFERED = r"offer (?:(?:as an?\s+)?\(?PWO\)? (?:for|from|to|at)|to play (?:football )?(?:at|for)|from|by|to)"
 SCHOOL_AFTER = re.compile(
-    r"(?i:offer (?:from|by)|committed to|commitment to|commit(?:ting)? to|offered by)\s+(?i:the\s+)?"
+    rf"(?i:{_OFFERED}|committed to|commitment to|commit(?:ting)? to|offered by)\s+(?i:the\s+)?"
     r"(?P<school>[A-Z0-9][\w&'’.\- ]{1,48}?)" + _END)
 MENTION = re.compile(r"@(\w{1,15})")
 # "offer from @GracelandFB": the account right after the phrase is the school's.
-MENTION_AFTER = re.compile(r"(?i:offer (?:from|by)|committed to|commit(?:ting)? to|offered by)\s+@(\w{1,15})")
+MENTION_AFTER = re.compile(rf"(?i:{_OFFERED}|committed to|commit(?:ting)? to|offered by)\s+@(\w{{1,15}})")
+# The same in lowercase: "an offer from blinn junior college", "to play at the next level from
+# Graceland university". Needs a word like "college", so ordinary sentences don't match.
+_LW = r"(?!(?:from|at|to|for|the|by|my|an?|next|level|play|with|and|in|this|their)\b)[\w&'’.-]+"
+LOWER_AFTER = re.compile(
+    rf"(?i)\b(?:offer|committed|commitment)\b[^.!?\n@]{{0,60}}?\b(?:from|at|to|for|by)\s+(?:the\s+)?"
+    rf"(?P<school>university of(?: {_LW}){{1,4}}|(?:{_LW}\s+){{1,4}}(?:university|college|state)\b)")
 COACHY = re.compile(r"coach|^c_|^cb_", re.I)
 
 
 def school_named(text: str) -> str:
     """Best guess at the school a post names: text after 'offer from'/'committed to', else the
     account tagged there, else the first tagged account that doesn't look like a coach's."""
+    text = text.replace("\xa0", " ")
     m = SCHOOL_AFTER.search(text)
     if m:
         return tidy_school(m.group("school"))
     m = MENTION_AFTER.search(text)
     if m:
         return "@" + m.group(1)
+    m = LOWER_AFTER.search(text)
+    if m:
+        return tidy_school(m.group("school"))
     for h in MENTION.findall(text):
         if not COACHY.search(h):
             return "@" + h
@@ -59,7 +70,7 @@ def school_named(text: str) -> str:
 SMALL_WORDS = {"of", "at", "the", "and", "in"}
 UPPER_WORDS = {"a&m", "ut", "utsa", "utep", "smu", "tcu", "byu", "ucla", "usc", "lsu", "unlv",
                "nmsu", "umhb", "etbu", "hpu", "ul", "ccu"}
-FILLER = re.compile(r"^(?:the|an?)\s+|\s+(?:football|fb|athletics)$|\s+(?:program|team)$", re.I)
+FILLER = re.compile(r"^(?:the|an?|division \d|d[123])\s+|\s+(?:football|fb|athletics)$|\s+(?:program|team)$", re.I)
 
 
 def tidy_school(name: str) -> str:

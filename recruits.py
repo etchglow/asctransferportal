@@ -33,6 +33,7 @@ import time
 import urllib.parse
 import urllib.request
 
+from colleges import Colleges
 from high_school import classify_school, from_bio, from_hudl, hudl_text
 from player_updates import MENTION_AFTER, classify, school_in_image
 from teammate_scan import find_tesseract, ocr_image, pos_groups
@@ -92,6 +93,9 @@ class School:
         self.alias_re = re.compile(r"(?<![A-Za-z])(?:" + "|".join(
             re.escape(a) for a in sorted(self.aliases, key=len, reverse=True)) + r")(?![A-Za-z])", re.I)
         # Any ASC team account -> school name, for offers that only tag the team.
+        self.colleges = Colleges()
+        self.asc = [(x["name"], re.compile(r"\b(?:" + "|".join(re.escape(a) for a in [x["name"], *x["aliases"]]) + r")\b", re.I))
+                    for x in all_schools]
         self.team_names = {h.lower(): x["name"] for x in all_schools for h in x.get("team_x", [])}
 
     def accounts(self) -> list[str]:
@@ -124,6 +128,14 @@ class School:
         out.append(batch)
         return [f'{TERMS} ({" OR ".join(b)}) -is:retweet {excl}' for b in out if b]
 
+    def readable(self, name: str) -> bool:
+        """Is a name read from a graphic usable? Not "College", "Aust X College" or "Golden Wolves"."""
+        if self.school_name(name) != name or name in self.colleges.names.values():
+            return True
+        words = name.split()
+        return len(words) > 1 and all(len(w) > 1 for w in words) and bool(
+            re.search(r"\b(?:university|college|state|tech|institute)\b", name, re.I))
+
     def school_name(self, school: str) -> str:
         """'@CruFootball' -> 'Mary Hardin-Baylor'; other names unchanged."""
         if school.startswith("@"):
@@ -132,7 +144,11 @@ class School:
                 return self.team_names[h]
             if h in self.coaches:
                 return self.name
-        return school
+        else:
+            for name, pattern in self.asc:  # "Y Mcmurry Warhawks", "Howard Payne University"
+                if pattern.search(school):
+                    return name
+        return self.colleges.name(school)
 
 
 def text_of(t: dict) -> str:
@@ -427,13 +443,18 @@ class Scan:
         if not c:
             return
         kind, school = c
-        if school.startswith("@") and not MENTION_AFTER.search(text) and self.s.alias_re.search(text):
-            school = self.s.name  # the post names the school; the tag is just someone it thanks
+        if not MENTION_AFTER.search(text) and (not school or school.startswith("@")):
+            # No school right after "offer from", so any account found is just someone the post thanks.
+            other = self.s.colleges.tagged(text)
+            school = self.s.name if self.s.alias_re.search(text) or (not other and self.s.mentioned(text)) else other
+        elif school.startswith("@") and not self.s.is_me(school) and self.s.school_name(school) == school \
+                and (author in self.recruits or self.s.mentioned(text)):
+            school = self.s.colleges.look_up(school[1:]) or school
         src = "post" if school and not school.startswith("@") else ("tag" if school else "")
         if not school or (school.startswith("@") and not self.s.is_me(school)
-                          and school[1:].lower() not in self.s.team_names):
+                          and self.s.school_name(school) == school):
             img, _ = self.image_school(t, media, u.get("name", ""))
-            if img:
+            if img and self.s.readable(img):
                 school, src = img, "image"
         school = self.s.school_name(school)
         mine = self.s.is_me(school) or (not school and from_search and self.s.mentioned(text))
