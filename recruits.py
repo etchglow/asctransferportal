@@ -46,7 +46,7 @@ MAX_QUERY = 512
 COACH_MIN = 3          # recruits' high schools that must tag a coach before the account is searched
 RECHECK_DAYS = 7
 RESEARCH_YEARS = 2
-TERMS = "(offer OR offered OR committed OR commit OR commitment OR PWO)"
+TERMS = "(offer OR offered OR committed OR commit OR commitment OR PWO OR (opportunity (blessed OR thankful OR grateful)))"
 
 POST_PARAMS = {
     "tweet.fields": "created_at,author_id,attachments,note_tweet,entities",
@@ -286,6 +286,21 @@ def sport_of(text: str, u: dict, school: School) -> str:
     return post_sport(hudl_text(r["hudl"]), school) if r.get("hudl") else ""
 
 
+# An offer without the word: "Blessed to have the opportunity to play at @UMHB". Not a player
+# looking back ("thankful for the opportunity to play here the past four years"), or a camp or visit.
+CHANCE = re.compile(r"\bopportunity\b.{0,60}?\b(?:play|continue|compete|further)\b", re.I | re.S)
+NOT_CHANCE = re.compile(r"\bhad the opportunity|\bpast\b|\blast\b|\byears? (?:at|here|with|of my)|\bseasons?\b|\bmy time\b|"
+                        r"\benter(?:ed|ing)?\b|\bcamps?\b|\bvisit|\bopportunity to coach|\bgame ?day\b|\btonight\b|\bplayoffs?\b", re.I)
+
+
+def chance(text: str, school: School) -> tuple[str, str] | None:
+    """An offer from this school worded as an opportunity to play there, else None."""
+    if CHANCE.search(text) and not NOT_CHANCE.search(text) and school.mentioned(text) \
+            and re.search(r"\b(?:blessed|thankful|grateful|excited|honored)\b", text, re.I):
+        return "offer", school.name
+    return None
+
+
 class Scan:
     def __init__(self, school: School, tess: str | None, skip_authors: set[str],
                  promoters: set[str] = frozenset()) -> None:
@@ -439,7 +454,7 @@ class Scan:
                                             or re.search(r"coach", author)
                                             or about_someone_else(text, u.get("name", ""), u.get("description", ""))):
             return  # a coach, parent, fan or promoter posting about someone else
-        c = classify(text)
+        c = classify(text) or chance(text, self.s)
         if not c:
             return
         kind, school = c
