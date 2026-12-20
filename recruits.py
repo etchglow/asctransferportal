@@ -242,7 +242,7 @@ def about_someone_else(text: str, name: str, bio: str) -> bool:
     return bool(PROMO_BIO.search(bio) and not BIO_CLASS.search(bio))
 
 
-BIO_CLASS = re.compile(r"(?:class of|c/o|co)\s*'?\s*(?:20)?(2\d)\b|(?<!\d)'(2\d)\b|\b(20[23]\d)\b(?!\s*-)", re.I)
+BIO_CLASS = re.compile(r"(?:class(?: of)?|c/o|co)\s*'?\s*(?:20)?(2\d)\b|(?<!\d)'(2\d)\b|\b(20[23]\d)\b(?!\s*-)", re.I)
 
 
 def bio_facts(bio: str, name: str = "") -> dict:
@@ -256,6 +256,9 @@ def bio_facts(bio: str, name: str = "") -> dict:
     groups = sorted(pos_groups(bio or "") | pos_groups(" ".join(re.findall(r"\b[A-Z]{2,4}\b", name or ""))))
     return {"cls": cls, "pos": "/".join(groups)}
 
+
+# A college player moving schools, by their bio: "D2 LB | TRANSFER PORTAL", "Transfer DT/NT".
+TRANSFER = re.compile(r"\btransfer\b|\bjuco\b", re.I)
 
 # Sports other than football. The first part also matches inside handles: "@CruSoftball".
 OTHER_SPORT = re.compile(r"softball|baseball|volleyball|basketball|hoops|soccer|lacrosse|tennis|golf|wrestl|cheer|"
@@ -559,6 +562,8 @@ def find_school(r: dict) -> None:
         cls = hs.pop("cls", "")
         if cls and not r.get("cls"):
             r["cls"] = cls
+        if hs["name"].isupper() and len(hs["name"]) > 4:
+            hs["name"] = hs["name"].title()  # "TAYLOR HS"
         r["hs"] = {**hs, "from": src}
 
 
@@ -768,6 +773,7 @@ def write_page(school: School) -> None:
             "oq": (r.get("offer") or {}).get("text", ""),
             "cs": school.school_name(c.get("school", "")), "cu": c.get("url", ""), "cd": c.get("date", ""),
             "off": uniq, "portal": portal.get(r["u"].lower(), ""),
+            "xf": bool(TRANSFER.search(r.get("bio", ""))),
             "seen": r.get("first_seen", ""), "chk": r.get("checked", ""),
             "hudl": r.get("hudl", ""),
             "hs": hs.get("name", ""), "hc": city, "uc": uil.get("class", ""), "ud": uil.get("division", ""),

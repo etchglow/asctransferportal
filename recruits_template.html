@@ -206,7 +206,7 @@ const match = (r, skip) => {
   if (S.others && !r.off.length) return false;
   if (S.portal && !r.portal) return false;
   if (S.q) { const q = S.q.toLowerCase();
-    const hay = [r.n, r.u, r.bio, r.cs, r.portal, r.hs, r.hc, uilOf(r), ...r.off.map(o => o.s)].join(' ').toLowerCase();
+    const hay = [r.n, r.u, r.bio, r.cs, r.portal, r.hs, r.hc, uilOf(r), r.xf ? 'transfer' : '', ...r.off.map(o => o.s)].join(' ').toLowerCase();
     if (!hay.includes(q)) return false; }
   return true;
 };
@@ -262,7 +262,7 @@ function row(r) {
   const offered = r.ou ? `<a href="${safeUrl(r.ou)}" target="_blank" rel="noopener">${fmt(r.od)}</a>${r.ow ? '<div class="walk" style="margin:0">walk-on</div>' : ''}` : '<span class="none">–</span>';
   return `<tr class="p ${open === r.u ? 'open' : ''}" data-u="${esc(r.u)}">
     <td class="c-status"><span class="st ${STC[r.st]}">${esc(r.st === 'Committed' ? 'Committed' : r.st === 'Elsewhere' ? 'Elsewhere' : 'Offered')}</span></td>
-    <td class="c-player"><div class="name">${esc(r.n)}${r.portal ? `<span class="portal" title="On the ASC transfer portal tracker (${esc(r.portal)})">Portal</span>` : ''}</div>
+    <td class="c-player"><div class="name">${esc(r.n)}${r.portal ? `<span class="portal" title="On the ASC transfer portal tracker (${esc(r.portal)})">Portal</span>` : r.xf ? `<span class="portal" title="Their bio says they're a college transfer, not a high school recruit">Transfer</span>` : ''}</div>
       <div class="sub">${h ? `@${h}` : ''}${r.hudl ? ` · <a href="${safeUrl(r.hudl)}" target="_blank" rel="noopener">Hudl</a>` : ''}<span class="m-only">${[r.pos, r.cls].filter(Boolean).map(x => ' · ' + esc(x)).join('')}</span></div>
       ${r.bio ? `<div class="bio">${esc(r.bio)}</div>` : ''}</td>
     <td class="c-pos">${r.pos ? `<span class="pos">${esc(r.pos)}</span>` : '<span class="none">–</span>'}</td>

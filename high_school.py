@@ -24,11 +24,13 @@ DROP = {"high", "school", "senior", "sr", "hs", "the", "isd", "secondary"}
 BIO_HS = re.compile(r"([A-Za-z][A-Za-z'.&\- ]{2,40}?)\s+(?:(?:Sr\.?|Senior)\s+)?(?:High\s?School|HS|H\.S\.)(?![A-Za-z])", re.I)
 
 # Looser wording, trusted only when the name is a UIL school: "McKinney high '27",
-# "Iowa Colony Class of 2027", "Taylor ducks".
+# "Iowa Colony Class of 2027", "Class 27' Cypress Creek", "Taylor ducks".
 _NAME = r"([A-Za-z][A-Za-z'.&\- ]{2,40}?)"
 _YEAR = r"(?:['\u2018\u2019]?\d\d\b|20\d\d\b|(?:class of|c/?o)\b)"
 BIO_HIGH = re.compile(rf"^{_NAME}\s+high(?=\s*(?:$|{_YEAR}))", re.I)
 BIO_YEAR = re.compile(rf"^{_NAME}\s+{_YEAR}", re.I)
+YEAR_BIO = re.compile(r"^(?:class(?:\s+of)?|c/?o|o)\s*['\u2018\u2019]?(?:20)?\d\d['\u2018\u2019]?\s+"
+                      r"([A-Za-z][A-Za-z'.&\- ]{2,40})$", re.I)  # "C/O" is already split at its slash
 BIO_MASCOT = re.compile(
     rf"^{_NAME}\s+(?:badgers|bears|bearkats|bobcats|broncos|buffaloes|buffs|bulldogs|bullfrogs|cardinals|chargers|"
     r"cougars|cowboys|cubs|dragons|ducks|eagles|falcons|greyhounds|hawks|hornets|huskies|indians|jaguars|knights|"
@@ -123,7 +125,7 @@ def from_bio(bio: str) -> dict:
                 return {"name": " ".join(ws[i:]), "city": "", "state": "TX"}
         return {"name": " ".join(ws), "city": "", "state": ""}
     for p in parts:
-        for pattern in (BIO_HIGH, BIO_YEAR, BIO_MASCOT):
+        for pattern in (BIO_HIGH, BIO_YEAR, YEAR_BIO, BIO_MASCOT):
             m = pattern.search(p)
             name = m.group(1).strip() if m else ""
             if not name or (pattern is BIO_MASCOT and name.lower() in COLLEGE_TOO):

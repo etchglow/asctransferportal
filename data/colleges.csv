@@ -25,12 +25,12 @@ Hardin-Simmons,HSUCowboys;MattMitchellHSU;Whitehead_HSU,HSU;Hardin-Simmons Unive
 Henderson State University,ReddiesFB,Henderson State
 Hendrix College,HendrixFootball,Hendrix
 Houston Christian University,,HCU;Houston Christian
-Howard Payne,hputxfootball;hputxsports,HPU;Howard Payne University
+Howard Payne,hputxfootball;hputxsports;HPUFootball,HPU;Howard Payne University
 Kentucky State University,KYSUFB,
 Lyon College,LyonScotsFB,
 Mary Hardin-Baylor,crufootball;crusports,UMHB;University of Mary Hardin-Baylor
 McMurry,McMURRYFOOTBALL;mcmsports,McMurry University
-McPherson College,MACBulldogsFB;MACBulldog,McPherson
+McPherson College,MACBulldogsFB;MACBulldog;mcPherson,McPherson
 Midwestern State University,,Midwestern State;MSU Texas
 Millsaps College,MajorsFootball,Millsaps
 Minot State University,,Minot State
@@ -69,4 +69,5 @@ University of Wisconsin-River Falls,UWRFFootball,UW-River Falls;UWRF
 Wagner College,Wagner_Football,Wagner
 Wayland Baptist University,,Wayland Baptist;WBU
 Webber International University,WebberFB,Webber International
+Widener University,Widener_FB,Widener
 William Penn University,,William Penn;William Penn Football

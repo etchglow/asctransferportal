@@ -2942,7 +2942,14 @@
    "last_id": "2133311055979852214",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl_checked": "2026-12-19"
+   "hudl_checked": "2026-12-19",
+   "hs": {
+    "name": "Cypress Creek",
+    "city": "",
+    "state": "TX",
+    "from": "bio"
+   },
+   "cls": "2027"
   },
   "bdaguizan50": {
    "u": "BDaguizan50",
@@ -2964,7 +2971,7 @@
    "researched": "2026-12-19",
    "hudl_checked": "2026-12-19",
    "hs": {
-    "name": "TAYLOR",
+    "name": "Taylor",
     "city": "",
     "state": "TX",
     "from": "bio"
