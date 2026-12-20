@@ -23,6 +23,19 @@ ABBR = {"ft": "fort", "fw": "fort worth", "cc": "corpus christi", "rr": "round r
 DROP = {"high", "school", "senior", "sr", "hs", "the", "isd", "secondary"}
 BIO_HS = re.compile(r"([A-Za-z][A-Za-z'.&\- ]{2,40}?)\s+(?:(?:Sr\.?|Senior)\s+)?(?:High\s?School|HS|H\.S\.)(?![A-Za-z])", re.I)
 
+# Looser wording, trusted only when the name is a UIL school: "McKinney high '27",
+# "Iowa Colony Class of 2027", "Taylor ducks".
+_NAME = r"([A-Za-z][A-Za-z'.&\- ]{2,40}?)"
+_YEAR = r"(?:['\u2018\u2019]?\d\d\b|20\d\d\b|(?:class of|c/?o)\b)"
+BIO_HIGH = re.compile(rf"^{_NAME}\s+high(?=\s*(?:$|{_YEAR}))", re.I)
+BIO_YEAR = re.compile(rf"^{_NAME}\s+{_YEAR}", re.I)
+BIO_MASCOT = re.compile(
+    rf"^{_NAME}\s+(?:badgers|bears|bearkats|bobcats|broncos|buffaloes|buffs|bulldogs|bullfrogs|cardinals|chargers|"
+    r"cougars|cowboys|cubs|dragons|ducks|eagles|falcons|greyhounds|hawks|hornets|huskies|indians|jaguars|knights|"
+    r"leopards|lions|lobos|longhorns|mavericks|mustangs|owls|panthers|patriots|pirates|raiders|rams|rangers|"
+    r"rebels|rockets|tigers|timberwolves|titans|trojans|vikings|warriors|wildcats|wolves|yellowjackets)\b", re.I)
+COLLEGE_TOO = {"rice", "baylor", "houston", "texas", "memphis", "lamar"}  # "Rice Owls" is the college
+
 
 def tokens(name: str) -> frozenset[str]:
     out = []
@@ -109,6 +122,15 @@ def from_bio(bio: str) -> dict:
             if row:
                 return {"name": " ".join(ws[i:]), "city": "", "state": "TX"}
         return {"name": " ".join(ws), "city": "", "state": ""}
+    for p in parts:
+        for pattern in (BIO_HIGH, BIO_YEAR, BIO_MASCOT):
+            m = pattern.search(p)
+            name = m.group(1).strip() if m else ""
+            if not name or (pattern is BIO_MASCOT and name.lower() in COLLEGE_TOO):
+                continue
+            # One word must be the school's whole name; two can leave out the district ("Alvin Iowa Colony").
+            if any(tokens(name) == n for n, _ in uil()) or (len(name.split()) > 1 and uil_match(name)):
+                return {"name": name, "city": "", "state": "TX"}
     for p in parts:
         if len(p.split()) > 1 and any(tokens(p) == n for n, _ in uil()):
             return {"name": p, "city": "", "state": "TX"}

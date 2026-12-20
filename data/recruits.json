@@ -1839,7 +1839,13 @@
    "last_id": "2130848217994789369",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl_checked": "2026-12-19"
+   "hudl_checked": "2026-12-19",
+   "hs": {
+    "name": "Taylor",
+    "city": "",
+    "state": "TX",
+    "from": "bio"
+   }
   },
   "chrisquinn61cq": {
    "u": "chrisquinn61cq",
@@ -1948,7 +1954,13 @@
    "last_id": "2133001616483848500",
    "checked": "2026-12-19",
    "researched": "2026-12-19",
-   "hudl_checked": "2026-12-19"
+   "hudl_checked": "2026-12-19",
+   "hs": {
+    "name": "McKinney",
+    "city": "",
+    "state": "TX",
+    "from": "bio"
+   }
   },
   "lucbroussard15": {
    "u": "lucbroussard15",
@@ -2573,7 +2585,13 @@
    },
    "last_id": "2128256884561858695",
    "checked": "2026-12-19",
-   "researched": "2026-12-19"
+   "researched": "2026-12-19",
+   "hs": {
+    "name": "Iowa Colony",
+    "city": "",
+    "state": "TX",
+    "from": "bio"
+   }
   },
   "dawson_moran27": {
    "u": "dawson_moran27",
