@@ -2976,6 +2976,160 @@
     "state": "TX",
     "from": "bio"
    }
+  },
+  "laythanw_2027": {
+   "u": "LaythanW_2027",
+   "id": "2051038841394380800",
+   "first_seen": "2026-12-21",
+   "offers": [
+    {
+     "school": "Hardin-Simmons",
+     "url": "https://x.com/LaythanW_2027/status/2133599949556171048",
+     "date": "2026-12-17",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "Schreiner",
+     "url": "https://x.com/LaythanW_2027/status/2131041672217641007",
+     "date": "2026-12-10",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "Kentucky Christian University",
+     "url": "https://x.com/LaythanW_2027/status/2118076612641976423",
+     "date": "2026-11-04",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "East Texas Baptist",
+     "url": "https://x.com/LaythanW_2027/status/2115102804217909749",
+     "date": "2026-10-27",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "Capital University",
+     "url": "https://x.com/LaythanW_2027/status/2108637868566388878",
+     "date": "2026-10-09",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "@ClarkePrideFB",
+     "url": "https://x.com/LaythanW_2027/status/2107890076932059455",
+     "date": "2026-10-07",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "Highland Community College",
+     "url": "https://x.com/LaythanW_2027/status/2107193658596536490",
+     "date": "2026-10-05",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Community Christian College",
+     "url": "https://x.com/LaythanW_2027/status/2107169428236533977",
+     "date": "2026-10-05",
+     "type": "offer",
+     "from": "image"
+    },
+    {
+     "school": "Langston University",
+     "url": "https://x.com/LaythanW_2027/status/2104693647153508413",
+     "date": "2026-09-28",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "San Bernardino Valley College",
+     "url": "https://x.com/LaythanW_2027/status/2102842623098790090",
+     "date": "2026-09-23",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "@UOlivetfootball",
+     "url": "https://x.com/LaythanW_2027/status/2094970398324527118",
+     "date": "2026-09-02",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "Cornell College",
+     "url": "https://x.com/LaythanW_2027/status/2094871929979072936",
+     "date": "2026-09-01",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Kansas Wesleyan University",
+     "url": "https://x.com/LaythanW_2027/status/2094795399726797161",
+     "date": "2026-09-01",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Millsaps College",
+     "url": "https://x.com/LaythanW_2027/status/2094171424898371941",
+     "date": "2026-08-30",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "Daytona Beach Christian University",
+     "url": "https://x.com/LaythanW_2027/status/2093734175874425333",
+     "date": "2026-08-29",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "?",
+     "url": "https://x.com/LaythanW_2027/status/2092414967282540591",
+     "date": "2026-08-26",
+     "type": "offer",
+     "from": ""
+    },
+    {
+     "school": "St. Norbert College",
+     "url": "https://x.com/LaythanW_2027/status/2091641491114586481",
+     "date": "2026-08-23",
+     "type": "offer",
+     "from": "image"
+    },
+    {
+     "school": "?",
+     "url": "https://x.com/LaythanW_2027/status/2085892456042971168",
+     "date": "2026-08-08",
+     "type": "offer",
+     "from": ""
+    }
+   ],
+   "name": "Laythan “Big Play Lay” Wilson",
+   "bio": "6’3 165lbs 6’6 wingspan\nWr/Db.\nRoy Miller High School C/o 27 \nPhone- [phone]\nEmail- [email]. GPA-3.3",
+   "cls": "2027",
+   "pos": "DB/WR",
+   "hudl": "https://www.hudl.com/profile/26638508",
+   "hudl_src": "https://www.hudl.com/profile/26638508/Laythan-Wilson",
+   "offer": {
+    "url": "https://x.com/LaythanW_2027/status/2135129655166316620",
+    "date": "2026-12-21",
+    "type": "offer",
+    "text": "After a great conversation with @CoachHermLee I’m blessed to receive an offer from @CruFootball \n@CCMILLERBUCFB @CoachQ33 @CoachErnGarcia https://t.co/jayAFv7MP6"
+   },
+   "last_id": "2135129655166316620",
+   "checked": "2026-12-21",
+   "researched": "2026-12-21",
+   "hs": {
+    "name": "Roy Miller",
+    "city": "Corpus Christi",
+    "state": "TX",
+    "from": "hudl"
+   }
   }
  }
 }
