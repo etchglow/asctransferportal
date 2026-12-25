@@ -3130,6 +3130,62 @@
     "state": "TX",
     "from": "hudl"
    }
+  },
+  "gage_larue2": {
+   "u": "gage_larue2",
+   "id": "1569025222518444032",
+   "first_seen": "2026-12-25",
+   "offers": [
+    {
+     "school": "St. Ambrose University",
+     "url": "https://x.com/gage_larue2/status/2126051731364847881",
+     "date": "2026-11-26",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "Sterling College",
+     "url": "https://x.com/gage_larue2/status/2120911373232140702",
+     "date": "2026-11-12",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Angelo State University",
+     "url": "https://x.com/gage_larue2/status/2114775506272862423",
+     "date": "2026-10-26",
+     "type": "offer",
+     "from": "tag"
+    },
+    {
+     "school": "Missouri Valley University",
+     "url": "https://x.com/gage_larue2/status/2104723243416396181",
+     "date": "2026-09-29",
+     "type": "offer",
+     "from": "post"
+    }
+   ],
+   "name": "Gage LaRue",
+   "bio": "Brock HS (Tx) l C/O 2027 l 3.34 GPA l Cb, S l 6’1 185 l 4.59 40 l [email] l NCAA ID #[phone] l\n 6 🅾️ffers",
+   "cls": "2027",
+   "pos": "DB",
+   "hudl": "https://www.hudl.com/profile/16734528",
+   "hudl_src": "http://www.hudl.com/profile/16734528",
+   "offer": {
+    "url": "https://x.com/gage_larue2/status/2136193202931531868",
+    "date": "2026-12-24",
+    "type": "offer",
+    "text": "Blessed to receive an offer from @CruFootball!!! @CoachJordyDubb @Recruit_DFW @RecruitBrockFB @coach_mullinnix @CoachN_4Christ @ClintResta2425 @CoachFieszel https://t.co/IENDKdkW0P"
+   },
+   "last_id": "2136193202931531868",
+   "checked": "2026-12-25",
+   "researched": "2026-12-25",
+   "hs": {
+    "name": "Brock",
+    "city": "Brock",
+    "state": "TX",
+    "from": "hudl"
+   }
   }
  }
 }
