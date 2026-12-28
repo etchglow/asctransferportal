@@ -3230,7 +3230,7 @@
     "text": "After a great conversation with @CoachHermLee I’m blessed to receive an offer from @CruFootball \n@CCMILLERBUCFB @CoachQ33 @CoachErnGarcia https://t.co/jayAFv7MP6"
    },
    "last_id": "2135129655166316620",
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "researched": "2026-12-21",
    "hs": {
     "name": "Roy Miller",
@@ -3347,6 +3347,62 @@
    "hs": {
     "name": "Cornerstone Christian",
     "city": "San Antonio",
+    "state": "TX",
+    "from": "hudl"
+   }
+  },
+  "colton_j_colvin": {
+   "u": "Colton_J_Colvin",
+   "id": "1927061921049538560",
+   "first_seen": "2026-12-28",
+   "offers": [
+    {
+     "school": "Tufts University",
+     "url": "https://x.com/Colton_J_Colvin/status/2090248634361086227",
+     "date": "2026-08-20",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Carleton",
+     "url": "https://x.com/Colton_J_Colvin/status/2082515630264037628",
+     "date": "2026-07-29",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Carleton",
+     "url": "https://x.com/Colton_J_Colvin/status/2082515136506438120",
+     "date": "2026-07-29",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "Grinnell College",
+     "url": "https://x.com/Colton_J_Colvin/status/2049185226635772027",
+     "date": "2026-04-28",
+     "type": "offer",
+     "from": "post"
+    }
+   ],
+   "name": "Colton Colvin",
+   "bio": "Center, OL C/O 2027 | Team Captain | All District OL | Academic All State | GPA 4.0u 6.34w| 6’2” | 270 |NCAA ID #[phone] | [email]",
+   "cls": "2027",
+   "pos": "OL",
+   "hudl": "https://www.hudl.com/profile/27008999",
+   "hudl_src": "http://www.hudl.com/profile/27008999",
+   "offer": {
+    "url": "https://x.com/Colton_J_Colvin/status/2137609249509290390",
+    "date": "2026-12-28",
+    "type": "offer",
+    "text": "After a wonderful conversation with @Coach_LHarmon, I am blessed to announce I've been offered an opportunity to play at UMHB. https://t.co/DMFSzzxwXD"
+   },
+   "last_id": "2137609249509290390",
+   "checked": "2026-12-28",
+   "researched": "2026-12-28",
+   "hs": {
+    "name": "Lake Belton",
+    "city": "Temple",
     "state": "TX",
     "from": "hudl"
    }
