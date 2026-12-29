@@ -17,9 +17,28 @@ from x_search import DATA, post_line
 UPDATES = DATA / "player_updates.jsonl"
 
 COMMIT = re.compile(
-    r"\b100\s*%\s*committed\b|#committed\b|\bcommitted to\b|\bmy commitment to\b"
+    r"\b\d{3,4}\s*%\s*committed\b|#committed\b|\bcommitted to\b|\bmy commitment to\b"
     r"|\b(?:i(?:'|’)?m|i am|i have|i've|have|officially|proud(?:ly)?|excited to announce i(?:'|’)?m)"
     r"\s+(?:officially\s+|now\s+)?committ(?:ed|ing)\b", re.I)
+_ALONE = r"(?=[^\w@#\n]*(?:$|\n|@|#|https?:))"  # nothing after it on the line but a tag or a link
+# "COMMITTED!!! @SulRossFB", "I have decided to commit to..."
+COMMIT_ALSO = re.compile(
+    rf"^\W*(?:officially\s+)?committed\b{_ALONE}"
+    r"|\b(?:decided|decision|choos(?:e|ing)|chosen|chose|going|proud|happy|excited|blessed|honou?red)"
+    r"\s+to\s+(?:officially\s+)?commit\b(?!\s+to\s+(?:my|the|this|being|getting)\b)"
+    r"|\b(?:will be|i(?:'|\u2019)?m|i am)\s+(?:officially\s+)?committing\b(?!\s+to\s+(?:my|the|this|being|getting)\b)",
+    re.I | re.M)
+# No "commit" in it, so nothing in the post may say the player is still looking.
+NEW_SCHOOL = re.compile(
+    r"^\W*(?:officially\s+)?signed\b(?=[^\w@\n]*@)|^\W*(?:my\s+)?new home\b(?=[^\w@\n]*@)"
+    r"|\bsigned\s+(?:my\s+)?(?:nli|national letter|letter of intent)\b|\bsigned to (?:play|continue)\b"
+    r"|\b(?:will be|i(?:'|\u2019)?m|i am|officially)\s+(?:officially\s+)?transferring to\s+(?!(?:an?|another|any|some\w*|the next|play)\b)"
+    r"|\b(?:will be|i(?:'|\u2019)?ll be|i will|i am|i(?:'|\u2019)?m)\s+(?:officially\s+)?continu(?:e|ing) my\b[^.!?\n]{0,60}?"
+    r"\b(?:career|journey)\s+at\s+(?!(?:an?|another|any|some\w*|the next)\b)", re.I | re.M)
+STILL_LOOKING = re.compile(
+    r"\boffer|\blooking for\b|\bopportunity to\b|\benter(?:ed|ing)?\b.{0,30}\bportal\b|\bin the\b.{0,20}\bportal\b|"
+    r"\bagen(?:t|cy)\b|\brepresent|\bNIL\b|\bmanagement\b|\bsports group\b", re.I)
+SOMEONE_ELSE = re.compile(r"\bcongrat|\bproud of\b|\bshout ?out\b", re.I)
 NOT_COMMIT = re.compile(
     r"uncommitted|decommit|not committed|committed to (?:the process|getting better|my craft|my team|"
     r"excellence|god|the grind|winning|being|my family|this game|greatness|hard work)", re.I)
@@ -33,12 +52,13 @@ WALK_ON = re.compile(r"walk[- ]?on|\bPWO\b", re.I)
 # break, a hashtag, a mention, an emoji or a link.
 _END = r"(?=[!.,;:?\n#@|(]|\s+(?:and|to play|for|after|i |🙏)|\s*https?://|\s*[\U0001F300-\U0001FAFF☀-➿]|$)"
 _OFFERED = r"offer (?:(?:as an?\s+)?\(?PWO\)? (?:for|from|to|at)|to play (?:football )?(?:at|for)|from|by|to)"
+_AT = r"continu(?:e|ing) my\b[^.!?\n]{0,60}?\b(?:career|journey) at"
 SCHOOL_AFTER = re.compile(
-    rf"(?i:{_OFFERED}|committed to|commitment to|commit(?:ting)? to|offered by)\s+(?i:the\s+)?"
+    rf"(?i:{_OFFERED}|committed to|commitment to|commit(?:ting)? to|transferring to|offered by|{_AT})\s+(?i:the\s+)?"
     r"(?P<school>[A-Z0-9][\w&'’.\- ]{1,48}?)" + _END)
 MENTION = re.compile(r"@(\w{1,15})")
 # "offer from @GracelandFB": the account right after the phrase is the school's.
-MENTION_AFTER = re.compile(rf"(?i:{_OFFERED}|committed to|commit(?:ting)? to|offered by)\s+@(\w{{1,15}})")
+MENTION_AFTER = re.compile(rf"(?i:{_OFFERED}|committed to|commit(?:ting)? to|transferring to|offered by|{_AT})\s+@(\w{{1,15}})")
 # The same in lowercase: "an offer from blinn junior college", "to play at the next level from
 # Graceland university". Needs a word like "college", so ordinary sentences don't match.
 _LW = r"(?!(?:from|at|to|for|the|by|my|an?|next|level|play|with|and|in|this|their)\b)[\w&'’.-]+"
@@ -140,6 +160,9 @@ def school_in_image(img_text: str, own_school: list[str], player: str = "") -> s
 def classify(text: str) -> tuple[str, str] | None:
     """('commit' | 'offer' | 'walk-on offer', school) for an offer or commitment post, else None."""
     if COMMIT.search(text) and not NOT_COMMIT.search(text):
+        return "commit", school_named(text)
+    if not SOMEONE_ELSE.search(text) and not NOT_COMMIT.search(text) and (
+            COMMIT_ALSO.search(text) or (NEW_SCHOOL.search(text) and not STILL_LOOKING.search(text))):
         return "commit", school_named(text)
     if OFFER.search(text) and not NOT_OFFER.search(text):
         return ("walk-on offer" if WALK_ON.search(text) else "offer"), school_named(text)

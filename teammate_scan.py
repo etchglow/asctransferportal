@@ -8,6 +8,8 @@ name, or only an image with "Recruitment 110% open".
   py teammate_scan.py                         # all schools; each account since its last scan
   py teammate_scan.py --school hsu --since 2026-11-01 --max-per-user 30
   py teammate_scan.py --dry-run               # list the accounts it would read
+  py teammate_scan.py --catch-up 2026-11-01   # also search portal players' older posts for
+                                              # commitments and offers, once
 
 Signal strength:
   strong  - portal wording ("transfer portal", "entering the portal")
@@ -33,11 +35,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 
 from player_updates import classify, read_updates, rewrite as rewrite_updates, save as save_updates, school_in_image, school_named
-from x_search import DATA, POSTS, call_api, first_last_in, load_watchlist, post_line, read_posts, redact
+from x_search import DATA, MAX_QUERY_LEN, POSTS, call_api, first_last_in, load_aggregators, load_watchlist, post_line, read_posts, redact
 
 STATE = DATA / "teammate_state.json"
 STRONG = re.compile(
@@ -112,6 +115,41 @@ def is_portal_screenshot(img_text: str) -> bool:
         {m.group(0).lower() for m in SCREENSHOT_FIELDS.finditer(img_text)}) >= 2
 
 
+def tracker_rows() -> list[dict]:
+    """The tracker as last built: one row per portal player."""
+    path = DATA / "tracker.csv"
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def save_handles(rows: list[list[str]]) -> None:
+    if rows:
+        with (DATA / "handles_manual.csv").open("a", newline="", encoding="utf-8") as f:
+            csv.writer(f, lineterminator="\n").writerows(rows)
+
+
+def save_portal_accounts(known: set[str]) -> int:
+    """Players the X search found by their own portal post: save their accounts, so their later
+    posts (offers, commitments) are read too. The account's name must be the player's."""
+    aggs = {a.lower() for a in load_aggregators()}
+    today = dt.date.today()
+    season = f"{today.year if today.month >= 8 else today.year - 1}-08-01"
+    rows = []
+    for p in read_posts():
+        h, who = (p.get("username") or ""), p.get("players") or []
+        if (p.get("created_at") or "") < season or not h or h.lower() in known | aggs or p.get("tagged") or len(who) != 1:
+            continue
+        m = re.match(r"(.+?) \((\w+),", who[0])
+        if m and first_last_in(m.group(1), norm_words(p.get("author_name") or "")):
+            rows.append([m.group(2), m.group(1), h, "", f"auto: own portal post, {today}"])
+            known.add(h.lower())
+            print(f"  Now reading @{h} ({m.group(1)})")
+    save_handles(rows)
+    return len(rows)
+
+
 def norm_words(s: str) -> set[str]:
     return set(re.findall(r"[a-z]+", re.sub(r"['’`]", "", s.lower())))
 
@@ -138,6 +176,13 @@ class Rosters:
                     # Players you added who aren't on a roster (e.g. Davian Arthur) still count.
                     self.by_handle[r["x_handle"].lower().lstrip("@")] = hit or {
                         "school_id": r["school_id"], "name": r["name"], "position": "?", "x_handle": r["x_handle"]}
+
+        # A portal player only known by the handle a news account tagged ("@name" on the tracker).
+        for r in tracker_rows():
+            if r["name"].startswith("@") and r["name"][1:].lower() not in self.by_handle:
+                sid = next((s["id"] for s in schools if s["name"] == r["school"]), "")
+                self.by_handle[r["name"][1:].lower()] = {"school_id": sid, "name": r["name"], "position": "?",
+                                                         "x_handle": r["name"][1:]}
 
     def name_candidates(self, user: dict) -> list[dict]:
         """Roster players whose first and last names appear in the account's display name."""
@@ -196,6 +241,40 @@ def fetch_timeline(uid: str, window: dict, n: int) -> dict:
     return call_api(f"users/{uid}/tweets", {**TIMELINE_PARAMS, **window, "max_results": n})
 
 
+CATCH_UP_TERMS = ('(commit OR committed OR committing OR commitment OR signed OR transferring OR offer OR offered '
+                  'OR "new home" OR "continuing my")')
+
+
+def catch_up(handles: list[str], since: str, budget: int):
+    """Older posts by these accounts that may announce an offer or commitment, from the full
+    archive. Only matching posts are returned, so only those cost. Yields (post, author, media)."""
+    batches: list[list[str]] = [[]]
+    for h in handles:
+        if len(f'({" OR ".join(batches[-1] + [f"from:{h}"])}) {CATCH_UP_TERMS} -is:retweet') > MAX_QUERY_LEN:
+            batches.append([])
+        batches[-1].append(f"from:{h}")
+    n = 0
+    for b in filter(None, batches):
+        params = {**TIMELINE_PARAMS, "query": f'({" OR ".join(b)}) {CATCH_UP_TERMS} -is:retweet',
+                  "start_time": f"{since}T00:00:00Z"}
+        while True:
+            if n >= budget:
+                print(f"Catch-up stopped at its cap of {budget} posts; some accounts weren't checked")
+                return
+            res = call_api("tweets/search/all", {**params, "max_results": max(10, min(100, budget - n))})
+            inc = res.get("includes", {})
+            users = {u["id"]: u for u in inc.get("users", [])}
+            media = {m["media_key"]: m for m in inc.get("media", [])}
+            for t in res.get("data", []):
+                n += 1
+                yield t, users.get(t.get("author_id"), {}), media
+            time.sleep(1.1)  # the archive allows about one request per second
+            params["next_token"] = res.get("meta", {}).get("next_token")
+            if not params["next_token"] or not res.get("data"):
+                break
+    print(f"Catch-up: {n} posts read from {len(handles)} accounts since {since} (~${n * 0.005:.2f})")
+
+
 def backfill_schools(tess: str, rosters: "Rosters") -> int:
     """Saved offers/commitments whose post names no school (blank or only a tagged @account),
     and whose images were never read: fetch those posts once (about $0.005 each) and look for
@@ -250,6 +329,8 @@ def main() -> int:
     ap.add_argument("--since", help="YYYY-MM-DD for accounts never scanned (default: 14 days ago)")
     ap.add_argument("--max-per-user", type=int, default=30, help="posts per account per run (cost cap)")
     ap.add_argument("--rescan", action="store_true", help="read every account from --since again, ignoring where the last scan stopped")
+    ap.add_argument("--catch-up", metavar="YYYY-MM-DD", help="also search portal players' posts since this date for commitments and offers")
+    ap.add_argument("--max-catch-up", type=int, default=400, help="posts read by --catch-up (cost cap)")
     ap.add_argument("--no-ocr", action="store_true", help="skip reading text from images")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -261,6 +342,8 @@ def main() -> int:
         schools = [s for s in schools if s["id"] == a.school]
     since = a.since or (dt.date.today() - dt.timedelta(days=14)).isoformat()
     rosters = Rosters()
+    if not a.dry_run and save_portal_accounts(set(rosters.by_handle)):
+        rosters = Rosters()
     state = json.loads(STATE.read_text()) if STATE.exists() else {"ids": {}, "since_id": {}}
     # Accounts with more new posts than --max-per-user: handle -> {"after": the window that
     # was read, "until": oldest post read}. Later runs read the rest before newer posts.
@@ -281,6 +364,50 @@ def main() -> int:
     update_ids = {u["id"] for u in read_updates()}
     if tess:
         ocr_count += backfill_schools(tess, rosters)
+
+    def check_update(t: dict, handle: str, media: dict) -> None:
+        """Save an offer or commitment the player announces in his own post (or quote post)."""
+        nonlocal ocr_count
+        me = rosters.by_handle.get(handle.lower(), {})
+        if t["id"] in update_ids or any(r.get("type") == "retweeted" for r in t.get("referenced_tweets", [])):
+            return
+        text = t.get("note_tweet", {}).get("text") or t.get("text", "")
+        hit = classify(text)
+        if not hit or not me:
+            return
+        kind, school = hit
+        school_from = "post" if school and not school.startswith("@") else ""
+        img_text = ""
+        if not school_from and tess:
+            # No school written in the post (or only a tagged account): read the graphic.
+            photos = [media[k]["url"] for k in t.get("attachments", {}).get("media_keys", [])
+                      if k in media and media[k].get("type") == "photo" and media[k].get("url")]
+            img_text = "\n".join(ocr_image(u, tess, lines=True) for u in photos[:4])
+            found_school = school_in_image(img_text, rosters.aliases.get(me["school_id"], []), me["name"])
+            ocr_count += len(photos[:4])
+            if found_school:
+                school, school_from = found_school, "image"
+        if school.startswith("@"):
+            school_from = "tag"
+        update_ids.add(t["id"])
+        updates.append({
+            "id": t["id"], "school_id": me["school_id"], "name": me["name"], "username": handle,
+            "created_at": t.get("created_at", ""), "type": kind, "school": school, "school_from": school_from, "image_checked": bool(tess),
+            "text": redact(text)[:500], "url": f"https://x.com/{handle}/status/{t['id']}",
+        })
+        if img_text.strip():
+            updates[-1]["image_text"] = redact(img_text)[:600]
+
+    if a.catch_up:
+        on_tracker = {(r["school"], r["name"].lower()) for r in tracker_rows()}
+        names = {s["id"]: s["name"] for s in schools}
+        accounts = sorted(h for h, p in rosters.by_handle.items()
+                          if (names.get(p["school_id"]), p["name"].lower()) in on_tracker)
+        try:
+            for t, u, media in catch_up(accounts, a.catch_up, a.max_catch_up):
+                check_update(t, u.get("username", "").lower(), media)
+        except SystemExit as e:  # the daily scan below still runs
+            print(f"Catch-up failed: {str(e)[:200]}")
     for s in schools:
         ids = lookup_ids(plan[s["id"]], state["ids"])
         for handle, uid in ids.items():
@@ -317,36 +444,8 @@ def main() -> int:
             inc = [p.get("includes", {}) for p in pages]
             users = {u["id"]: u for i in inc for u in i.get("users", [])}
             media = {m["media_key"]: m for i in inc for m in i.get("media", [])}
-            # Offers and commitments the player announces in his own posts (and quote posts).
-            me = rosters.by_handle.get(handle.lower(), {})
             for t in own:
-                if t["id"] in update_ids or any(r.get("type") == "retweeted" for r in t.get("referenced_tweets", [])):
-                    continue
-                text = t.get("note_tweet", {}).get("text") or t.get("text", "")
-                hit = classify(text)
-                if hit and me:
-                    kind, school = hit
-                    school_from = "post" if school and not school.startswith("@") else ""
-                    img_text = ""
-                    if not school_from and tess:
-                        # No school written in the post (or only a tagged account): read the graphic.
-                        photos = [media[k]["url"] for k in t.get("attachments", {}).get("media_keys", [])
-                                  if k in media and media[k].get("type") == "photo" and media[k].get("url")]
-                        img_text = "\n".join(ocr_image(u, tess, lines=True) for u in photos[:4])
-                        found_school = school_in_image(img_text, rosters.aliases.get(me["school_id"], []), me["name"])
-                        ocr_count += len(photos[:4])
-                        if found_school:
-                            school, school_from = found_school, "image"
-                    if school.startswith("@"):
-                        school_from = "tag"
-                    update_ids.add(t["id"])
-                    updates.append({
-                        "id": t["id"], "school_id": me["school_id"], "name": me["name"], "username": handle,
-                        "created_at": t.get("created_at", ""), "type": kind, "school": school, "school_from": school_from, "image_checked": bool(tess),
-                        "text": redact(text)[:500], "url": f"https://x.com/{handle}/status/{t['id']}",
-                    })
-                    if img_text.strip():
-                        updates[-1]["image_text"] = redact(img_text)[:600]
+                check_update(t, handle, media)
             # Candidates: the player's own original posts, plus every post they reposted or quoted.
             cands = [t for t in own if not t.get("referenced_tweets")] + [t for i in inc for t in i.get("tweets", [])]
             for t in cands:
@@ -418,8 +517,7 @@ def main() -> int:
         for r in found.values():
             f.write(post_line(r))
     if new_handles:
-        with (DATA / "handles_manual.csv").open("a", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerows(new_handles)
+        save_handles(new_handles)
     save_updates(updates)
     STATE.write_text(json.dumps(state, indent=1))
     for u in sorted(updates, key=lambda u: u["created_at"]):

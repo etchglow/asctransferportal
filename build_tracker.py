@@ -151,7 +151,7 @@ def build() -> list[dict]:
             # Only the player's own account counts as their handle, not agencies or teammates.
             if tag_handle:
                 row["handles"].add(tag_handle)
-            elif post.get("username") and name.lower().split()[-1] in (post.get("author_name") or "").lower():
+            elif post.get("username") and not post.get("tagged") and name.lower().split()[-1] in (post.get("author_name") or "").lower():
                 row["handles"].add(post["username"])
 
     for o in load_overrides():
