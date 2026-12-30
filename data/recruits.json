@@ -3406,6 +3406,55 @@
     "state": "TX",
     "from": "hudl"
    }
+  },
+  "walker_luke79": {
+   "u": "walker_luke79",
+   "id": "1595955576617553921",
+   "first_seen": "2026-12-30",
+   "offers": [
+    {
+     "school": "Texas A&amp",
+     "url": "https://x.com/walker_luke79/status/2138038835242254511",
+     "date": "2026-12-29",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "University of Texas at El Paso",
+     "url": "https://x.com/walker_luke79/status/2118523736190005459",
+     "date": "2026-11-06",
+     "type": "offer",
+     "from": "post"
+    },
+    {
+     "school": "University of New Mexico",
+     "url": "https://x.com/walker_luke79/status/2116966525752013197",
+     "date": "2026-11-01",
+     "type": "offer",
+     "from": "post"
+    }
+   ],
+   "name": "Luke Walker | 2027 OG/OT",
+   "bio": "C/O 2027 OG/OT | 6’4” 285 | Westlake HS (TX)",
+   "cls": "2027",
+   "pos": "OL",
+   "hudl": "https://www.hudl.com/profile/22405134",
+   "hudl_src": "https://www.hudl.com/profile/22405134/luke-walker",
+   "offer": {
+    "url": "https://x.com/walker_luke79/status/2138078548745220306",
+    "date": "2026-12-30",
+    "type": "offer",
+    "text": "#AGTG After a great talk with @Coach_Brace, I am blessed to receive an offer to play at the University of Mary Hardin Baylor. \n@CoachTSalazar @CoachRosch @CoachJLuke @Westlake_Nation https://t.co/yWDnHPaScm"
+   },
+   "last_id": "2138078548745220306",
+   "checked": "2026-12-30",
+   "researched": "2026-12-30",
+   "hs": {
+    "name": "Westlake",
+    "city": "Austin",
+    "state": "TX",
+    "from": "hudl"
+   }
   }
  }
 }
